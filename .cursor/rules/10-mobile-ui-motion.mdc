@@ -1,0 +1,16 @@
+---
+description: Mobile-first UI, motion, and design tokens
+alwaysApply: false
+globs:
+  - src/design-system/**/*.tsx
+  - src/features/**/*.tsx
+---
+
+# Mobile UI & Motion
+
+- **Mobile-first** from `360px`; scale up with responsive breakpoints (tablet/desktop).
+- Primary actions in **thumb zone**; prefer `BottomSheet` over full-page hops for quick flows.
+- Colors/spacing: **only** semantic tokens from `@src/design-system/tokens.css` — no raw hex in components.
+- Motion: presets from `@src/design-system/motion.ts` (`snappy`, `sheet`, `listStagger`).
+- Animate **opacity + transform** only (no `width`/`height`/`top`/`left`); honor `prefers-reduced-motion` via `MotionConfig`.
+- Tap targets **≥ 44×44px**; horizontal carousels use CSS **scroll-snap**.
