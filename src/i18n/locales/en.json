@@ -1,0 +1,32 @@
+{
+  "app": {
+    "name": "OpenGate",
+    "comingSoon": "Resident experience launches in Phase 1.",
+    "error": "Something went wrong. Reload the app to continue."
+  },
+  "nav": {
+    "home": "Home",
+    "gate": "Gate",
+    "notices": "Notices",
+    "profile": "Profile",
+    "scan": "Scan"
+  },
+  "status": {
+    "offline": "Offline — actions will sync when back online",
+    "aiFallback": "Local guard mode — AI assistant paused"
+  },
+  "a11y": {
+    "primaryNav": "Primary navigation",
+    "close": "Close"
+  },
+  "playground": {
+    "title": "Design playground",
+    "openSheet": "Open bottom sheet",
+    "sheetTitle": "Swipe down to dismiss",
+    "sheetBody": "Drag this sheet or tap the backdrop to close.",
+    "toggleOffline": "Simulate offline banner",
+    "language": "Language",
+    "loadingDemo": "Tap feedback demo",
+    "activeTab": "Active tab: {{tab}}"
+  }
+}

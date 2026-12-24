@@ -1,0 +1,13 @@
+---
+description: OOP service layer in src/core
+alwaysApply: false
+globs:
+  - src/core/**/*.ts
+---
+
+# OOP Services (`src/core`)
+
+- Pure **TypeScript classes** implementing explicit `I*` interfaces under `src/core/interfaces/`.
+- **No** React, hooks, or UI imports in `src/core/**`.
+- HTTP via `ApiClient`; offline guard actions via `IndexedDbOfflineQueue` (UUID `idempotencyKey`).
+- Each service class has a paired **`*.spec.ts`** Vitest unit test in the same folder.

@@ -1,0 +1,14 @@
+---
+description: OpenGate UI core guardrails
+alwaysApply: true
+---
+
+# OpenGate UI — Core
+
+- Use **pnpm** for all package scripts; never npm/yarn lockfiles.
+- **TypeScript**: `strict`, `noUncheckedIndexedAccess`; **no `any`** (lint error).
+- **Files**: max ~200 lines; React components max ~40 lines (split early).
+- **No** external CDNs, telemetry pixels, or ad SDKs; bundle fonts locally or use system UI stack.
+- **i18n**: zero hardcoded user-facing copy — use `t()` / locale JSON only.
+- **Stack**: Vite + React 19, Tailwind utilities (no inline `style` except safe-area/CSS vars where needed), `motion/react`, Lucide icons, Zod at API boundaries, Dexie for offline queue.
+- Before finishing any task: run `pnpm typecheck`, `pnpm lint`, and `pnpm test` (when code changed).

@@ -1,0 +1,11 @@
+---
+description: Always use feature branches and open PRs for changes
+alwaysApply: true
+---
+
+# Git — branch & pull request
+
+- **Never** commit directly to `master`/`main` for product work. Create a **new branch** first (`feat/…`, `fix/…`, `chore/…`).
+- When the user asks for changes or a bootstrap ships code: **commit on that branch**, **push** (`git push -u origin HEAD`), and **open a PR** with `gh pr create` (title + summary + test plan).
+- Keep PRs focused; link OpenGate context in the body. Do not force-push default branch.
+- After opening the PR, return the **PR URL** to the user.
