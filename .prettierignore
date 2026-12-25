@@ -3,3 +3,5 @@ dev-dist
 coverage
 pnpm-lock.yaml
 src/generated
+test-results
+playwright-report
