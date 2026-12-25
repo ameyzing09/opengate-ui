@@ -15,7 +15,9 @@ export type OfflineQueueObserver = (snapshot: {
 
 export interface IOfflineQueueStore {
   enqueue(
-    item: Omit<QueuedRequest, 'idempotencyKey' | 'createdAt'>,
+    item: Omit<QueuedRequest, 'idempotencyKey' | 'createdAt'> & {
+      idempotencyKey?: string
+    },
   ): Promise<string>
   flush(handler: (item: QueuedRequest) => Promise<void>): Promise<void>
   peek(): Promise<QueuedRequest[]>

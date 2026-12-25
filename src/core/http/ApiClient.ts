@@ -3,6 +3,7 @@ import type {
   HttpResponse,
   IHttpClient,
 } from '@src/core/interfaces/IHttpClient'
+import { resolveHttpErrorMessage } from '@src/core/http/apiErrorMessage'
 
 export class ApiError extends Error {
   constructor(
@@ -17,9 +18,17 @@ export class ApiError extends Error {
 
 export type TokenRefreshHook = () => Promise<string | null>
 
+export function isAuthRefreshExemptPath(path: string): boolean {
+  const normalized = path.replace(/\?.*$/, '')
+  return (
+    normalized.endsWith('/auth/login') || normalized.endsWith('/auth/refresh')
+  )
+}
+
 type ApiClientOptions = {
   baseUrl: string
   fetchFn?: typeof fetch
+  credentials?: RequestCredentials
   getAccessToken?: () => Promise<string | null>
   onRefreshToken?: TokenRefreshHook
 }
@@ -27,12 +36,14 @@ type ApiClientOptions = {
 export class ApiClient implements IHttpClient {
   private readonly baseUrl: string
   private readonly fetchFn: typeof fetch
+  private readonly credentials?: RequestCredentials
   private readonly getAccessToken?: () => Promise<string | null>
   private readonly onRefreshToken?: TokenRefreshHook
 
   constructor(options: ApiClientOptions) {
     this.baseUrl = options.baseUrl.replace(/\/$/, '')
     this.fetchFn = options.fetchFn ?? fetch.bind(globalThis)
+    this.credentials = options.credentials
     this.getAccessToken = options.getAccessToken
     this.onRefreshToken = options.onRefreshToken
   }
@@ -58,10 +69,16 @@ export class ApiClient implements IHttpClient {
     const response = await this.fetchFn(`${this.baseUrl}${input.path}`, {
       method: input.method ?? 'GET',
       headers,
+      credentials: this.credentials,
       body: input.body === undefined ? undefined : JSON.stringify(input.body),
     })
 
-    if (response.status === 401 && !retried && this.onRefreshToken) {
+    if (
+      response.status === 401 &&
+      !retried &&
+      this.onRefreshToken &&
+      !isAuthRefreshExemptPath(input.path)
+    ) {
       const refreshed = await this.onRefreshToken()
       if (refreshed) return this.execute<T>(input, true)
     }
@@ -76,7 +93,11 @@ export class ApiClient implements IHttpClient {
       }
     }
     if (!response.ok) {
-      throw new ApiError(response.status, response.statusText, data)
+      throw new ApiError(
+        response.status,
+        resolveHttpErrorMessage(response.status, response.statusText, data),
+        data,
+      )
     }
     return { status: response.status, data }
   }

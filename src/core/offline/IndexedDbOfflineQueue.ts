@@ -28,11 +28,14 @@ export class IndexedDbOfflineQueue implements IOfflineQueueStore {
   }
 
   async enqueue(
-    item: Omit<QueuedRequest, 'idempotencyKey' | 'createdAt'>,
+    item: Omit<QueuedRequest, 'idempotencyKey' | 'createdAt'> & {
+      idempotencyKey?: string
+    },
   ): Promise<string> {
-    const idempotencyKey = crypto.randomUUID()
+    const { idempotencyKey: keyHint, ...rest } = item
+    const idempotencyKey = keyHint ?? crypto.randomUUID()
     const row: QueuedRequest = {
-      ...item,
+      ...rest,
       idempotencyKey,
       createdAt: Date.now(),
     }

@@ -1,6 +1,7 @@
 {
   "app": {
     "name": "OpenGate",
+    "loading": "Loading…",
     "comingSoon": "Resident experience launches in Phase 1.",
     "error": "Something went wrong. Reload the app to continue."
   },
@@ -9,15 +10,85 @@
     "gate": "Gate",
     "notices": "Notices",
     "profile": "Profile",
-    "scan": "Scan"
+    "scan": "Scan",
+    "feed": "Gate feed",
+    "verify": "Verify OTP",
+    "queue": "Offline queue",
+    "alerts": "Gate alerts",
+    "passes": "Passes",
+    "quickEntry": "Quick entry"
+  },
+  "auth": {
+    "loginTitle": "Sign in to OpenGate",
+    "identifier": "Email or ID",
+    "secret": "Password or gate PIN",
+    "submit": "Sign in",
+    "deviceLabel": "Device name",
+    "error": "Sign-in failed. Check your credentials.",
+    "checkingSession": "Checking your session…",
+    "sessionExpired": "Your session ended. Sign in again."
+  },
+  "lang": {
+    "en": "EN",
+    "mr": "मराठी",
+    "hi": "हिंदी"
   },
   "status": {
     "offline": "Offline — actions will sync when back online",
+    "queuedOffline": "Queued offline",
     "aiFallback": "Local guard mode — AI assistant paused"
+  },
+  "entryType": {
+    "VISITOR": "Visitor",
+    "DELIVERY": "Delivery",
+    "DAILY_HELP": "Daily help",
+    "CHILD_EXIT": "Child alert"
+  },
+  "delivery": {
+    "SWIGGY": "Swiggy",
+    "AMAZON": "Amazon",
+    "BLINKIT": "Blinkit",
+    "ZOMATO": "Zomato",
+    "OTHER": "Other"
+  },
+  "gate": {
+    "feedEmpty": "No entries yet. Tap + to log a visitor.",
+    "quickEntryTitle": "Quick entry",
+    "allWings": "All",
+    "wing": "Wing",
+    "flat": "Flat",
+    "flatSearch": "Search flat number",
+    "visitorName": "Visitor name",
+    "vehicle": "Vehicle plate (optional)",
+    "submitEntry": "Log entry",
+    "verifyTitle": "Verify guest pass",
+    "otp": "6-digit OTP",
+    "verify": "Verify",
+    "verified": "Pass verified",
+    "invalidOtp": "Invalid OTP — try again",
+    "queueEmpty": "Nothing waiting to sync",
+    "queueItem": "Queued request",
+    "flush": "Sync now"
+  },
+  "resident": {
+    "homeWelcome": "Welcome home",
+    "homeHint": "Gate alerts appear when someone rings your flat.",
+    "alertsEmpty": "No pending gate requests",
+    "approve": "Approve",
+    "deny": "Deny",
+    "leaveAtGate": "Leave at gate",
+    "decisionOk": "Decision saved",
+    "passesStub": "Digital passes — coming soon",
+    "noticesStub": "Society notices — coming soon"
+  },
+  "committee": {
+    "title": "Committee dashboard",
+    "stub": "Phase 1 Feature 2 — committee tools arrive next."
   },
   "a11y": {
     "primaryNav": "Primary navigation",
-    "close": "Close"
+    "close": "Close",
+    "language": "Language"
   },
   "playground": {
     "title": "Design playground",

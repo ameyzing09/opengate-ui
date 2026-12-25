@@ -5,6 +5,11 @@ import path from 'node:path'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+const devApiProxy =
+  process.env.VITE_DEV_API_PROXY ??
+  process.env.E2E_API_URL ??
+  'http://localhost:3000'
+
 export default defineConfig({
   plugins: [
     react(),
@@ -31,6 +36,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,svg,woff2}'],
+        clientsClaim: true,
+        skipWaiting: true,
       },
     }),
   ],
@@ -39,9 +46,16 @@ export default defineConfig({
       '@src': path.resolve(import.meta.dirname, 'src'),
     },
   },
+  server: {
+    proxy: {
+      '/api': { target: devApiProxy, changeOrigin: true },
+      '/health': { target: devApiProxy, changeOrigin: true },
+    },
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     globals: true,
+    exclude: ['**/node_modules/**', '**/dist/**', '**/e2e/**'],
   },
 })

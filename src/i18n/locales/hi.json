@@ -1,32 +1,103 @@
 {
   "app": {
     "name": "OpenGate",
-    "comingSoon": "निवासी अनुभव चरण 1 में शुरू होगा।",
-    "error": "कुछ गलत हो गया। जारी रखने के लिए ऐप पुनः लोड करें।"
+    "loading": "लोड हो रहा है…",
+    "comingSoon": "निवासी अनुभव Phase 1 में शुरू होगा।",
+    "error": "कुछ गलत हुआ। जारी रखने के लिए ऐप रीलोड करें।"
   },
   "nav": {
     "home": "होम",
     "gate": "गेट",
     "notices": "सूचनाएँ",
     "profile": "प्रोफ़ाइल",
-    "scan": "स्कैन"
+    "scan": "स्कैन",
+    "feed": "गेट फ़ीड",
+    "verify": "OTP जाँचें",
+    "queue": "ऑफ़लाइन कतार",
+    "alerts": "गेट अलर्ट",
+    "passes": "पास",
+    "quickEntry": "त्वरित प्रवेश"
+  },
+  "auth": {
+    "loginTitle": "OpenGate में साइन इन करें",
+    "identifier": "ईमेल या ID",
+    "secret": "पासवर्ड या गेट PIN",
+    "submit": "साइन इन",
+    "deviceLabel": "डिवाइस नाम",
+    "error": "साइन-इन विफल। विवरण जाँचें।",
+    "checkingSession": "आपका सत्र जाँचा जा रहा है…",
+    "sessionExpired": "आपका सत्र समाप्त हो गया। फिर से साइन इन करें।"
+  },
+  "lang": {
+    "en": "EN",
+    "mr": "मराठी",
+    "hi": "हिंदी"
   },
   "status": {
-    "offline": "ऑफ़लाइन — वापस आने पर कार्य सिंक होंगे",
-    "aiFallback": "स्थानीय गार्ड मोड — AI सहायक रोका गया"
+    "offline": "ऑफ़लाइन — ऑनलाइन आने पर कार्रवाइयाँ सिंक होंगी",
+    "queuedOffline": "ऑफ़लाइन कतार में",
+    "aiFallback": "स्थानीय गार्ड मोड — AI सहायक रुका"
+  },
+  "entryType": {
+    "VISITOR": "आगंतुक",
+    "DELIVERY": "डिलीवरी",
+    "DAILY_HELP": "दैनिक सहायता",
+    "CHILD_EXIT": "बच्चे की चेतावनी"
+  },
+  "delivery": {
+    "SWIGGY": "Swiggy",
+    "AMAZON": "Amazon",
+    "BLINKIT": "Blinkit",
+    "ZOMATO": "Zomato",
+    "OTHER": "अन्य"
+  },
+  "gate": {
+    "feedEmpty": "अभी कोई प्रवेश नहीं। + दबाकर लॉग करें।",
+    "quickEntryTitle": "त्वरित प्रवेश",
+    "allWings": "सभी",
+    "wing": "विंग",
+    "flat": "फ़्लैट",
+    "flatSearch": "फ़्लैट नंबर खोजें",
+    "visitorName": "आगंतुक का नाम",
+    "vehicle": "वाहन नंबर (वैकल्पिक)",
+    "submitEntry": "प्रवेश दर्ज करें",
+    "verifyTitle": "अतिथि पास जाँचें",
+    "otp": "6-अंकी OTP",
+    "verify": "जाँचें",
+    "verified": "पास सही",
+    "invalidOtp": "गलत OTP — फिर कोशिश करें",
+    "queueEmpty": "सिंक के लिए कुछ नहीं",
+    "queueItem": "कतार में अनुरोध",
+    "flush": "अभी सिंक करें"
+  },
+  "resident": {
+    "homeWelcome": "घर पर स्वागत है",
+    "homeHint": "जब कोई आपके फ़्लैट के लिए बजाएगा, गेट अलर्ट दिखेंगे।",
+    "alertsEmpty": "कोई लंबित गेट अनुरोध नहीं",
+    "approve": "प्रवेश स्वीकार करें",
+    "deny": "अस्वीकार",
+    "leaveAtGate": "गेट पर रखें",
+    "decisionOk": "निर्णय सहेजा गया",
+    "passesStub": "डिजिटल पास — जल्द",
+    "noticesStub": "सोसायटी सूचनाएँ — जल्द"
+  },
+  "committee": {
+    "title": "समिति डैशबोर्ड",
+    "stub": "Phase 1 Feature 2 — समिति उपकरण आगे आएंगे।"
   },
   "a11y": {
     "primaryNav": "मुख्य नेविगेशन",
-    "close": "बंद करें"
+    "close": "बंद करें",
+    "language": "भाषा"
   },
   "playground": {
     "title": "डिज़ाइन प्लेग्राउंड",
-    "openSheet": "नीचे की शीट खोलें",
-    "sheetTitle": "बंद करने के लिए नीचे खींचें",
-    "sheetBody": "इस शीट को खींचें या बैकड्रॉप पर टैप करें।",
-    "toggleOffline": "ऑफ़लाइन बैनर आज़माएँ",
+    "openSheet": "बॉटम शीट खोलें",
+    "sheetTitle": "बंद करने के लिए नीचे स्वाइप करें",
+    "sheetBody": "शीट खींचें या बैकड्रॉप पर टैप करें।",
+    "toggleOffline": "ऑफ़लाइन बैनर दिखाएँ",
     "language": "भाषा",
-    "loadingDemo": "टैप प्रतिक्रिया डेमो",
+    "loadingDemo": "टैप फ़ीडबैक",
     "activeTab": "सक्रिय टैब: {{tab}}"
   }
 }
