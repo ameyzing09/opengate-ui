@@ -4,7 +4,7 @@ FROM node:22.12.0-alpine AS build
 WORKDIR /app
 RUN corepack enable && corepack prepare pnpm@9.15.0 --activate
 COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY . .
 ARG VITE_BUILD_ID=unknown
 ENV VITE_BUILD_ID=${VITE_BUILD_ID}
