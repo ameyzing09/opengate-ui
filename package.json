@@ -13,7 +13,7 @@
     "lint:fix": "eslint . --fix && prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "gen:api": "openapi-typescript ../opengate-api/openapi.yaml -o src/generated/api-types.ts"
+    "gen:api": "pnpm --dir ../opengate-api export:openapi && openapi-typescript ../opengate-api/openapi.json -o src/generated/api-types.ts"
   },
   "dependencies": {
     "dexie": "^4.4.7",
