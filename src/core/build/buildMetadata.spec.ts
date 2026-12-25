@@ -1,0 +1,18 @@
+import { describe, expect, it } from 'vitest'
+import {
+  formatDeploymentLabel,
+  getBuildMetadata,
+} from '@src/core/build/buildMetadata'
+
+describe('buildMetadata', () => {
+  it('exposes version and build id from Vite env', () => {
+    expect(getBuildMetadata().version.length).toBeGreaterThan(0)
+    expect(getBuildMetadata().buildId.length).toBeGreaterThan(0)
+  })
+
+  it('formats a single deployment label', () => {
+    expect(
+      formatDeploymentLabel({ version: '1.2.3', buildId: 'abc1234' }),
+    ).toBe('v1.2.3 · abc1234')
+  })
+})

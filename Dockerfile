@@ -6,6 +6,8 @@ RUN corepack enable && corepack prepare pnpm@9.15.0 --activate
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
+ARG VITE_BUILD_ID=unknown
+ENV VITE_BUILD_ID=${VITE_BUILD_ID}
 RUN pnpm build
 
 FROM nginxinc/nginx-unprivileged:1.27-alpine

@@ -5,11 +5,13 @@ import { RouterProvider } from 'react-router-dom'
 import { ErrorBoundary } from '@src/app/ErrorBoundary'
 import { AppServicesProvider } from '@src/app/services/AppServicesProvider'
 import { router } from '@src/app/router'
+import { DeploymentVersionStamp } from '@src/design-system/primitives/DeploymentVersionStamp'
 
 export function AppRoot() {
   return (
     <ErrorBoundary>
       <AppServicesProvider>
+        <DeploymentVersionStamp />
         <MotionConfig reducedMotion="user">
           <Suspense fallback={<Splash />}>
             <RouterProvider router={router} />

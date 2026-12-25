@@ -1,0 +1,16 @@
+---
+description: Visible deployment version on every build and screen
+alwaysApply: true
+globs:
+  - src/**/*
+  - Dockerfile
+  - vite.config.ts
+---
+
+# Deployment version (strict)
+
+- **Every production image build** MUST set `VITE_BUILD_ID` (short git SHA or CI run id). `pnpm build` / Dockerfile must inject `VITE_APP_VERSION` from `package.json`.
+- **`DeploymentVersionStamp`** in `AppRoot` MUST stay mounted so **every route** shows `v{version} · {buildId}` (mono, top center).
+- **`logDeploymentVersion()`** in `main.tsx` MUST run once at startup (`console.info`).
+- Do not remove or hide the stamp behind feature flags. Bump `package.json` `version` for release-worthy UI changes.
+- Compose/CD: pass `build.args.VITE_BUILD_ID` when building `opengate-ui`; verify stamp after deploy.

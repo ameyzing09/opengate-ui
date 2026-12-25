@@ -10,6 +10,7 @@ test.describe('login error handling', () => {
     })
     await page.reload()
     await assertMobileHygiene(page)
+    await expect(page.getByTestId('deployment-version')).toBeVisible()
   })
 
   test('shows API message for invalid credentials', async ({ page }) => {
