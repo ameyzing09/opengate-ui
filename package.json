@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "gen:api": "pnpm --dir ../opengate-api export:openapi && openapi-typescript ../opengate-api/openapi.json -o src/generated/api-types.ts"
+    "gen:api": "pnpm --dir ../opengate-api export:openapi && openapi-typescript ../opengate-api/openapi.json -o src/generated/api-types.ts",
+    "prepare": "node scripts/install-githooks.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",
