@@ -10,3 +10,4 @@ globs: ["Dockerfile*", "nginx.conf", ".dockerignore"]
 - **Multi-stage only**: build with pinned Node/pnpm; serve `dist/` via non-root `nginxinc/nginx-unprivileged`.
 - Do not bake secrets or hardcoded LAN IPs into the frontend; call APIs through relative `/api/*` (Nginx proxy upstream).
 - PWA caching: `Cache-Control: no-cache` on `index.html`, `sw.js`, and `manifest.webmanifest`; `public, max-age=31536000, immutable` on hashed `/assets/*`.
+- Production UI builds MUST pass `VITE_BUILD_ID` build-arg (git SHA); see rule `16-deployment-version.mdc`.

@@ -1,9 +1,22 @@
 /// <reference types="vitest/config" />
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+
+const appVersion = (
+  JSON.parse(
+    readFileSync(path.join(import.meta.dirname, 'package.json'), 'utf8'),
+  ) as {
+    version: string
+  }
+).version
+const buildId =
+  process.env.VITE_BUILD_ID?.trim() ||
+  process.env.GITHUB_SHA?.slice(0, 7) ||
+  'dev'
 
 const devApiProxy =
   process.env.VITE_DEV_API_PROXY ??
@@ -11,6 +24,10 @@ const devApiProxy =
   'http://localhost:3000'
 
 export default defineConfig({
+  define: {
+    'import.meta.env.VITE_APP_VERSION': JSON.stringify(appVersion),
+    'import.meta.env.VITE_BUILD_ID': JSON.stringify(buildId),
+  },
   plugins: [
     react(),
     tailwindcss(),
