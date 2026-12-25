@@ -1,16 +1,37 @@
 ---
-description: Visible deployment version on every build and screen
+description: Visible package.json version on every build, screen, and deploy
 alwaysApply: true
 globs:
+  - package.json
   - src/**/*
   - Dockerfile
   - vite.config.ts
 ---
 
-# Deployment version (strict)
+# Deployment version (strict — all agents)
 
-- **Every production image build** MUST set `VITE_BUILD_ID` (short git SHA or CI run id). `pnpm build` / Dockerfile must inject `VITE_APP_VERSION` from `package.json`.
-- **`DeploymentVersionStamp`** in `AppRoot` MUST stay mounted so **every route** shows `v{version} · {buildId}` (mono, top center).
-- **`logDeploymentVersion()`** in `main.tsx` MUST run once at startup (`console.info`).
-- Do not remove or hide the stamp behind feature flags. Bump `package.json` `version` for release-worthy UI changes.
-- Compose/CD: pass `build.args.VITE_BUILD_ID` when building `opengate-ui`; verify stamp after deploy.
+## What users see
+
+- The **only** deployment marker on the UI is **`v{version}`** from **`package.json`** (`VITE_APP_VERSION` at build time).
+- **Never** show git SHA, CI run id, or `VITE_BUILD_ID` in `DeploymentVersionStamp` or any user-facing copy.
+- **`DeploymentVersionStamp`** in `AppRoot` MUST stay mounted so **every route** shows `v{version}` (mono, top center).
+- **`logDeploymentVersion()`** in `main.tsx` MUST run once at startup (`console.info`), including build id for operators only.
+
+## Build & CD
+
+- **Every production image build** MUST set `VITE_BUILD_ID` (short git SHA or CI run id). `pnpm build` / Dockerfile MUST inject `VITE_APP_VERSION` from `package.json` (see `vite.config.ts`).
+- Compose/CD: pass `build.args.VITE_BUILD_ID` when building `opengate-ui`; after deploy, confirm the stamp shows the bumped **`package.json` version**.
+
+## Semver bump (required before shipping UI changes)
+
+Agents MUST bump **`package.json` `version`** in the same PR/commit as any change that will be deployed. Use **semver** `MAJOR.MINOR.PATCH`:
+
+| Kind | Bump | Example |
+|------|------|---------|
+| **Patch** — copy, styling, small fix, no new routes/API surface | `0.0.X` | `0.1.0` → `0.1.1` |
+| **Minor** — new feature, screen, or notable UX | `0.X.0` | `0.1.1` → `0.2.0` |
+| **Major** — breaking auth/API contract, large incompatible redesign | `X.0.0` | `0.2.0` → `1.0.0` |
+
+- Reset lower segments to zero when bumping a higher segment (e.g. minor → `0.3.0`, major → `2.0.0`).
+- Do **not** deploy UI without a version bump when `src/` (or deploy-affecting config) changed.
+- Do not remove or hide the stamp behind feature flags.

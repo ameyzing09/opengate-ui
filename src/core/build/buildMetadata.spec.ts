@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  formatDeploymentConsoleLine,
   formatDeploymentLabel,
   getBuildMetadata,
 } from '@src/core/build/buildMetadata'
@@ -10,9 +11,15 @@ describe('buildMetadata', () => {
     expect(getBuildMetadata().buildId.length).toBeGreaterThan(0)
   })
 
-  it('formats a single deployment label', () => {
+  it('formats UI label from package version only', () => {
     expect(
       formatDeploymentLabel({ version: '1.2.3', buildId: 'abc1234' }),
-    ).toBe('v1.2.3 · abc1234')
+    ).toBe('v1.2.3')
+  })
+
+  it('includes build id in console line only', () => {
+    expect(
+      formatDeploymentConsoleLine({ version: '1.2.3', buildId: 'abc1234' }),
+    ).toBe('[OpenGate] deployment v1.2.3 (build abc1234)')
   })
 })

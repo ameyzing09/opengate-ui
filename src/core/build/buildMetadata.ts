@@ -10,12 +10,19 @@ export function getBuildMetadata(): BuildMetadata {
   }
 }
 
+/** User-visible label: package.json semver only (never git SHA / build id). */
 export function formatDeploymentLabel(
   meta: BuildMetadata = getBuildMetadata(),
 ): string {
-  return `v${meta.version} · ${meta.buildId}`
+  return `v${meta.version}`
+}
+
+export function formatDeploymentConsoleLine(
+  meta: BuildMetadata = getBuildMetadata(),
+): string {
+  return `[OpenGate] deployment ${formatDeploymentLabel(meta)} (build ${meta.buildId})`
 }
 
 export function logDeploymentVersion(): void {
-  console.info(`[OpenGate] deployment ${formatDeploymentLabel()}`)
+  console.info(formatDeploymentConsoleLine())
 }
