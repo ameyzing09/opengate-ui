@@ -44,6 +44,10 @@ export const gateEntrySchema = z.object({
 
 export const gateEntryListSchema = z.array(gateEntrySchema)
 
+export const gatePendingListResponseSchema = z.object({
+  data: gateEntryListSchema,
+})
+
 export const flatDirectoryItemSchema = z.object({
   flatId: z.string(),
   wing: z.string(),

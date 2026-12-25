@@ -5,6 +5,38 @@ import { IndexedDbOfflineQueue } from '@src/core/offline/IndexedDbOfflineQueue'
 import { GateService } from '@src/core/gate/GateService'
 
 describe('GateService', () => {
+  it('parses pending entries from wrapped API list response', async () => {
+    const http: IHttpClient = {
+      request: vi.fn().mockResolvedValue({
+        status: 200,
+        data: {
+          data: [
+            {
+              id: 'e1',
+              clientIdempotencyKey: 'k1',
+              flatId: 'f1',
+              entryType: 'DELIVERY',
+              status: 'PENDING',
+              isHighPriority: false,
+              isOfflineCaptured: false,
+              clientCapturedAt: '2026-01-01T00:00:00.000Z',
+              createdAt: '2026-01-01T00:00:00.000Z',
+              deliveryPartner: 'AMAZON',
+            },
+          ],
+          version: '0.1.0',
+        },
+      }),
+    }
+    const gate = new GateService(
+      http,
+      new IndexedDbOfflineQueue('test-pending'),
+    )
+    const items = await gate.listPending()
+    expect(items).toHaveLength(1)
+    expect(items[0]?.deliveryPartner).toBe('AMAZON')
+  })
+
   it('enqueues create entry when offline', async () => {
     vi.stubGlobal('navigator', { onLine: false })
     const http: IHttpClient = { request: vi.fn() }

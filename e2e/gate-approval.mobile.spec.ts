@@ -85,7 +85,14 @@ test.describe('Phase 1 gate approval (mobile)', () => {
     await page.getByPlaceholder(/flat number|फ्लॅट/i).fill('304')
     await page.getByRole('button', { name: 'B-304' }).click()
     await page.getByRole('button', { name: 'Amazon', exact: true }).click()
+    const entryCreated = page.waitForResponse(
+      (response) =>
+        response.request().method() === 'POST' &&
+        response.url().includes('/api/v1/gate/entries') &&
+        response.ok(),
+    )
     await page.getByRole('button', { name: 'प्रवेश नोंदवा' }).click()
+    await entryCreated
 
     const feedCard = page.getByRole('article').filter({ hasText: 'Amazon' })
     await expect(feedCard).toBeVisible()
