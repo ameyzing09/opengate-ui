@@ -7,15 +7,17 @@ export type BottomNavItem = {
   id: string
   label: string
   icon: LucideIcon
+  badge?: number
 }
 
 type BottomNavProps = {
   items: BottomNavItem[]
   activeId: string
-  fabIcon: LucideIcon
-  fabLabel: string
+  fabIcon?: LucideIcon
+  fabLabel?: string
+  showFab?: boolean
   onSelect: (id: string) => void
-  onFab: () => void
+  onFab?: () => void
 }
 
 const NAV_LAYOUT_ID = 'bottom-nav-indicator'
@@ -24,7 +26,8 @@ export function BottomNav({
   items,
   activeId,
   fabIcon: FabIcon,
-  fabLabel,
+  fabLabel = '',
+  showFab = true,
   onSelect,
   onFab,
 }: BottomNavProps) {
@@ -32,6 +35,7 @@ export function BottomNav({
   const tabs = items.slice(0, 4)
   const left = tabs.slice(0, 2)
   const right = tabs.slice(2, 4)
+  const cols = showFab ? 'grid-cols-5' : 'grid-cols-4'
 
   return (
     <nav
@@ -39,24 +43,41 @@ export function BottomNav({
       style={{ paddingBottom: 'max(0.5rem, var(--safe-bottom))' }}
       aria-label={t('a11y.primaryNav')}
     >
-      <div className="mx-auto grid max-w-[var(--shell-max)] grid-cols-5 items-end gap-1 px-2 pb-2 sm:max-w-3xl">
-        {left.map((item) => (
-          <NavTab
-            key={item.id}
-            item={item}
-            active={item.id === activeId}
-            onSelect={onSelect}
-          />
-        ))}
-        <FabButton icon={FabIcon} label={fabLabel} onFab={onFab} />
-        {right.map((item) => (
-          <NavTab
-            key={item.id}
-            item={item}
-            active={item.id === activeId}
-            onSelect={onSelect}
-          />
-        ))}
+      <div
+        className={`mx-auto grid max-w-[var(--shell-max)] ${cols} items-end gap-1 px-2 pb-2 sm:max-w-3xl`}
+      >
+        {showFab ? (
+          <>
+            {left.map((item) => (
+              <NavTab
+                key={item.id}
+                item={item}
+                active={item.id === activeId}
+                onSelect={onSelect}
+              />
+            ))}
+            {FabIcon && onFab ? (
+              <FabButton icon={FabIcon} label={fabLabel} onFab={onFab} />
+            ) : null}
+            {right.map((item) => (
+              <NavTab
+                key={item.id}
+                item={item}
+                active={item.id === activeId}
+                onSelect={onSelect}
+              />
+            ))}
+          </>
+        ) : (
+          tabs.map((item) => (
+            <NavTab
+              key={item.id}
+              item={item}
+              active={item.id === activeId}
+              onSelect={onSelect}
+            />
+          ))
+        )}
       </div>
     </nav>
   )
@@ -86,7 +107,19 @@ function NavTab({
           className="absolute inset-1 rounded-lg bg-[var(--bg-elevated)]"
         />
       ) : null}
-      <Icon className="relative z-10 size-5" aria-hidden />
+      <span className="relative z-10 inline-flex">
+        <Icon className="size-5" aria-hidden />
+        {item.badge && item.badge > 0 ? (
+          <motion.span
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={snappy}
+            className="absolute -right-2 -top-1 min-w-4 rounded-full bg-[var(--danger)] px-1 text-[9px] font-bold text-[var(--bg-canvas)]"
+          >
+            {item.badge > 9 ? '9+' : item.badge}
+          </motion.span>
+        ) : null}
+      </span>
       <span className="relative z-10">{item.label}</span>
     </button>
   )

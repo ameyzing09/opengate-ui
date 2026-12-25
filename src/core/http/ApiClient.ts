@@ -20,6 +20,7 @@ export type TokenRefreshHook = () => Promise<string | null>
 type ApiClientOptions = {
   baseUrl: string
   fetchFn?: typeof fetch
+  credentials?: RequestCredentials
   getAccessToken?: () => Promise<string | null>
   onRefreshToken?: TokenRefreshHook
 }
@@ -27,12 +28,14 @@ type ApiClientOptions = {
 export class ApiClient implements IHttpClient {
   private readonly baseUrl: string
   private readonly fetchFn: typeof fetch
+  private readonly credentials?: RequestCredentials
   private readonly getAccessToken?: () => Promise<string | null>
   private readonly onRefreshToken?: TokenRefreshHook
 
   constructor(options: ApiClientOptions) {
     this.baseUrl = options.baseUrl.replace(/\/$/, '')
     this.fetchFn = options.fetchFn ?? fetch.bind(globalThis)
+    this.credentials = options.credentials
     this.getAccessToken = options.getAccessToken
     this.onRefreshToken = options.onRefreshToken
   }
@@ -58,6 +61,7 @@ export class ApiClient implements IHttpClient {
     const response = await this.fetchFn(`${this.baseUrl}${input.path}`, {
       method: input.method ?? 'GET',
       headers,
+      credentials: this.credentials,
       body: input.body === undefined ? undefined : JSON.stringify(input.body),
     })
 
