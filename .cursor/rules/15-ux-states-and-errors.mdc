@@ -1,0 +1,18 @@
+---
+description: Async UX states, visible errors, and auth-aware HTTP handling
+alwaysApply: false
+globs:
+  - src/core/**/*.ts
+  - src/features/**/*.tsx
+  - src/app/**/*.tsx
+---
+
+# UX states & errors
+
+- Every async screen/route MUST render **Loading** (accessible, never blank), **Error** (`role="alert"` + human message + retry), **Empty**, and **Success**.
+- No silent `catch {}`; rejected API/network calls surface inline alert/toast or rethrow to a caller that does.
+- **401** on non-auth routes = session expired; network/5xx stay visible without wiping form input.
+- Exclude `/auth/login` and `/auth/refresh` from automatic 401 refresh/redirect interceptors.
+- Parse errors defensively: `message: string`, `message: string[]`, non-JSON 502/504 HTML.
+- Forms: native `<form onSubmit>` with `preventDefault()`; disable double-submit while pending.
+- E2E: at least one negative path per flow asserts visible `role="alert"`.

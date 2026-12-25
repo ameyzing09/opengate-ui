@@ -49,8 +49,55 @@ describe('ApiClient', () => {
       }),
     )
     const client = new ApiClient({ baseUrl: 'https://api.example', fetchFn })
-    await expect(client.request({ path: '/auth/login' })).rejects.toMatchObject({
-      message: 'Invalid credentials',
+    await expect(client.request({ path: '/auth/login' })).rejects.toMatchObject(
+      {
+        message: 'Invalid credentials',
+      },
+    )
+  })
+
+  it('does not call refresh hook on 401 for auth login', async () => {
+    const onRefreshToken = vi.fn<() => Promise<string | null>>()
+    const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response(JSON.stringify({ message: 'Invalid credentials' }), {
+        status: 401,
+        statusText: 'Unauthorized',
+      }),
+    )
+    const client = new ApiClient({
+      baseUrl: 'https://api.example',
+      fetchFn,
+      onRefreshToken,
     })
+    await expect(
+      client.request({ path: '/api/v1/auth/login', method: 'POST' }),
+    ).rejects.toMatchObject({ message: 'Invalid credentials' })
+    expect(onRefreshToken).not.toHaveBeenCalled()
+    expect(fetchFn).toHaveBeenCalledTimes(1)
+  })
+
+  it('throws readable message for HTML 502 gateway body', async () => {
+    const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response('<html><body>502 Bad Gateway</body></html>', {
+        status: 502,
+        statusText: 'Bad Gateway',
+      }),
+    )
+    const client = new ApiClient({ baseUrl: 'https://api.example', fetchFn })
+    await expect(
+      client.request({ path: '/api/v1/auth/login', method: 'POST' }),
+    ).rejects.toMatchObject({
+      message: 'Bad gateway — the server is temporarily unavailable.',
+    })
+  })
+
+  it('surfaces network failures as TypeError', async () => {
+    const fetchFn = vi
+      .fn<typeof fetch>()
+      .mockRejectedValue(new TypeError('Failed to fetch'))
+    const client = new ApiClient({ baseUrl: 'https://api.example', fetchFn })
+    await expect(client.request({ path: '/health' })).rejects.toBeInstanceOf(
+      TypeError,
+    )
   })
 })

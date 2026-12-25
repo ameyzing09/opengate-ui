@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { AppShell } from '@src/design-system/primitives/AppShell'
@@ -19,30 +19,33 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const { auth } = useAppServices()
+  const routeState = location.state as LoginLocationState | null
   const [identifier, setIdentifier] = useState('')
   const [secret, setSecret] = useState('')
   const [loading, setLoading] = useState(false)
-  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [formError, setFormError] = useState<string | null>(null)
   const [noticeMessage, setNoticeMessage] = useState<string | null>(null)
+  const errorMessage = formError ?? routeState?.authError ?? null
+  const displayNotice = noticeMessage ?? routeState?.authNotice ?? null
 
-  useEffect(() => {
-    const state = location.state as LoginLocationState | null
-    if (state?.authError) setErrorMessage(state.authError)
-    if (state?.authNotice) setNoticeMessage(state.authNotice)
-    if (state?.authError || state?.authNotice) {
+  const clearRouteFlash = () => {
+    if (routeState?.authError || routeState?.authNotice) {
       navigate(location.pathname, { replace: true, state: {} })
     }
-  }, [location.pathname, location.state, navigate])
+  }
 
-  const onSubmit = async () => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (loading) return
     setLoading(true)
-    setErrorMessage(null)
     setNoticeMessage(null)
+    setFormError(null)
+    clearRouteFlash()
     try {
       const profile = await auth.login({ identifier, secret })
       navigate(roleHomePath(profile.role), { replace: true })
     } catch (error: unknown) {
-      setErrorMessage(getApiErrorMessage(error) || t('auth.error'))
+      setFormError(getApiErrorMessage(error) || t('auth.error'))
     } finally {
       setLoading(false)
     }
@@ -62,10 +65,10 @@ export default function LoginPage() {
         secret={secret}
         loading={loading}
         errorMessage={errorMessage}
-        noticeMessage={noticeMessage}
+        noticeMessage={displayNotice}
         onIdentifier={setIdentifier}
         onSecret={setSecret}
-        onSubmit={() => void onSubmit()}
+        onSubmit={(event) => void onSubmit(event)}
       />
     </AppShell>
   )
@@ -88,11 +91,15 @@ function LoginForm({
   noticeMessage: string | null
   onIdentifier: (v: string) => void
   onSecret: (v: string) => void
-  onSubmit: () => void
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void
 }) {
   const { t } = useTranslation()
   return (
-    <section className="mx-auto flex w-full max-w-sm flex-col gap-4 rounded-2xl bg-[var(--bg-surface)] p-4 shadow-sm">
+    <form
+      className="mx-auto flex w-full max-w-sm flex-col gap-4 rounded-2xl bg-[var(--bg-surface)] p-4 shadow-sm"
+      onSubmit={onSubmit}
+      noValidate
+    >
       {errorMessage ? <AuthFeedbackBanner message={errorMessage} /> : null}
       {noticeMessage ? (
         <p
@@ -119,14 +126,11 @@ function LoginForm({
           value={secret}
           onChange={(e) => onSecret(e.target.value)}
           autoComplete="current-password"
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') onSubmit()
-          }}
         />
       </label>
-      <TactileButton loading={loading} onClick={onSubmit}>
+      <TactileButton type="submit" loading={loading} disabled={loading}>
         {t('auth.submit')}
       </TactileButton>
-    </section>
+    </form>
   )
 }

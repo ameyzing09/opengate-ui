@@ -18,6 +18,13 @@ export class ApiError extends Error {
 
 export type TokenRefreshHook = () => Promise<string | null>
 
+export function isAuthRefreshExemptPath(path: string): boolean {
+  const normalized = path.replace(/\?.*$/, '')
+  return (
+    normalized.endsWith('/auth/login') || normalized.endsWith('/auth/refresh')
+  )
+}
+
 type ApiClientOptions = {
   baseUrl: string
   fetchFn?: typeof fetch
@@ -66,7 +73,12 @@ export class ApiClient implements IHttpClient {
       body: input.body === undefined ? undefined : JSON.stringify(input.body),
     })
 
-    if (response.status === 401 && !retried && this.onRefreshToken) {
+    if (
+      response.status === 401 &&
+      !retried &&
+      this.onRefreshToken &&
+      !isAuthRefreshExemptPath(input.path)
+    ) {
       const refreshed = await this.onRefreshToken()
       if (refreshed) return this.execute<T>(input, true)
     }
