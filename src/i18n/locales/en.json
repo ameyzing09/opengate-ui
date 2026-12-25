@@ -24,7 +24,9 @@
     "secret": "Password or gate PIN",
     "submit": "Sign in",
     "deviceLabel": "Device name",
-    "error": "Sign-in failed. Check your credentials."
+    "error": "Sign-in failed. Check your credentials.",
+    "checkingSession": "Checking your session…",
+    "sessionExpired": "Your session ended. Sign in again."
   },
   "lang": {
     "en": "EN",

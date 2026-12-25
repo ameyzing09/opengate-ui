@@ -3,6 +3,7 @@ import type {
   HttpResponse,
   IHttpClient,
 } from '@src/core/interfaces/IHttpClient'
+import { resolveHttpErrorMessage } from '@src/core/http/apiErrorMessage'
 
 export class ApiError extends Error {
   constructor(
@@ -80,7 +81,11 @@ export class ApiClient implements IHttpClient {
       }
     }
     if (!response.ok) {
-      throw new ApiError(response.status, response.statusText, data)
+      throw new ApiError(
+        response.status,
+        resolveHttpErrorMessage(response.status, response.statusText, data),
+        data,
+      )
     }
     return { status: response.status, data }
   }

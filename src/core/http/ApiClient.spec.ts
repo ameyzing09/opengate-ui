@@ -40,4 +40,17 @@ describe('ApiClient', () => {
       ApiError,
     )
   })
+
+  it('uses API message body on errors', async () => {
+    const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response(JSON.stringify({ message: 'Invalid credentials' }), {
+        status: 401,
+        statusText: 'Unauthorized',
+      }),
+    )
+    const client = new ApiClient({ baseUrl: 'https://api.example', fetchFn })
+    await expect(client.request({ path: '/auth/login' })).rejects.toMatchObject({
+      message: 'Invalid credentials',
+    })
+  })
 })

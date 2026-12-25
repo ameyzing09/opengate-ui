@@ -3,7 +3,7 @@ import {
   meResponseSchema,
   type MeResponse,
 } from '@src/core/api/authSchemas'
-import type { ApiClient } from '@src/core/http/ApiClient'
+import { ApiError, type ApiClient } from '@src/core/http/ApiClient'
 import type {
   IAuthSessionStore,
   SessionTokens,
@@ -99,9 +99,13 @@ export class AuthSessionService implements IAuthSessionStore {
     if (!tokens) return null
     try {
       return await this.loadProfile()
-    } catch {
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        await this.clear()
+        return null
+      }
       await this.clear()
-      return null
+      throw error
     }
   }
 
