@@ -39,8 +39,10 @@ export function QuickEntrySheet({
 
   useEffect(() => {
     if (!open) return
-    void flats.listWings().then(setWings)
-    void flats.syncFromNetwork().catch(() => undefined)
+    void (async () => {
+      await flats.syncFromNetwork().catch(() => undefined)
+      setWings(await flats.listWings())
+    })()
   }, [open, flats])
 
   const submit = async () => {

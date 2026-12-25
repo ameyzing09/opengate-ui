@@ -1,6 +1,6 @@
 import {
-  gateEntryListSchema,
   gateEntrySchema,
+  gatePendingListResponseSchema,
   type GateEntry,
 } from '@src/core/api/gateSchemas'
 import type { IHttpClient } from '@src/core/interfaces/IHttpClient'
@@ -40,7 +40,7 @@ export class GateService {
       path: '/api/v1/gate/entries/pending',
       method: 'GET',
     })
-    return gateEntryListSchema.parse(data)
+    return gatePendingListResponseSchema.parse(data).data
   }
 
   async createEntry(

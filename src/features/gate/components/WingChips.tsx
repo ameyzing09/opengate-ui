@@ -14,7 +14,7 @@ export function WingChips({ wings, active, onSelect }: WingChipsProps) {
       <div className="snap-start shrink-0">
         <TactileButton
           variant={active ? 'ghost' : 'primary'}
-          className="!min-w-0 px-3"
+          className="min-w-[var(--tap-min)] px-3"
           onClick={() => onSelect(undefined)}
         >
           {t('gate.allWings')}
@@ -24,7 +24,7 @@ export function WingChips({ wings, active, onSelect }: WingChipsProps) {
         <div key={wing} className="snap-start shrink-0">
           <TactileButton
             variant={active === wing ? 'primary' : 'ghost'}
-            className="!min-w-0 px-3"
+            className="min-w-[var(--tap-min)] px-3"
             onClick={() => onSelect(wing)}
           >
             {wing}

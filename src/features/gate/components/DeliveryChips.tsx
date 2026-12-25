@@ -22,7 +22,7 @@ export function DeliveryChips({
         <div key={p} className="snap-start shrink-0">
           <TactileButton
             variant={value === p ? 'primary' : 'ghost'}
-            className="!min-w-0 px-3"
+            className="min-w-[var(--tap-min)] px-3"
             onClick={() => onPick(p)}
           >
             {t(`delivery.${p}`)}
