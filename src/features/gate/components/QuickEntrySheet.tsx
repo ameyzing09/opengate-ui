@@ -11,9 +11,10 @@ import { EntryTypeSegment } from '@src/features/gate/components/EntryTypeSegment
 import { FlatPicker } from '@src/features/gate/components/FlatPicker'
 import { WingChips } from '@src/features/gate/components/WingChips'
 import type { components } from '@src/generated/api-types'
-import { formatFlatLabel } from '@src/features/shared/formatFlatLabel'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
 import { QuickFields } from '@src/features/gate/components/QuickEntryFields'
+import { QuickEntryPhotoCapture } from '@src/features/gate/components/QuickEntryPhotoCapture'
+import { submitQuickEntry } from '@src/features/gate/components/quickEntrySubmit'
 
 type EntryType = components['schemas']['CreateGateEntryDto']['entryType']
 type Partner = components['schemas']['CreateGateEntryDto']['deliveryPartner']
@@ -41,6 +42,10 @@ export function QuickEntrySheet({
   const [wings, setWings] = useState<string[]>([])
   const [loading, setLoading] = useState(false)
   const [syncError, setSyncError] = useState<string | null>(null)
+  const [photoBlob, setPhotoBlob] = useState<Blob | null>(null)
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null)
+  const [photoError, setPhotoError] = useState<string | null>(null)
+  const [photoSkippedOffline, setPhotoSkippedOffline] = useState(false)
 
   useEffect(() => {
     if (!open) return
@@ -55,27 +60,24 @@ export function QuickEntrySheet({
     setLoading(true)
     setSyncError(null)
     try {
-      const result = await gate.createEntry({
-        flatId: flat.flatId,
-        flatNumber: formatFlatLabel(flat.wing, flat.flatNumber),
+      const outcome = await submitQuickEntry(gate, {
+        flat,
         entryType,
-        visitorName: entryType === 'VISITOR' ? visitorName : undefined,
-        deliveryPartner: entryType === 'DELIVERY' ? partner : undefined,
-        vehicleNumber: vehicle || undefined,
-        clientCapturedAt: new Date().toISOString(),
+        visitorName,
+        partner,
+        vehicle,
+        photoBlob,
+        online,
       })
-      if (result.mode === 'queued' && online) {
+      setPhotoSkippedOffline(outcome.photoSkippedOffline)
+      if (outcome.mode === 'queued' && online) {
         const flushed = await gate.flushOfflineQueue()
         if (!flushed.ok) {
           setSyncError(flushed.message || t('gate.syncFailed'))
           return
         }
       }
-      onLogged({
-        ...result.entry,
-        wing: flat.wing,
-        flatNumber: flat.flatNumber,
-      })
+      onLogged(outcome.entry)
       onClose()
     } catch (err: unknown) {
       setSyncError(getApiErrorMessage(err))
@@ -106,6 +108,31 @@ export function QuickEntrySheet({
           onVisitor={setVisitorName}
           onVehicle={setVehicle}
         />
+        {entryType === 'VISITOR' || entryType === 'DELIVERY' ? (
+          <>
+            {photoError ? (
+              <p className="text-sm text-[var(--danger)]" role="alert">
+                {photoError}
+              </p>
+            ) : null}
+            <QuickEntryPhotoCapture
+              previewUrl={photoPreview}
+              onBlob={(blob) => {
+                if (photoPreview?.startsWith('blob:')) {
+                  URL.revokeObjectURL(photoPreview)
+                }
+                setPhotoBlob(blob)
+                setPhotoPreview(blob ? URL.createObjectURL(blob) : null)
+              }}
+              onError={setPhotoError}
+            />
+          </>
+        ) : null}
+        {photoSkippedOffline ? (
+          <p className="text-sm text-[var(--text-muted)]" role="status">
+            {t('gate.photoSkippedOffline')}
+          </p>
+        ) : null}
         <TactileButton
           loading={loading}
           disabled={!flat}

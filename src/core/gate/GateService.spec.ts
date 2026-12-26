@@ -1,10 +1,14 @@
 import 'fake-indexeddb/auto'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { IHttpClient } from '@src/core/interfaces/IHttpClient'
 import { IndexedDbOfflineQueue } from '@src/core/offline/IndexedDbOfflineQueue'
 import { GateService } from '@src/core/gate/GateService'
 
 describe('GateService', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
   it('parses pending entries from wrapped API list response', async () => {
     const http: IHttpClient = {
       request: vi.fn().mockResolvedValue({
@@ -121,6 +125,5 @@ describe('GateService', () => {
     })
     expect(result.mode).toBe('queued')
     expect(http.request).not.toHaveBeenCalled()
-    vi.unstubAllGlobals()
   })
 })

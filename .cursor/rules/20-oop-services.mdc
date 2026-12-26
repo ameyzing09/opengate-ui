@@ -10,4 +10,5 @@ globs:
 - Pure **TypeScript classes** implementing explicit `I*` interfaces under `src/core/interfaces/`.
 - **No** React, hooks, or UI imports in `src/core/**`.
 - HTTP via `ApiClient`; offline guard actions via `IndexedDbOfflineQueue` (UUID `idempotencyKey`).
+- API **list** GET responses use the `{ data, version? }` envelope — parse with `wrappedListSchema(...)` from `src/core/http/wrappedListSchema.ts`, not a bare array.
 - Each service class has a paired **`*.spec.ts`** Vitest unit test in the same folder.

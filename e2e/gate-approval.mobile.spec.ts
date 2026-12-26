@@ -110,7 +110,10 @@ test.describe('Phase 1 gate approval (mobile)', () => {
     await expect(page).toHaveURL(/\/home/)
     await assertMobileHygiene(page)
 
-    await page.getByRole('button', { name: /gate alerts|गेट सूचना/i }).click()
+    await page
+      .getByRole('navigation', { name: /primary navigation/i })
+      .getByRole('button', { name: /gate alerts|गेट सूचना/i })
+      .click()
     const amazonCards = page.getByRole('article').filter({ hasText: 'Amazon' })
     await expect(amazonCards.first()).toBeVisible({ timeout: 15_000 })
     const pendingCount = await amazonCards.count()

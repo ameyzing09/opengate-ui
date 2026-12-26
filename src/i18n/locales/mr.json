@@ -17,7 +17,10 @@
     "queue": "ऑफलाइन रांग",
     "alerts": "गेट सूचना",
     "passes": "पास",
-    "quickEntry": "जलद प्रवेश"
+    "quickEntry": "जलद प्रवेश",
+    "tools": "साधने",
+    "dailyHelp": "दैनिक मदत",
+    "vehicles": "वाहने"
   },
   "auth": {
     "loginTitle": "OpenGate मध्ये साइन इन करा",
@@ -70,7 +73,71 @@
     "queueEmpty": "समक्रमणासाठी काही नाही",
     "queueItem": "रांगेत विनंती",
     "flush": "आता समक्रमित करा",
-    "syncFailed": "काही रांगेतले प्रवेश समक्रमित होऊ शकले नाहीत. पुन्हा प्रयत्न करा."
+    "syncFailed": "काही रांगेतले प्रवेश समक्रमित होऊ शकले नाहीत. पुन्हा प्रयत्न करा.",
+    "takePhoto": "फोटो घ्या",
+    "retakePhoto": "पुन्हा घ्या",
+    "removePhoto": "फोटो काढा",
+    "photoSkippedOffline": "ऑफलाइन असताना फोटो वगळला",
+    "photoError": {
+      "NOT_IMAGE": "कृपया प्रतिमा फाइल निवडा.",
+      "DECODE_FAILED": "हा फोटो वाचता आला नाही.",
+      "CANVAS_UNAVAILABLE": "या डिव्हाइसवर फोटो संकुचन उपलब्ध नाही.",
+      "ENCODE_FAILED": "अपलोडसाठी फोटो तयार होऊ शकला नाही.",
+      "UNKNOWN": "फोटो प्रक्रिया होऊ शकला नाही."
+    }
+  },
+  "dailyHelp": {
+    "pinLabel": "६-अंकी कर्मचारी PIN",
+    "qrFallback": "किंवा QR मजकूर पेस्ट करा",
+    "qrPlaceholder": "OPENGATE:HELP:…",
+    "checkInOut": "आत / बाहेर नोंद",
+    "checkedIn": "आत आले",
+    "checkedOut": "बाहेर गेले",
+    "onSiteTitle": "सध्या आत असलेले कर्मचारी",
+    "onSiteEmpty": "सध्या कोणीही दैनिक मदत आत नोंदलेला नाही.",
+    "role": {
+      "MAID": "मोलकरीण / बाई",
+      "COOK": "स्वयंपाकी",
+      "DRIVER": "ड्रायव्हर",
+      "NANNY": "आया",
+      "GARDENER": "माळी",
+      "OTHER": "कर्मचारी"
+    }
+  },
+  "vehicles": {
+    "searchLabel": "नंबराने शोधा",
+    "searchPlaceholder": "MH 12 AB 1234",
+    "searchEmpty": "त्या नंबरशी जुळणारे वाहन नाही.",
+    "sticker": "स्टिकर {{number}}",
+    "stickerLabel": "अधिकृत स्टिकर क्रमांक",
+    "saveSticker": "स्टिकर जतन करा",
+    "plateLabel": "वाहन क्रमांक",
+    "add": "वाहन जोडा",
+    "addAction": "वाहन जतन करा",
+    "remove": "काढा",
+    "myFlatTitle": "माझ्या फ्लॅटची वाहने",
+    "myFlatCta": "माझ्या फ्लॅटची वाहने",
+    "myFlatEmpty": "तुमच्या फ्लॅटसाठी अद्याप वाहन नोंदलेले नाही.",
+    "registerCommittee": "वाहन नोंदवा",
+    "type": {
+      "TWO_WHEELER": "दुचाकी",
+      "FOUR_WHEELER": "चारचाकी",
+      "EV": "इलेक्ट्रिक",
+      "OTHER": "इतर"
+    }
+  },
+  "directory": {
+    "title": "निर्देशिका",
+    "segmentHelp": "दैनिक मदत",
+    "segmentVehicles": "वाहने",
+    "addStaff": "दैनिक मदत नोंदवा",
+    "staffName": "पूर्ण नाव",
+    "registerStaff": "कर्मचारी नोंद तयार करा",
+    "staffQr": "कर्मचारी QR बॅज",
+    "staffEmpty": "अद्याप दैनिक मदत नोंदलेली नाही.",
+    "linkFlat": "फ्लॅट जोडा / काढा",
+    "cancelLink": "रद्द",
+    "noFlats": "कोणतेही फ्लॅट जोडलेले नाहीत"
   },
   "ux": {
     "retry": "पुन्हा प्रयत्न करा"
@@ -129,14 +196,21 @@
     "approve": "प्रवेश मंजूर करा",
     "deny": "नाकारा",
     "leaveAtGate": "गेटवर ठेवा",
-    "decisionOk": "निर्णय जतन केला"
+    "decisionOk": "निर्णय जतन केला",
+    "viewPhoto": "भेट देणाऱ्याचा फोटो पाहा",
+    "visitorPhoto": "भेट देणाऱ्याचा फोटो",
+    "dailyHelpToday": "आजची दैनिक मदत",
+    "dailyHelpEmpty": "आज तुमच्या फ्लॅटशी जोडलेली कोणतीही आगमन/निघण नोंद नाही.",
+    "dailyHelpEntered": "{{name}} ({{role}}) — {{time}} वाजता आत आले",
+    "dailyHelpLeft": "{{name}} ({{role}}) — {{time}} वाजता बाहेर गेले"
   },
   "committee": {
     "title": "समिती डॅशबोर्ड",
     "nav": {
       "audit": "ऑडिट लॉग",
       "publish": "सूचना आणि मतदान",
-      "overview": "आढावा"
+      "overview": "आढावा",
+      "directory": "निर्देशिका"
     },
     "overviewTitle": "सोसायटी आढावा",
     "overviewBody": "परिपत्रके प्रकाशित करा, मतदाने चालवा आणि रहिवाशांना माहिती द्या.",

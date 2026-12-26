@@ -4,6 +4,7 @@ import type { GateEntry } from '@src/core/api/gateSchemas'
 import { EntryTypeBadge } from '@src/features/shared/EntryTypeBadge'
 import { formatFlatLabel } from '@src/features/shared/formatFlatLabel'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
+import { EntryPhotoThumb } from '@src/features/resident/components/EntryPhotoThumb'
 
 type PendingAlertCardProps = {
   entry: GateEntry
@@ -29,11 +30,14 @@ export function PendingAlertCard({ entry, onDecision }: PendingAlertCardProps) {
         <EntryTypeBadge type={entry.entryType} />
         <span className="text-xs text-[var(--text-muted)]">{time}</span>
       </div>
-      <div>
-        <p className="text-base font-semibold">{title}</p>
-        <p className="text-sm text-[var(--text-muted)]">
-          {formatFlatLabel(entry.wing, entry.flatNumber)}
-        </p>
+      <div className="flex gap-3">
+        <div className="flex-1">
+          <p className="text-base font-semibold">{title}</p>
+          <p className="text-sm text-[var(--text-muted)]">
+            {formatFlatLabel(entry.wing, entry.flatNumber)}
+          </p>
+        </div>
+        {entry.hasPhoto ? <EntryPhotoThumb entryId={entry.id} /> : null}
       </div>
       <ActionRow entry={entry} onDecision={onDecision} />
     </motion.article>

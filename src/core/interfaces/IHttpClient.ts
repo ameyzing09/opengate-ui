@@ -4,7 +4,9 @@ export type HttpRequest = {
   path: string
   method?: HttpMethod
   body?: unknown
+  formData?: FormData
   headers?: Record<string, string>
+  responseType?: 'json' | 'blob'
 }
 
 export type HttpResponse<T> = {

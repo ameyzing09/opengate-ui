@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   Megaphone,
   ScrollText,
+  Users,
 } from 'lucide-react'
 
 type TFn = (key: string) => string
@@ -17,6 +18,7 @@ export function committeeNavItems(
     return [
       { id: 'audit', label: t('committee.nav.audit'), icon: ScrollText },
       { id: 'publish', label: t('committee.nav.publish'), icon: Megaphone },
+      { id: 'directory', label: t('committee.nav.directory'), icon: Users },
       {
         id: 'overview',
         label: t('committee.nav.overview'),
@@ -27,6 +29,7 @@ export function committeeNavItems(
   if (role === 'SECRETARY') {
     return [
       { id: 'publish', label: t('committee.nav.publish'), icon: Megaphone },
+      { id: 'directory', label: t('committee.nav.directory'), icon: Users },
       {
         id: 'overview',
         label: t('committee.nav.overview'),

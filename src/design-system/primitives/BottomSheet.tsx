@@ -1,7 +1,8 @@
 import { AnimatePresence, motion, type PanInfo } from 'motion/react'
 import type { ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
-import { sheet } from '@src/design-system/motion'
+import { sheet as sheetMotion } from '@src/design-system/motion'
 import { X } from 'lucide-react'
 
 type BottomSheetProps = {
@@ -25,7 +26,7 @@ export function BottomSheet({
     if (info.offset.y > DISMISS_OFFSET || info.velocity.y > 600) onClose()
   }
 
-  return (
+  const overlay = (
     <AnimatePresence>
       {open ? (
         <>
@@ -43,7 +44,7 @@ export function BottomSheet({
             initial={{ opacity: 0, y: '100%' }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: '100%' }}
-            transition={sheet}
+            transition={sheetMotion}
             drag="y"
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0.05, bottom: 0.35 }}
@@ -66,6 +67,9 @@ export function BottomSheet({
       ) : null}
     </AnimatePresence>
   )
+
+  if (typeof document === 'undefined') return overlay
+  return createPortal(overlay, document.body)
 }
 
 function SheetHeader({
