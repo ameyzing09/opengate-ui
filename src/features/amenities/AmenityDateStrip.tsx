@@ -1,0 +1,39 @@
+import { TactileButton } from '@src/design-system/primitives/TactileButton'
+import {
+  addDays,
+  formatDateKey,
+} from '@src/features/amenities/amenitySlotUtils'
+
+export function AmenityDateStrip({
+  anchor,
+  value,
+  onPick,
+}: {
+  anchor: Date
+  value: string
+  onPick: (key: string) => void
+}) {
+  const days = Array.from({ length: 7 }, (_, i) => addDays(anchor, i))
+  return (
+    <div className="scrollbar-none flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1">
+      {days.map((d) => {
+        const key = formatDateKey(d)
+        const label = d.toLocaleDateString(undefined, {
+          weekday: 'short',
+          day: 'numeric',
+        })
+        return (
+          <div key={key} className="snap-start shrink-0">
+            <TactileButton
+              variant={value === key ? 'primary' : 'ghost'}
+              className="min-h-[var(--tap-min)] px-3"
+              onClick={() => onPick(key)}
+            >
+              {label}
+            </TactileButton>
+          </div>
+        )
+      })}
+    </div>
+  )
+}

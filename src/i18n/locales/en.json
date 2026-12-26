@@ -147,6 +147,97 @@
     "cardPasses": "Active guest passes",
     "cardNotices": "Unread notices"
   },
+  "services": {
+    "title": "Society services",
+    "backHome": "Back to home",
+    "segment": {
+      "helpdesk": "Helpdesk",
+      "amenities": "Amenities"
+    }
+  },
+  "helpdesk": {
+    "raiseCta": "+ Raise complaint",
+    "raiseTitle": "Raise a complaint",
+    "submitComplaint": "Submit complaint",
+    "titleLabel": "Short title",
+    "descriptionLabel": "Describe the issue",
+    "attachPhoto": "Attach photo",
+    "viewPhoto": "View ticket photo",
+    "empty": "No complaints for your flat yet.",
+    "cancelTicket": "Cancel ticket",
+    "confirmCancel": "Yes, cancel",
+    "assignee": "Assigned to {{name}}",
+    "ratePrompt": "How was the resolution?",
+    "rateComment": "Optional comment",
+    "submitRating": "Submit rating & close",
+    "starLabel": "Rate {{count}} stars",
+    "queueTitle": "Helpdesk queue",
+    "manageCta": "Manage",
+    "manageTitle": "Ticket {{id}}",
+    "assigneeLabel": "Assign to staff or vendor",
+    "assignAction": "Assign",
+    "resolutionNote": "Resolution note",
+    "escalateAction": "Escalate",
+    "resolveAction": "Mark resolved",
+    "category": {
+      "PLUMBING": "Plumbing",
+      "ELECTRICAL": "Electrical",
+      "LIFT": "Lift",
+      "HOUSEKEEPING": "Housekeeping",
+      "SECURITY": "Security",
+      "OTHER": "Other"
+    },
+    "priority": {
+      "LOW": "Low",
+      "MEDIUM": "Medium",
+      "HIGH": "High"
+    },
+    "status": {
+      "OPEN": "Open",
+      "IN_PROGRESS": "In progress",
+      "ESCALATED": "Escalated",
+      "RESOLVED": "Resolved",
+      "CLOSED": "Closed",
+      "CANCELLED": "Cancelled"
+    },
+    "filter": {
+      "ALL": "All",
+      "OPEN": "Open",
+      "IN_PROGRESS": "In progress",
+      "ESCALATED": "Escalated",
+      "RESOLVED": "Resolved"
+    }
+  },
+  "amenities": {
+    "available": "Available",
+    "booked": "Booked",
+    "yourBooking": "Your booking",
+    "cancelBooking": "Cancel",
+    "confirmTitle": "Confirm booking",
+    "confirmBooking": "Confirm booking",
+    "purpose": "Purpose (optional)",
+    "slotRange": "{{start}} – {{end}}",
+    "conflict": "That slot was just booked. The timeline was refreshed.",
+    "myUpcoming": "My upcoming bookings",
+    "myUpcomingEmpty": "No upcoming bookings.",
+    "slotsEmpty": "No slots for this day.",
+    "adminTitle": "Amenity management",
+    "addCta": "+ Add amenity",
+    "addTitle": "New amenity",
+    "addAction": "Create amenity",
+    "nameLabel": "Amenity name",
+    "openHour": "Opens at (hour, 24h)",
+    "closeHour": "Closes at (hour, 24h)",
+    "slotMinutes": "Slot duration (minutes)",
+    "maxHours": "Max booking hours",
+    "advanceDays": "Max advance days",
+    "active": "Active",
+    "inactive": "Inactive",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "viewBookings": "Bookings",
+    "adminBookingsTitle": "{{name}} bookings"
+  },
   "passes": {
     "empty": "No guest passes yet. Create one for your visitor.",
     "createFab": "Create guest pass",
@@ -210,7 +301,12 @@
       "audit": "Audit log",
       "publish": "Notices & polls",
       "overview": "Overview",
-      "directory": "Directory"
+      "directory": "Directory",
+      "operations": "Operations"
+    },
+    "ops": {
+      "helpdesk": "Helpdesk",
+      "amenities": "Amenities"
     },
     "overviewTitle": "Society overview",
     "overviewBody": "Publish circulars, run polls, and keep residents informed.",

@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
-import { Car } from 'lucide-react'
+import { Car, Wrench } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
 import { useAppServices } from '@src/app/services/useAppServices'
@@ -20,6 +21,7 @@ export function ResidentOverview({
   onNavigate,
 }: ResidentOverviewProps) {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const { gate, passes, notices } = useAppServices()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -87,6 +89,10 @@ export function ResidentOverview({
         ))}
       </div>
       <DailyHelpTodayStrip active={active} />
+      <TactileButton variant="ghost" onClick={() => navigate('/home/services')}>
+        <Wrench className="size-4" aria-hidden />
+        {t('services.title')}
+      </TactileButton>
       <TactileButton variant="ghost" onClick={() => setVehiclesOpen(true)}>
         <Car className="size-4" aria-hidden />
         {t('vehicles.myFlatCta')}

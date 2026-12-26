@@ -1,0 +1,51 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import type { HelpdeskPhotoKind } from '@src/core/api/helpdeskSchemas'
+import { BottomSheet } from '@src/design-system/primitives/BottomSheet'
+import { useTicketPhotoUrl } from '@src/features/helpdesk/hooks/useTicketPhotoUrl'
+import { InlineAlert } from '@src/features/shared/InlineAlert'
+import { LoadingLine } from '@src/features/shared/LoadingLine'
+
+type Props = { ticketId: string; kind: HelpdeskPhotoKind }
+
+export function TicketPhotoThumb({ ticketId, kind }: Props) {
+  const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+  const { url, loading, error } = useTicketPhotoUrl(
+    ticketId,
+    kind,
+    true,
+    attempt,
+  )
+  if (loading) return <LoadingLine />
+  if (error) {
+    return (
+      <InlineAlert message={error} onRetry={() => setAttempt((n) => n + 1)} />
+    )
+  }
+  if (!url) return null
+  return (
+    <>
+      <button
+        type="button"
+        className="min-h-[var(--tap-min)] min-w-[var(--tap-min)] overflow-hidden rounded-xl"
+        onClick={() => setOpen(true)}
+        aria-label={t('helpdesk.viewPhoto')}
+      >
+        <img src={url} alt="" className="size-16 object-cover" loading="lazy" />
+      </button>
+      <BottomSheet
+        open={open}
+        title={t('helpdesk.viewPhoto')}
+        onClose={() => setOpen(false)}
+      >
+        <img
+          src={url}
+          alt=""
+          className="max-h-[60vh] w-full rounded-xl object-contain"
+        />
+      </BottomSheet>
+    </>
+  )
+}
