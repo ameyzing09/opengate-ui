@@ -1,5 +1,5 @@
 import {
-  guestPassListSchema,
+  guestPassListResponseSchema,
   guestPassSchema,
   type GuestPass,
 } from '@src/core/api/communitySchemas'
@@ -16,7 +16,7 @@ export class GuestPassService {
       path: '/api/v1/gate/passes',
       method: 'GET',
     })
-    return guestPassListSchema.parse(data)
+    return guestPassListResponseSchema.parse(data).data
   }
 
   async create(dto: CreateGuestPassDto): Promise<GuestPass> {

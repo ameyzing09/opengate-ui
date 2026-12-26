@@ -94,7 +94,11 @@ test.describe('Phase 1 gate approval (mobile)', () => {
     await page.getByRole('button', { name: 'प्रवेश नोंदवा' }).click()
     await entryCreated
 
-    const feedCard = page.getByRole('article').filter({ hasText: 'Amazon' })
+    const feedCard = page
+      .getByRole('article')
+      .filter({ hasText: 'Amazon' })
+      .filter({ hasText: 'B-304' })
+      .first()
     await expect(feedCard).toBeVisible()
     await expect(feedCard).toContainText('B-304')
     await assertNoResidentPhoneInDom(page)

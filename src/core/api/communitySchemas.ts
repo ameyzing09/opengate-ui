@@ -23,6 +23,11 @@ export const guestPassSchema = z.object({
 
 export const guestPassListSchema = z.array(guestPassSchema)
 
+export const guestPassListResponseSchema = z.object({
+  data: guestPassListSchema,
+  version: z.string().optional(),
+})
+
 const noticeCategorySchema = z.enum([
   'GENERAL',
   'MAINTENANCE',

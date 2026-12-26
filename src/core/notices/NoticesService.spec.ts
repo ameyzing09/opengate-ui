@@ -29,4 +29,24 @@ describe('NoticesService', () => {
     const page = await svc.list()
     expect(page.items).toHaveLength(1)
   })
+
+  it('posts read receipt for a notice', async () => {
+    const http: IHttpClient = {
+      request: vi.fn().mockResolvedValue({
+        status: 200,
+        data: {
+          noticeId: 'n1',
+          hasRead: true,
+          readAt: '2026-01-02T12:00:00.000Z',
+        },
+      }),
+    }
+    const svc = new NoticesService(http)
+    const receipt = await svc.markRead('n1')
+    expect(receipt.hasRead).toBe(true)
+    expect(http.request).toHaveBeenCalledWith({
+      path: '/api/v1/notices/n1/read',
+      method: 'POST',
+    })
+  })
 })

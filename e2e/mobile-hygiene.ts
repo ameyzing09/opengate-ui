@@ -26,19 +26,17 @@ async function assertTapTargets(
   }
 }
 
+const BOTTOM_SHEET_ROOT = '.fixed.inset-x-0.bottom-0.z-50 .rounded-t-2xl'
+
 export async function assertMobileHygiene(page: Page): Promise<void> {
   await assertNoHorizontalOverflow(page)
   await assertTapTargets(page, 'nav.fixed.bottom-0')
   const sheetOpen = await page
-    .locator('h2')
-    .filter({ hasText: /जलद प्रवेश|Quick entry/ })
+    .locator(BOTTOM_SHEET_ROOT)
     .isVisible()
     .catch(() => false)
   if (sheetOpen) {
-    await assertTapTargets(
-      page,
-      '.fixed.inset-x-0.bottom-0.z-50 .rounded-t-2xl',
-    )
+    await assertTapTargets(page, BOTTOM_SHEET_ROOT)
   }
 }
 

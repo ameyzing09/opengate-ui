@@ -7,17 +7,20 @@ describe('GuestPassService', () => {
     const http: IHttpClient = {
       request: vi.fn().mockResolvedValue({
         status: 200,
-        data: [
-          {
-            id: 'p1',
-            guestName: 'A',
-            status: 'ACTIVE',
-            validFrom: '2026-01-01T00:00:00.000Z',
-            validUntil: '2026-01-01T06:00:00.000Z',
-            createdAt: '2026-01-01T00:00:00.000Z',
-            otpCode: '123456',
-          },
-        ],
+        data: {
+          data: [
+            {
+              id: 'p1',
+              guestName: 'A',
+              status: 'ACTIVE',
+              validFrom: '2026-01-01T00:00:00.000Z',
+              validUntil: '2026-01-01T06:00:00.000Z',
+              createdAt: '2026-01-01T00:00:00.000Z',
+              otpCode: '123456',
+            },
+          ],
+          version: '0.2.0',
+        },
       }),
     }
     const svc = new GuestPassService(http)
