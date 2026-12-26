@@ -130,7 +130,7 @@ export function AmenitiesResidentView({ active }: Props) {
               {t('amenities.slotsEmpty')}
             </p>
           ) : (
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-3">
               {slots.map((slot) => (
                 <AmenitySlotRow
                   key={slot.startsAt}

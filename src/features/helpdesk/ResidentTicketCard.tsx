@@ -4,10 +4,12 @@ import type { HelpdeskTicket } from '@src/core/api/helpdeskSchemas'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
+import { HelpdeskCategoryBadge } from '@src/features/helpdesk/HelpdeskCategoryBadge'
 import { HelpdeskPriorityBadge } from '@src/features/helpdesk/HelpdeskPriorityBadge'
 import { HelpdeskStatusBadge } from '@src/features/helpdesk/HelpdeskStatusBadge'
-import { TicketPhotoThumb } from '@src/features/helpdesk/TicketPhotoThumb'
+import { TicketPhotoGallery } from '@src/features/helpdesk/TicketPhotoGallery'
 import { TicketRatingPanel } from '@src/features/helpdesk/TicketRatingPanel'
+import { TicketResolvedBlock } from '@src/features/helpdesk/TicketResolvedBlock'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
 
 type Props = { ticket: HelpdeskTicket; onChange: () => void }
@@ -34,12 +36,10 @@ export function ResidentTicketCard({ ticket, onChange }: Props) {
   }
 
   return (
-    <article className="flex flex-col gap-2 rounded-2xl bg-[var(--bg-surface)] p-4">
+    <article className="flex flex-col gap-3 rounded-2xl bg-[var(--bg-surface)] p-4">
       <header className="flex flex-wrap items-center gap-2">
         <span className="font-semibold">{ticket.ticketNumber}</span>
-        <span className="rounded-full bg-[var(--bg-elevated)] px-2 py-0.5 text-xs">
-          {t(`helpdesk.category.${ticket.category}`)}
-        </span>
+        <HelpdeskCategoryBadge category={ticket.category} />
         <HelpdeskPriorityBadge priority={ticket.priority} />
         <HelpdeskStatusBadge status={ticket.status} />
       </header>
@@ -50,9 +50,10 @@ export function ResidentTicketCard({ ticket, onChange }: Props) {
           {t('helpdesk.assignee', { name: ticket.assignedToName })}
         </p>
       ) : null}
-      {ticket.hasIssuePhoto ? (
-        <TicketPhotoThumb ticketId={ticket.id} kind="issue" />
+      {ticket.status !== 'RESOLVED' && ticket.status !== 'CLOSED' ? (
+        <TicketPhotoGallery ticket={ticket} />
       ) : null}
+      <TicketResolvedBlock ticket={ticket} />
       {error ? (
         <InlineAlert message={error} onRetry={() => void cancel()} />
       ) : null}
@@ -94,7 +95,7 @@ function CancelRow({
     )
   }
   return (
-    <div className="flex gap-2">
+    <div className="flex gap-3">
       <TactileButton variant="ghost" onClick={onDismiss}>
         {t('directory.cancelLink')}
       </TactileButton>

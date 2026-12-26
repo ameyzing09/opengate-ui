@@ -6,9 +6,13 @@ import { useTicketPhotoUrl } from '@src/features/helpdesk/hooks/useTicketPhotoUr
 import { InlineAlert } from '@src/features/shared/InlineAlert'
 import { LoadingLine } from '@src/features/shared/LoadingLine'
 
-type Props = { ticketId: string; kind: HelpdeskPhotoKind }
+type Props = {
+  ticketId: string
+  kind: HelpdeskPhotoKind
+  caption?: string
+}
 
-export function TicketPhotoThumb({ ticketId, kind }: Props) {
+export function TicketPhotoThumb({ ticketId, kind, caption }: Props) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -27,14 +31,26 @@ export function TicketPhotoThumb({ ticketId, kind }: Props) {
   if (!url) return null
   return (
     <>
-      <button
-        type="button"
-        className="min-h-[var(--tap-min)] min-w-[var(--tap-min)] overflow-hidden rounded-xl"
-        onClick={() => setOpen(true)}
-        aria-label={t('helpdesk.viewPhoto')}
-      >
-        <img src={url} alt="" className="size-16 object-cover" loading="lazy" />
-      </button>
+      <figure className="flex flex-col gap-1">
+        <button
+          type="button"
+          className="aspect-square w-20 overflow-hidden rounded-xl border border-[var(--border-subtle)]"
+          onClick={() => setOpen(true)}
+          aria-label={t('helpdesk.viewPhoto')}
+        >
+          <img
+            src={url}
+            alt=""
+            className="size-full object-cover"
+            loading="lazy"
+          />
+        </button>
+        {caption ? (
+          <figcaption className="text-center text-[10px] text-[var(--text-muted)]">
+            {caption}
+          </figcaption>
+        ) : null}
+      </figure>
       <BottomSheet
         open={open}
         title={t('helpdesk.viewPhoto')}

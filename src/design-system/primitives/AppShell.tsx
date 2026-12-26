@@ -19,9 +19,11 @@ export function AppShell({ header, footer, banner, children }: AppShellProps) {
       >
         {banner}
         {header ? (
-          <header className="shrink-0 px-4 pt-4">{header}</header>
+          <header className="shrink-0 px-4 pt-4 pb-1">{header}</header>
         ) : null}
-        <main className="flex-1 px-4 py-4 pb-28">{children}</main>
+        <main className="flex flex-1 flex-col gap-4 px-4 py-3 pb-28">
+          {children}
+        </main>
         {footer}
       </div>
     </div>

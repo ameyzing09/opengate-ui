@@ -24,7 +24,7 @@ async function openAmenities(page: Page): Promise<void> {
   await login(page, RESIDENT_EMAIL)
   await page.getByRole('button', { name: /society services/i }).click()
   await expect(page).toHaveURL(/\/home\/services/)
-  await page.getByRole('button', { name: /^Amenities$/ }).click()
+  await page.getByRole('tab', { name: /^Amenities$/ }).click()
   await expect(page.locator('nav.fixed.bottom-0')).toHaveCount(0)
   await expect(
     page.getByRole('button', { name: 'Clubhouse Hall' }),

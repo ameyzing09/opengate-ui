@@ -1,0 +1,15 @@
+---
+description: Visual hierarchy, spacing, badges, and sub-page chrome
+alwaysApply: false
+globs:
+  - src/design-system/**/*.tsx
+  - src/features/**/*.tsx
+---
+
+# Visual hierarchy & spacing
+
+- **Vertical rhythm**: `gap-3` / `space-y-3` (12px) between sibling interactive rows; `gap-4` / `space-y-4` (16px) between distinct sections. Interactive controls must not touch or visually merge.
+- **Primary accent**: solid `--accent` fill only for the **one** primary CTA per screen/sheet (e.g. `+ Raise complaint`). Segmented switches use a recessed `--bg-surface` track, `--bg-elevated` active pill, and crisp `--border-subtle` — never solid `--accent`.
+- **Badges** (never identical styling): **Category** = neutral subtle pill; **Priority** = `HIGH` `--danger`, `MEDIUM` `--warning`, `LOW` muted; **Status** = `CLOSED`/`RESOLVED` `--success`, `ESCALATED` `--danger`, `IN_PROGRESS` `--warning`, `OPEN` accent-tinted.
+- **Sub-page nav**: back = compact **44×44px** icon button inline in the top header beside the title — not a standalone pill in `<main>`.
+- **Photo thumbs**: subtle border, `object-cover`, fixed aspect ratio; caption `Issue` / `Proof` when multiple photo types appear on one card.
