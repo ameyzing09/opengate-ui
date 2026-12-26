@@ -4,17 +4,19 @@ import { useTranslation } from 'react-i18next'
 import { snappy } from '@src/design-system/motion'
 import type { GateEntry } from '@src/core/api/gateSchemas'
 import type { FlatRow } from '@src/core/gate/FlatsDirectoryDb'
+import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { FlatPicker } from '@src/features/gate/components/FlatPicker'
 import { GateEntryCard } from '@src/features/shared/GateEntryCard'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
+import { InlineAlert } from '@src/features/shared/InlineAlert'
 
 export function VerifyOtpPanel() {
   const { t } = useTranslation()
   const { gate, flats } = useAppServices()
   const [flat, setFlat] = useState<FlatRow | undefined>()
   const [otp, setOtp] = useState('')
-  const [shake, setShake] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [verified, setVerified] = useState<GateEntry | null>(null)
   const [loading, setLoading] = useState(false)
 
@@ -26,12 +28,12 @@ export function VerifyOtpPanel() {
     if (!flat || otp.length < 6) return
     setLoading(true)
     setVerified(null)
+    setError(null)
     try {
       const entry = await gate.verifyPass({ flatId: flat.flatId, otpCode: otp })
       setVerified(entry)
-    } catch {
-      setShake(true)
-      window.setTimeout(() => setShake(false), 400)
+    } catch (err: unknown) {
+      setError(getApiErrorMessage(err) || t('gate.invalidOtp'))
     } finally {
       setLoading(false)
     }
@@ -42,7 +44,7 @@ export function VerifyOtpPanel() {
       <FlatPicker value={flat?.flatId} onPick={setFlat} />
       <motion.input
         animate={
-          shake
+          error
             ? { transform: 'translateX(-8px)' }
             : { transform: 'translateX(0)' }
         }
@@ -55,8 +57,8 @@ export function VerifyOtpPanel() {
         value={otp}
         onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
       />
-      {shake ? (
-        <p className="text-sm text-[var(--danger)]">{t('gate.invalidOtp')}</p>
+      {error ? (
+        <InlineAlert message={error} onRetry={() => void verify()} />
       ) : null}
       <TactileButton loading={loading} onClick={() => void verify()}>
         {t('gate.verify')}

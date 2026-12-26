@@ -69,7 +69,58 @@
     "invalidOtp": "गलत OTP — फिर कोशिश करें",
     "queueEmpty": "सिंक के लिए कुछ नहीं",
     "queueItem": "कतार में अनुरोध",
-    "flush": "अभी सिंक करें"
+    "flush": "अभी सिंक करें",
+    "syncFailed": "कुछ कतारबद्ध प्रवेश सिंक नहीं हो सके। फिर कोशिश करें।"
+  },
+  "ux": {
+    "retry": "फिर कोशिश करें"
+  },
+  "home": {
+    "cardAlerts": "लंबित गेट अलर्ट",
+    "cardPasses": "सक्रिय अतिथि पास",
+    "cardNotices": "अपठित सूचनाएँ"
+  },
+  "passes": {
+    "empty": "अभी कोई अतिथि पास नहीं। मेहमान के लिए एक बनाएँ।",
+    "createFab": "अतिथि पास बनाएँ",
+    "createTitle": "नया अतिथि पास",
+    "createAction": "पास बनाएँ",
+    "guestName": "मेहमान का नाम",
+    "validity": {
+      "2h": "2 घंटे",
+      "6h": "6 घंटे",
+      "24h": "24 घंटे",
+      "CUSTOM": "कस्टम"
+    },
+    "share": "कॉपी / शेयर",
+    "shareTitle": "OpenGate अतिथि पास",
+    "shareFailed": "पास शेयर नहीं हो सका।",
+    "revoke": "रद्द करें",
+    "revokeConfirm": "यह अतिथि पास रद्द करें?",
+    "revokeFailed": "पास रद्द नहीं हो सका।",
+    "qrLabel": "अतिथि पास QR कोड",
+    "status": {
+      "UPCOMING": "आगामी",
+      "ACTIVE": "सक्रिय",
+      "USED": "उपयोग किया",
+      "REVOKED": "रद्द",
+      "EXPIRED": "समाप्त"
+    }
+  },
+  "notices": {
+    "circulars": "परिपत्रक",
+    "polls": "मतदान",
+    "empty": "अभी कोई सूचना नहीं।",
+    "pollsEmpty": "अभी कोई मतदान नहीं।",
+    "readTick": "पढ़ा",
+    "pollCloses": "{{time}} में समाप्त",
+    "pollConflict": "आपके फ़्लैट के लिए किसी अन्य परिवार सदस्य ने अभी मत दिया। नतीजे रिफ्रेश करें।",
+    "category": {
+      "GENERAL": "सामान्य",
+      "MAINTENANCE": "रखरखाव",
+      "EMERGENCY": "आपातकाल",
+      "EVENT": "कार्यक्रम"
+    }
   },
   "resident": {
     "homeWelcome": "घर पर स्वागत है",
@@ -78,13 +129,40 @@
     "approve": "प्रवेश स्वीकार करें",
     "deny": "अस्वीकार",
     "leaveAtGate": "गेट पर रखें",
-    "decisionOk": "निर्णय सहेजा गया",
-    "passesStub": "डिजिटल पास — जल्द",
-    "noticesStub": "सोसायटी सूचनाएँ — जल्द"
+    "decisionOk": "निर्णय सहेजा गया"
   },
   "committee": {
     "title": "समिति डैशबोर्ड",
-    "stub": "Phase 1 Feature 2 — समिति उपकरण आगे आएंगे।"
+    "nav": {
+      "audit": "ऑडिट लॉग",
+      "publish": "सूचनाएँ और मतदान",
+      "overview": "अवलोकन"
+    },
+    "overviewTitle": "सोसायटी अवलोकन",
+    "overviewBody": "परिपत्रक प्रकाशित करें, मतदान चलाएँ और निवासियों को सूचित रखें।",
+    "treasurerNote": "खर्च खाता अगले संस्करण में आएगा। आज आप यहाँ अवलोकन देख सकते हैं।",
+    "newNotice": "नई सूचना",
+    "newPoll": "नया मतदान",
+    "noticeTitle": "शीर्षक",
+    "noticeBody": "संदेश",
+    "noticeCategory": "श्रेणी",
+    "noticePinned": "ऊपर पिन करें",
+    "publish": "प्रकाशित करें",
+    "pollQuestion": "मतदान प्रश्न",
+    "pollOptions": "प्रति पंक्ति एक विकल्प",
+    "readProgress": "{{read}} / {{total}} फ़्लैट पढ़ चुके",
+    "pollVotes": "{{count}} मत",
+    "auditReadOnly": "केवल पढ़ने योग्य ऑडिट",
+    "auditEmpty": "इन फ़िल्टर से कोई घटना नहीं मिली।",
+    "loadMore": "और लोड करें",
+    "filterAll": "सभी क्रियाएँ",
+    "filterAllRoles": "सभी भूमिकाएँ",
+    "unknownRole": "अज्ञात भूमिका",
+    "action": {
+      "NOTICE_CREATED": "सूचना बनाई",
+      "POLL_CREATED": "मतदान बनाया",
+      "GATE_ENTRY": "गेट प्रवेश"
+    }
   },
   "a11y": {
     "primaryNav": "मुख्य नेविगेशन",

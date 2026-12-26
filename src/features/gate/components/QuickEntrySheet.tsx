@@ -4,13 +4,16 @@ import { BottomSheet } from '@src/design-system/primitives/BottomSheet'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
 import type { GateEntry } from '@src/core/api/gateSchemas'
 import type { FlatRow } from '@src/core/gate/FlatsDirectoryDb'
+import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
+import { useOnline } from '@src/app/hooks/useOnline'
 import { useAppServices } from '@src/app/services/useAppServices'
-import { DeliveryChips } from '@src/features/gate/components/DeliveryChips'
 import { EntryTypeSegment } from '@src/features/gate/components/EntryTypeSegment'
 import { FlatPicker } from '@src/features/gate/components/FlatPicker'
 import { WingChips } from '@src/features/gate/components/WingChips'
 import type { components } from '@src/generated/api-types'
 import { formatFlatLabel } from '@src/features/shared/formatFlatLabel'
+import { InlineAlert } from '@src/features/shared/InlineAlert'
+import { QuickFields } from '@src/features/gate/components/QuickEntryFields'
 
 type EntryType = components['schemas']['CreateGateEntryDto']['entryType']
 type Partner = components['schemas']['CreateGateEntryDto']['deliveryPartner']
@@ -27,6 +30,7 @@ export function QuickEntrySheet({
   onLogged,
 }: QuickEntrySheetProps) {
   const { t } = useTranslation()
+  const online = useOnline()
   const { gate, flats } = useAppServices()
   const [entryType, setEntryType] = useState<EntryType>('VISITOR')
   const [wing, setWing] = useState<string | undefined>()
@@ -36,6 +40,7 @@ export function QuickEntrySheet({
   const [vehicle, setVehicle] = useState('')
   const [wings, setWings] = useState<string[]>([])
   const [loading, setLoading] = useState(false)
+  const [syncError, setSyncError] = useState<string | null>(null)
 
   useEffect(() => {
     if (!open) return
@@ -48,6 +53,7 @@ export function QuickEntrySheet({
   const submit = async () => {
     if (!flat) return
     setLoading(true)
+    setSyncError(null)
     try {
       const result = await gate.createEntry({
         flatId: flat.flatId,
@@ -58,12 +64,21 @@ export function QuickEntrySheet({
         vehicleNumber: vehicle || undefined,
         clientCapturedAt: new Date().toISOString(),
       })
+      if (result.mode === 'queued' && online) {
+        const flushed = await gate.flushOfflineQueue()
+        if (!flushed.ok) {
+          setSyncError(flushed.message || t('gate.syncFailed'))
+          return
+        }
+      }
       onLogged({
         ...result.entry,
         wing: flat.wing,
         flatNumber: flat.flatNumber,
       })
       onClose()
+    } catch (err: unknown) {
+      setSyncError(getApiErrorMessage(err))
     } finally {
       setLoading(false)
     }
@@ -76,6 +91,9 @@ export function QuickEntrySheet({
       onClose={onClose}
     >
       <div className="flex flex-col gap-4">
+        {syncError ? (
+          <InlineAlert message={syncError} onRetry={() => void submit()} />
+        ) : null}
         <EntryTypeSegment value={entryType} onChange={setEntryType} />
         <WingChips wings={wings} active={wing} onSelect={setWing} />
         <FlatPicker wing={wing} value={flat?.flatId} onPick={setFlat} />
@@ -97,44 +115,5 @@ export function QuickEntrySheet({
         </TactileButton>
       </div>
     </BottomSheet>
-  )
-}
-
-function QuickFields({
-  entryType,
-  partner,
-  visitorName,
-  vehicle,
-  onPartner,
-  onVisitor,
-  onVehicle,
-}: {
-  entryType: EntryType
-  partner?: Partner
-  visitorName: string
-  vehicle: string
-  onPartner: (p: Partner) => void
-  onVisitor: (v: string) => void
-  onVehicle: (v: string) => void
-}) {
-  const { t } = useTranslation()
-  if (entryType === 'DELIVERY')
-    return <DeliveryChips value={partner} onPick={onPartner} />
-  if (entryType !== 'VISITOR') return null
-  return (
-    <>
-      <input
-        className="min-h-[var(--tap-min)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
-        placeholder={t('gate.visitorName')}
-        value={visitorName}
-        onChange={(e) => onVisitor(e.target.value)}
-      />
-      <input
-        className="min-h-[var(--tap-min)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
-        placeholder={t('gate.vehicle')}
-        value={vehicle}
-        onChange={(e) => onVehicle(e.target.value)}
-      />
-    </>
   )
 }

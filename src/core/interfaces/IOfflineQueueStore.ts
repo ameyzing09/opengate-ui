@@ -20,6 +20,8 @@ export interface IOfflineQueueStore {
     },
   ): Promise<string>
   flush(handler: (item: QueuedRequest) => Promise<void>): Promise<void>
+  removeMany(idempotencyKeys: string[]): Promise<void>
+  setFlushStatus(status: 'idle' | 'error'): Promise<void>
   peek(): Promise<QueuedRequest[]>
   subscribe(observer: OfflineQueueObserver): () => void
 }

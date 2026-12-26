@@ -69,7 +69,58 @@
     "invalidOtp": "Invalid OTP — try again",
     "queueEmpty": "Nothing waiting to sync",
     "queueItem": "Queued request",
-    "flush": "Sync now"
+    "flush": "Sync now",
+    "syncFailed": "Some queued entries could not sync. Try again."
+  },
+  "ux": {
+    "retry": "Try again"
+  },
+  "home": {
+    "cardAlerts": "Pending gate alerts",
+    "cardPasses": "Active guest passes",
+    "cardNotices": "Unread notices"
+  },
+  "passes": {
+    "empty": "No guest passes yet. Create one for your visitor.",
+    "createFab": "Create guest pass",
+    "createTitle": "New guest pass",
+    "createAction": "Create pass",
+    "guestName": "Guest name",
+    "validity": {
+      "2h": "2 hours",
+      "6h": "6 hours",
+      "24h": "24 hours",
+      "CUSTOM": "Custom"
+    },
+    "share": "Copy / Share",
+    "shareTitle": "OpenGate guest pass",
+    "shareFailed": "Could not share the pass.",
+    "revoke": "Revoke",
+    "revokeConfirm": "Revoke this guest pass?",
+    "revokeFailed": "Could not revoke the pass.",
+    "qrLabel": "Guest pass QR code",
+    "status": {
+      "UPCOMING": "Upcoming",
+      "ACTIVE": "Active",
+      "USED": "Used",
+      "REVOKED": "Revoked",
+      "EXPIRED": "Expired"
+    }
+  },
+  "notices": {
+    "circulars": "Circulars",
+    "polls": "Polls",
+    "empty": "No notices right now.",
+    "pollsEmpty": "No polls right now.",
+    "readTick": "Read",
+    "pollCloses": "Closes in {{time}}",
+    "pollConflict": "Another family member just voted for your flat. Refreshing results…",
+    "category": {
+      "GENERAL": "General",
+      "MAINTENANCE": "Maintenance",
+      "EMERGENCY": "Emergency",
+      "EVENT": "Event"
+    }
   },
   "resident": {
     "homeWelcome": "Welcome home",
@@ -78,13 +129,40 @@
     "approve": "Approve",
     "deny": "Deny",
     "leaveAtGate": "Leave at gate",
-    "decisionOk": "Decision saved",
-    "passesStub": "Digital passes — coming soon",
-    "noticesStub": "Society notices — coming soon"
+    "decisionOk": "Decision saved"
   },
   "committee": {
     "title": "Committee dashboard",
-    "stub": "Phase 1 Feature 2 — committee tools arrive next."
+    "nav": {
+      "audit": "Audit log",
+      "publish": "Notices & polls",
+      "overview": "Overview"
+    },
+    "overviewTitle": "Society overview",
+    "overviewBody": "Publish circulars, run polls, and keep residents informed.",
+    "treasurerNote": "Expense ledger arrives in the next release. You can review the overview here today.",
+    "newNotice": "New notice",
+    "newPoll": "New poll",
+    "noticeTitle": "Title",
+    "noticeBody": "Message",
+    "noticeCategory": "Category",
+    "noticePinned": "Pin to top",
+    "publish": "Publish",
+    "pollQuestion": "Poll question",
+    "pollOptions": "One option per line",
+    "readProgress": "{{read}} / {{total}} flats read",
+    "pollVotes": "{{count}} votes",
+    "auditReadOnly": "Read-only audit trail",
+    "auditEmpty": "No audit events match these filters.",
+    "loadMore": "Load more",
+    "filterAll": "All actions",
+    "filterAllRoles": "All roles",
+    "unknownRole": "Unknown role",
+    "action": {
+      "NOTICE_CREATED": "Notice created",
+      "POLL_CREATED": "Poll created",
+      "GATE_ENTRY": "Gate entry"
+    }
   },
   "a11y": {
     "primaryNav": "Primary navigation",

@@ -6,6 +6,9 @@ import { BottomNav } from '@src/design-system/primitives/BottomNav'
 import { OfflineBanner } from '@src/design-system/primitives/OfflineBanner'
 import { useOnline } from '@src/app/hooks/useOnline'
 import { GateAlertsTab } from '@src/features/resident/components/GateAlertsTab'
+import { ResidentOverview } from '@src/features/resident/home/ResidentOverview'
+import { NoticesTab } from '@src/features/resident/notices/NoticesTab'
+import { PassesTab } from '@src/features/resident/passes/PassesTab'
 
 export default function ResidentHomePage() {
   const { t } = useTranslation()
@@ -42,7 +45,9 @@ export default function ResidentHomePage() {
           {t('resident.decisionOk')}
         </p>
       ) : null}
-      {tab === 'home' ? <HomeTab /> : null}
+      {tab === 'home' ? (
+        <ResidentOverview active={tab === 'home'} onNavigate={setTab} />
+      ) : null}
       {tab === 'alerts' ? (
         <GateAlertsTab
           active={tab === 'alerts'}
@@ -53,28 +58,8 @@ export default function ResidentHomePage() {
           }}
         />
       ) : null}
-      {tab === 'passes' ? (
-        <p className="text-sm text-[var(--text-muted)]">
-          {t('resident.passesStub')}
-        </p>
-      ) : null}
-      {tab === 'notices' ? (
-        <p className="text-sm text-[var(--text-muted)]">
-          {t('resident.noticesStub')}
-        </p>
-      ) : null}
+      {tab === 'passes' ? <PassesTab active={tab === 'passes'} /> : null}
+      {tab === 'notices' ? <NoticesTab active={tab === 'notices'} /> : null}
     </AppShell>
-  )
-}
-
-function HomeTab() {
-  const { t } = useTranslation()
-  return (
-    <section className="flex flex-col gap-2 rounded-2xl bg-[var(--bg-surface)] p-4">
-      <h2 className="text-base font-semibold">{t('resident.homeWelcome')}</h2>
-      <p className="text-sm text-[var(--text-muted)]">
-        {t('resident.homeHint')}
-      </p>
-    </section>
   )
 }

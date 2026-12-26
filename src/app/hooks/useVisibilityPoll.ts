@@ -19,5 +19,5 @@ export function useVisibilityPoll(
     run()
     const id = window.setInterval(run, intervalMs)
     return () => window.clearInterval(id)
-  }, [enabled, intervalMs])
+  }, [enabled, intervalMs, tick])
 }

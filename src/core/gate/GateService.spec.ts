@@ -37,6 +37,39 @@ describe('GateService', () => {
     expect(items[0]?.deliveryPartner).toBe('AMAZON')
   })
 
+  it('flushes queued entries via sync-batch', async () => {
+    const http: IHttpClient = {
+      request: vi.fn().mockResolvedValue({
+        status: 200,
+        data: {
+          synced: [{ id: 'e1', clientIdempotencyKey: 'k-sync' }],
+          alreadyExisted: [],
+          failed: [],
+        },
+      }),
+    }
+    const queue = new IndexedDbOfflineQueue('test-sync-batch')
+    const gate = new GateService(http, queue)
+    await queue.enqueue({
+      idempotencyKey: 'k-sync',
+      path: '/api/v1/gate/entries',
+      method: 'POST',
+      body: {
+        flatId: 'f1',
+        entryType: 'VISITOR',
+        clientIdempotencyKey: 'k-sync',
+        isOfflineCaptured: true,
+        clientCapturedAt: '2026-01-01T00:00:00.000Z',
+      },
+    })
+    const result = await gate.flushOfflineQueue()
+    expect(result.ok).toBe(true)
+    expect(http.request).toHaveBeenCalledWith(
+      expect.objectContaining({ path: '/api/v1/gate/entries/sync-batch' }),
+    )
+    expect(await queue.peek()).toHaveLength(0)
+  })
+
   it('enqueues create entry when offline', async () => {
     vi.stubGlobal('navigator', { onLine: false })
     const http: IHttpClient = { request: vi.fn() }
