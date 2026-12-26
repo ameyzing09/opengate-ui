@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { QueuedRequest } from '@src/core/interfaces/IOfflineQueueStore'
 import type { OfflineQueueStatus } from '@src/core/interfaces/IOfflineQueueStore'
 import { useAppServices } from '@src/app/services/useAppServices'
+import { useOfflineQueueItems } from '@src/features/gate/hooks/useOfflineQueueItems'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
+import { OfflineQueueSkeleton } from '@src/features/shared/OfflineQueueSkeleton'
 
 type OfflineQueuePanelProps = {
   onSynced?: () => void
@@ -13,18 +15,10 @@ type OfflineQueuePanelProps = {
 export function OfflineQueuePanel({ onSynced }: OfflineQueuePanelProps) {
   const { t } = useTranslation()
   const { queue, gate } = useAppServices()
-  const [items, setItems] = useState<QueuedRequest[]>([])
-  const [status, setStatus] = useState<OfflineQueueStatus>('idle')
+  const { items, status, loading, loadError, reload } =
+    useOfflineQueueItems(queue)
   const [syncError, setSyncError] = useState<string | null>(null)
   const [syncing, setSyncing] = useState(false)
-
-  useEffect(() => {
-    void queue.peek().then(setItems)
-    return queue.subscribe((snap) => {
-      setStatus(snap.status)
-      void queue.peek().then(setItems)
-    })
-  }, [queue])
 
   const flush = async () => {
     setSyncing(true)
@@ -35,6 +29,10 @@ export function OfflineQueuePanel({ onSynced }: OfflineQueuePanelProps) {
     else onSynced?.()
   }
 
+  if (loading) return <OfflineQueueSkeleton />
+  if (loadError) {
+    return <InlineAlert message={loadError} onRetry={() => void reload()} />
+  }
   if (items.length === 0) {
     return (
       <p className="text-sm text-[var(--text-muted)]">{t('gate.queueEmpty')}</p>
