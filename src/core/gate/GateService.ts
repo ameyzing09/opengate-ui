@@ -1,8 +1,10 @@
+import { syncBatchResponseSchema } from '@src/core/api/communitySchemas'
 import {
   gateEntrySchema,
   gatePendingListResponseSchema,
   type GateEntry,
 } from '@src/core/api/gateSchemas'
+import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import type { IHttpClient } from '@src/core/interfaces/IHttpClient'
 import type { IOfflineQueueStore } from '@src/core/interfaces/IOfflineQueueStore'
 import type { components } from '@src/generated/api-types'
@@ -14,6 +16,8 @@ type VerifyGuestPassDto = components['schemas']['VerifyGuestPassDto']
 export type CreateEntryResult =
   | { mode: 'online'; entry: GateEntry }
   | { mode: 'queued'; entry: GateEntry; idempotencyKey: string }
+
+export type FlushQueueResult = { ok: true } | { ok: false; message: string }
 
 export class GateService {
   private onlineListenerBound = false
@@ -93,14 +97,65 @@ export class GateService {
     return gateEntrySchema.parse(data)
   }
 
-  async flushOfflineQueue(): Promise<void> {
-    await this.queue.flush(async (item) => {
-      await this.http.request({
-        path: item.path,
-        method: item.method as 'POST',
-        body: item.body,
+  async flushOfflineQueue(): Promise<FlushQueueResult> {
+    const rows = await this.queue.peek()
+    const entryRows = rows.filter(
+      (row) =>
+        row.path === '/api/v1/gate/entries' &&
+        row.method.toUpperCase() === 'POST',
+    )
+    if (entryRows.length === 0) {
+      await this.queue.setFlushStatus('idle')
+      return { ok: true }
+    }
+    const entries = entryRows.map((row) => row.body as CreateGateEntryDto)
+    try {
+      const { data } = await this.http.request<unknown>({
+        path: '/api/v1/gate/entries/sync-batch',
+        method: 'POST',
+        body: { entries },
       })
-    })
+      const batch = syncBatchResponseSchema.parse(data)
+      const clearedKeys = new Set(
+        [...batch.synced, ...batch.alreadyExisted].map(
+          (e) => e.clientIdempotencyKey,
+        ),
+      )
+      const removeKeys = entryRows
+        .filter((row) =>
+          clearedKeys.has(
+            (row.body as CreateGateEntryDto).clientIdempotencyKey,
+          ),
+        )
+        .map((row) => row.idempotencyKey)
+      await this.queue.removeMany(removeKeys)
+      if (batch.failed.length > 0) {
+        await this.queue.setFlushStatus('error')
+        return {
+          ok: false,
+          message: `Sync failed for ${batch.failed.length} queued entries.`,
+        }
+      }
+      await this.queue.setFlushStatus('idle')
+      return { ok: true }
+    } catch (error: unknown) {
+      await this.queue.setFlushStatus('error')
+      return { ok: false, message: getApiErrorMessage(error) }
+    }
+  }
+
+  async listQueuedGateEntries(): Promise<GateEntry[]> {
+    const rows = await this.queue.peek()
+    return rows
+      .filter(
+        (row) =>
+          row.path === '/api/v1/gate/entries' &&
+          row.method.toUpperCase() === 'POST',
+      )
+      .map((row) => {
+        const dto = row.body as CreateGateEntryDto
+        return buildQueuedEntry(dto, dto.flatId)
+      })
   }
 
   private async queueEntry(

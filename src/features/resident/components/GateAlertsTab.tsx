@@ -3,9 +3,12 @@ import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { listStagger, listStaggerItem } from '@src/design-system/motion'
 import type { GateEntry } from '@src/core/api/gateSchemas'
+import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { PendingAlertCard } from '@src/features/resident/components/PendingAlertCard'
+import { InlineAlert } from '@src/features/shared/InlineAlert'
+import { LoadingLine } from '@src/features/shared/LoadingLine'
 
 type GateAlertsTabProps = {
   active: boolean
@@ -21,11 +24,21 @@ export function GateAlertsTab({
   const { t } = useTranslation()
   const { gate } = useAppServices()
   const [pending, setPending] = useState<GateEntry[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [decisionError, setDecisionError] = useState<string | null>(null)
 
   const refresh = useCallback(async () => {
-    const items = await gate.listPending()
-    setPending(items)
-    onPendingCount(items.length)
+    try {
+      const items = await gate.listPending()
+      setPending(items)
+      onPendingCount(items.length)
+      setError(null)
+    } catch (err: unknown) {
+      setError(getApiErrorMessage(err))
+    } finally {
+      setLoading(false)
+    }
   }, [gate, onPendingCount])
 
   useVisibilityPoll(active, 5000, refresh)
@@ -34,41 +47,78 @@ export function GateAlertsTab({
     id: string,
     status: 'APPROVED' | 'DENIED' | 'LEAVE_AT_GATE',
   ) => {
-    await gate.decide(id, { status })
-    setPending((prev) => prev.filter((e) => e.id !== id))
-    onPendingCount(Math.max(0, pending.length - 1))
-    onToast()
+    setDecisionError(null)
+    try {
+      await gate.decide(id, { status })
+      setPending((prev) => prev.filter((e) => e.id !== id))
+      onPendingCount(Math.max(0, pending.length - 1))
+      onToast()
+    } catch (err: unknown) {
+      setDecisionError(getApiErrorMessage(err))
+    }
   }
 
-  if (pending.length === 0) {
-    return (
-      <p className="text-sm text-[var(--text-muted)]">
-        {t('resident.alertsEmpty')}
-      </p>
-    )
-  }
+  if (loading) return <LoadingLine />
+  if (error)
+    return <InlineAlert message={error} onRetry={() => void refresh()} />
 
   return (
-    <motion.ul
-      className="flex flex-col gap-3"
-      variants={listStagger}
-      initial="hidden"
-      animate="show"
-    >
-      <AnimatePresence initial={false}>
-        {pending.map((entry) => (
-          <motion.li
-            key={entry.id}
-            variants={listStaggerItem}
-            exit={{ opacity: 0, transform: 'translateX(16px)' }}
-          >
-            <PendingAlertCard
-              entry={entry}
-              onDecision={(status) => void decide(entry.id, status)}
-            />
-          </motion.li>
-        ))}
-      </AnimatePresence>
-    </motion.ul>
+    <AlertsList
+      pending={pending}
+      emptyLabel={t('resident.alertsEmpty')}
+      decisionError={decisionError}
+      onDecision={(id, status) => void decide(id, status)}
+      onRetryDecision={() => setDecisionError(null)}
+    />
+  )
+}
+
+function AlertsList({
+  pending,
+  emptyLabel,
+  decisionError,
+  onDecision,
+  onRetryDecision,
+}: {
+  pending: GateEntry[]
+  emptyLabel: string
+  decisionError: string | null
+  onDecision: (
+    id: string,
+    status: 'APPROVED' | 'DENIED' | 'LEAVE_AT_GATE',
+  ) => void
+  onRetryDecision: () => void
+}) {
+  return (
+    <div className="flex flex-col gap-3">
+      {decisionError ? (
+        <InlineAlert message={decisionError} onRetry={onRetryDecision} />
+      ) : null}
+      {pending.length === 0 ? (
+        <p className="text-sm text-[var(--text-muted)]">{emptyLabel}</p>
+      ) : (
+        <motion.ul
+          className="flex flex-col gap-3"
+          variants={listStagger}
+          initial="hidden"
+          animate="show"
+        >
+          <AnimatePresence initial={false}>
+            {pending.map((entry) => (
+              <motion.li
+                key={entry.id}
+                variants={listStaggerItem}
+                exit={{ opacity: 0, transform: 'translateX(16px)' }}
+              >
+                <PendingAlertCard
+                  entry={entry}
+                  onDecision={(status) => onDecision(entry.id, status)}
+                />
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </motion.ul>
+      )}
+    </div>
   )
 }

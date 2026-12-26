@@ -48,6 +48,16 @@ export class IndexedDbOfflineQueue implements IOfflineQueueStore {
     return this.db.queue.orderBy('createdAt').toArray()
   }
 
+  async removeMany(idempotencyKeys: string[]): Promise<void> {
+    if (idempotencyKeys.length === 0) return
+    await this.db.queue.bulkDelete(idempotencyKeys)
+    await this.publishDepth()
+  }
+
+  async setFlushStatus(status: 'idle' | 'error'): Promise<void> {
+    await this.setStatus(status)
+  }
+
   async flush(handler: (item: QueuedRequest) => Promise<void>): Promise<void> {
     if (this.flushInFlight) return this.flushInFlight
     this.flushInFlight = this.runFlush(handler).finally(() => {
