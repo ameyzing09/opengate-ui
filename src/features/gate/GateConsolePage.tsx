@@ -1,4 +1,4 @@
-import { Plus, Shield, ListOrdered, KeyRound } from 'lucide-react'
+import { Plus, Shield, ListOrdered, KeyRound, Wrench } from 'lucide-react'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AppShell } from '@src/design-system/primitives/AppShell'
@@ -10,6 +10,7 @@ import { LanguagePills } from '@src/features/auth/components/LanguagePills'
 import { GateFeedList } from '@src/features/gate/components/GateFeedList'
 import { OfflineQueuePanel } from '@src/features/gate/components/OfflineQueuePanel'
 import { QuickEntrySheet } from '@src/features/gate/components/QuickEntrySheet'
+import { GuardToolsPanel } from '@src/features/gate/components/GuardToolsPanel'
 import { VerifyOtpPanel } from '@src/features/gate/components/VerifyOtpPanel'
 import { useGateFeed } from '@src/features/gate/hooks/useGateFeed'
 import { useAppServices } from '@src/app/services/useAppServices'
@@ -31,6 +32,7 @@ export default function GateConsolePage() {
     () => [
       { id: 'feed', label: t('nav.feed'), icon: Shield },
       { id: 'verify', label: t('nav.verify'), icon: KeyRound },
+      { id: 'tools', label: t('nav.tools'), icon: Wrench },
       {
         id: 'queue',
         label: t('nav.queue'),
@@ -68,11 +70,13 @@ export default function GateConsolePage() {
           />
         ) : null}
         {tab === 'verify' ? <VerifyOtpPanel /> : null}
+        {tab === 'tools' ? <GuardToolsPanel active={tab === 'tools'} /> : null}
         {tab === 'queue' ? (
           <OfflineQueuePanel onSynced={() => void feed.refresh()} />
         ) : null}
       </AppShell>
       <QuickEntrySheet
+        key={sheetOpen ? 'quick-open' : 'quick-closed'}
         open={sheetOpen}
         onClose={() => setSheetOpen(false)}
         onLogged={(entry) => {

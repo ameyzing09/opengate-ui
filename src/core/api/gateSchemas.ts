@@ -35,6 +35,7 @@ export const gateEntrySchema = z.object({
   deliveryPartner: deliveryPartnerSchema.optional(),
   vehicleNumber: z.string().optional(),
   note: z.string().optional(),
+  hasPhoto: z.boolean().default(false),
   isHighPriority: z.boolean(),
   isOfflineCaptured: z.boolean(),
   clientCapturedAt: z.string(),

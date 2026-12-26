@@ -1,5 +1,7 @@
 import { ZodError } from 'zod'
 
+const UNEXPECTED_RESPONSE = 'Unexpected response from server.'
+
 function messageFromBody(data: unknown): string | undefined {
   if (typeof data !== 'object' || data === null || !('message' in data)) {
     return undefined
@@ -19,15 +21,17 @@ function messageFromBody(data: unknown): string | undefined {
 
 export function getApiErrorMessage(error: unknown): string {
   if (error instanceof ZodError) {
-    return ''
+    const summary = error.message.trim()
+    return summary.length > 0 ? summary : UNEXPECTED_RESPONSE
   }
   if (error instanceof TypeError) {
     return 'Network error — check your connection and try again.'
   }
-  if (error instanceof Error && error.message.trim().length > 0) {
-    return error.message.trim()
+  if (error instanceof Error) {
+    const trimmed = error.message.trim()
+    return trimmed.length > 0 ? trimmed : UNEXPECTED_RESPONSE
   }
-  return 'Something went wrong. Try again.'
+  return UNEXPECTED_RESPONSE
 }
 
 function messageFromNonJsonBody(

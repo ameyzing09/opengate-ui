@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { z } from 'zod'
 import { ApiError } from '@src/core/http/ApiClient'
 import {
   getApiErrorMessage,
@@ -42,5 +43,16 @@ describe('apiErrorMessage', () => {
     expect(getApiErrorMessage(new TypeError('Failed to fetch'))).toBe(
       'Network error — check your connection and try again.',
     )
+  })
+
+  it('never returns an empty string for ZodError or bare Error', () => {
+    const zodFail = z.string().safeParse(1)
+    if (zodFail.success) throw new Error('expected parse failure')
+    const zodMsg = getApiErrorMessage(zodFail.error)
+    expect(zodMsg.length).toBeGreaterThan(0)
+    expect(getApiErrorMessage(new Error(''))).toBe(
+      'Unexpected response from server.',
+    )
+    expect(getApiErrorMessage(null).length).toBeGreaterThan(0)
   })
 })

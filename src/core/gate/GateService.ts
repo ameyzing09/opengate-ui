@@ -7,6 +7,7 @@ import {
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import type { IHttpClient } from '@src/core/interfaces/IHttpClient'
 import type { IOfflineQueueStore } from '@src/core/interfaces/IOfflineQueueStore'
+import { photoUploadResponseSchema } from '@src/core/api/vehicleSchemas'
 import type { components } from '@src/generated/api-types'
 
 type CreateGateEntryDto = components['schemas']['CreateGateEntryDto']
@@ -19,8 +20,11 @@ export type CreateEntryResult =
 
 export type FlushQueueResult = { ok: true } | { ok: false; message: string }
 
+export type EntryPhotoUrl = { url: string; revoke: () => void }
+
 export class GateService {
   private onlineListenerBound = false
+  private readonly photoUrlByEntry = new Map<string, string>()
 
   constructor(
     private readonly http: IHttpClient,
@@ -37,6 +41,43 @@ export class GateService {
     }
     window.addEventListener('online', onOnline)
     return () => window.removeEventListener('online', onOnline)
+  }
+
+  async uploadVisitorPhoto(blob: Blob): Promise<string> {
+    const formData = new FormData()
+    formData.append('file', blob, 'visitor.jpg')
+    const { data } = await this.http.request<unknown>({
+      path: '/api/v1/gate/photos',
+      method: 'POST',
+      formData,
+    })
+    return photoUploadResponseSchema.parse(data).photoObjectKey
+  }
+
+  async getEntryPhotoBlobUrl(entryId: string): Promise<EntryPhotoUrl> {
+    const cached = this.photoUrlByEntry.get(entryId)
+    if (cached) {
+      return {
+        url: cached,
+        revoke: () => this.revokeEntryPhoto(entryId),
+      }
+    }
+    const { data: blob } = await this.http.request<Blob>({
+      path: `/api/v1/gate/entries/${entryId}/photo`,
+      method: 'GET',
+      responseType: 'blob',
+    })
+    const url = URL.createObjectURL(blob)
+    this.photoUrlByEntry.set(entryId, url)
+    return { url, revoke: () => this.revokeEntryPhoto(entryId) }
+  }
+
+  revokeEntryPhoto(entryId: string): void {
+    const url = this.photoUrlByEntry.get(entryId)
+    if (url) {
+      URL.revokeObjectURL(url)
+      this.photoUrlByEntry.delete(entryId)
+    }
   }
 
   async listPending(): Promise<GateEntry[]> {
@@ -193,6 +234,7 @@ export function buildQueuedEntry(
     vehicleNumber: dto.vehicleNumber,
     note: dto.note,
     isHighPriority: dto.entryType === 'CHILD_EXIT',
+    hasPhoto: Boolean(dto.photoObjectKey),
     isOfflineCaptured: true,
     clientCapturedAt: dto.clientCapturedAt,
     createdAt: now,

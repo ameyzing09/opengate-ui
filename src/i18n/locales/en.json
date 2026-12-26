@@ -17,7 +17,10 @@
     "queue": "Offline queue",
     "alerts": "Gate alerts",
     "passes": "Passes",
-    "quickEntry": "Quick entry"
+    "quickEntry": "Quick entry",
+    "tools": "Tools",
+    "dailyHelp": "Daily help",
+    "vehicles": "Vehicles"
   },
   "auth": {
     "loginTitle": "Sign in to OpenGate",
@@ -70,7 +73,71 @@
     "queueEmpty": "Nothing waiting to sync",
     "queueItem": "Queued request",
     "flush": "Sync now",
-    "syncFailed": "Some queued entries could not sync. Try again."
+    "syncFailed": "Some queued entries could not sync. Try again.",
+    "takePhoto": "Take photo",
+    "retakePhoto": "Retake",
+    "removePhoto": "Remove photo",
+    "photoSkippedOffline": "Photo skipped while offline",
+    "photoError": {
+      "NOT_IMAGE": "Please choose an image file.",
+      "DECODE_FAILED": "Could not read that photo.",
+      "CANVAS_UNAVAILABLE": "Photo compression is unavailable on this device.",
+      "ENCODE_FAILED": "Could not prepare the photo for upload.",
+      "UNKNOWN": "Could not process the photo."
+    }
+  },
+  "dailyHelp": {
+    "pinLabel": "6-digit staff PIN",
+    "qrFallback": "Or paste QR code text",
+    "qrPlaceholder": "OPENGATE:HELP:…",
+    "checkInOut": "Check in / out",
+    "checkedIn": "CHECKED IN",
+    "checkedOut": "CHECKED OUT",
+    "onSiteTitle": "Staff on site now",
+    "onSiteEmpty": "No daily help staff checked in right now.",
+    "role": {
+      "MAID": "Maid",
+      "COOK": "Cook",
+      "DRIVER": "Driver",
+      "NANNY": "Nanny",
+      "GARDENER": "Gardener",
+      "OTHER": "Staff"
+    }
+  },
+  "vehicles": {
+    "searchLabel": "Search by plate",
+    "searchPlaceholder": "MH 12 AB 1234",
+    "searchEmpty": "No vehicles match that plate.",
+    "sticker": "Sticker {{number}}",
+    "stickerLabel": "Official sticker number",
+    "saveSticker": "Save sticker",
+    "plateLabel": "Plate number",
+    "add": "Add vehicle",
+    "addAction": "Save vehicle",
+    "remove": "Remove",
+    "myFlatTitle": "My flat vehicles",
+    "myFlatCta": "My flat vehicles",
+    "myFlatEmpty": "No vehicles registered for your flat yet.",
+    "registerCommittee": "Register vehicle",
+    "type": {
+      "TWO_WHEELER": "Two-wheeler",
+      "FOUR_WHEELER": "Car",
+      "EV": "Electric",
+      "OTHER": "Other"
+    }
+  },
+  "directory": {
+    "title": "Directory",
+    "segmentHelp": "Daily help",
+    "segmentVehicles": "Vehicles",
+    "addStaff": "Register daily help",
+    "staffName": "Full name",
+    "registerStaff": "Create staff record",
+    "staffQr": "Staff QR badge",
+    "staffEmpty": "No daily help staff registered yet.",
+    "linkFlat": "Link / unlink flat",
+    "cancelLink": "Cancel",
+    "noFlats": "No flats linked"
   },
   "ux": {
     "retry": "Try again"
@@ -129,14 +196,21 @@
     "approve": "Approve",
     "deny": "Deny",
     "leaveAtGate": "Leave at gate",
-    "decisionOk": "Decision saved"
+    "decisionOk": "Decision saved",
+    "viewPhoto": "View visitor photo",
+    "visitorPhoto": "Visitor photo",
+    "dailyHelpToday": "Daily help today",
+    "dailyHelpEmpty": "No arrivals or departures linked to your flat today.",
+    "dailyHelpEntered": "{{name}} ({{role}}) — Entered at {{time}}",
+    "dailyHelpLeft": "{{name}} ({{role}}) — Left at {{time}}"
   },
   "committee": {
     "title": "Committee dashboard",
     "nav": {
       "audit": "Audit log",
       "publish": "Notices & polls",
-      "overview": "Overview"
+      "overview": "Overview",
+      "directory": "Directory"
     },
     "overviewTitle": "Society overview",
     "overviewBody": "Publish circulars, run polls, and keep residents informed.",

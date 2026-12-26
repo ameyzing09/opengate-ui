@@ -1,10 +1,14 @@
 import { useCallback, useState } from 'react'
+import { Car } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
 import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { DailyHelpTodayStrip } from '@src/features/resident/home/DailyHelpTodayStrip'
+import { ResidentVehiclesSheet } from '@src/features/resident/vehicles/ResidentVehiclesSheet'
+import { TactileButton } from '@src/design-system/primitives/TactileButton'
 
 type ResidentOverviewProps = {
   active: boolean
@@ -20,6 +24,7 @@ export function ResidentOverview({
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [counts, setCounts] = useState({ alerts: 0, passes: 0, unread: 0 })
+  const [vehiclesOpen, setVehiclesOpen] = useState(false)
   const refresh = useCallback(async () => {
     if (!active) return
     try {
@@ -81,6 +86,15 @@ export function ResidentOverview({
           </button>
         ))}
       </div>
+      <DailyHelpTodayStrip active={active} />
+      <TactileButton variant="ghost" onClick={() => setVehiclesOpen(true)}>
+        <Car className="size-4" aria-hidden />
+        {t('vehicles.myFlatCta')}
+      </TactileButton>
+      <ResidentVehiclesSheet
+        open={vehiclesOpen}
+        onClose={() => setVehiclesOpen(false)}
+      />
     </section>
   )
 }

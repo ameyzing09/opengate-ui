@@ -4,6 +4,7 @@ import { AppShell } from '@src/design-system/primitives/AppShell'
 import { BottomNav } from '@src/design-system/primitives/BottomNav'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { AuditLogTab } from '@src/features/committee/AuditLogTab'
+import { CommitteeDirectoryTab } from '@src/features/committee/CommitteeDirectoryTab'
 import { CommitteeOverviewTab } from '@src/features/committee/CommitteeOverviewTab'
 import { CommitteePublisherTab } from '@src/features/committee/CommitteePublisherTab'
 import { committeeNavItems } from '@src/features/committee/committeeNav'
@@ -33,6 +34,9 @@ export default function CommitteePage() {
           active={tab === 'publish'}
           allowEmergency={role === 'CHAIRMAN'}
         />
+      ) : null}
+      {tab === 'directory' ? (
+        <CommitteeDirectoryTab active={tab === 'directory'} />
       ) : null}
       {tab === 'overview' ? <CommitteeOverviewTab role={role} /> : null}
     </AppShell>

@@ -14,5 +14,6 @@ globs:
 - **401** on non-auth routes = session expired; network/5xx stay visible without wiping form input.
 - Exclude `/auth/login` and `/auth/refresh` from automatic 401 refresh/redirect interceptors.
 - Parse errors defensively: `message: string`, `message: string[]`, non-JSON 502/504 HTML.
+- Error formatters (`getApiErrorMessage` and similar) must **never** return an empty string, including for `ZodError` / parse failures.
 - Forms: native `<form onSubmit>` with `preventDefault()`; disable double-submit while pending.
 - E2E: at least one negative path per flow asserts visible `role="alert"`.

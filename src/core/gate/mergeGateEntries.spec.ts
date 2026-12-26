@@ -9,6 +9,7 @@ const base: GateEntry = {
   entryType: 'VISITOR',
   status: 'PENDING',
   isHighPriority: false,
+  hasPhoto: false,
   isOfflineCaptured: false,
   clientCapturedAt: '2026-01-02T00:00:00.000Z',
   createdAt: '2026-01-02T00:00:00.000Z',

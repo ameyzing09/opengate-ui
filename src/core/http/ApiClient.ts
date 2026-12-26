@@ -56,8 +56,9 @@ export class ApiClient implements IHttpClient {
     input: HttpRequest,
     retried: boolean,
   ): Promise<HttpResponse<T>> {
+    const blobResponse = input.responseType === 'blob'
     const headers: Record<string, string> = {
-      Accept: 'application/json',
+      Accept: blobResponse ? 'image/*' : 'application/json',
       ...input.headers,
     }
     if (input.body !== undefined) {
@@ -66,11 +67,15 @@ export class ApiClient implements IHttpClient {
     const token = await this.getAccessToken?.()
     if (token) headers.Authorization = `Bearer ${token}`
 
+    const fetchBody =
+      input.formData ??
+      (input.body === undefined ? undefined : JSON.stringify(input.body))
+
     const response = await this.fetchFn(`${this.baseUrl}${input.path}`, {
       method: input.method ?? 'GET',
       headers,
       credentials: this.credentials,
-      body: input.body === undefined ? undefined : JSON.stringify(input.body),
+      body: fetchBody,
     })
 
     if (
@@ -81,6 +86,29 @@ export class ApiClient implements IHttpClient {
     ) {
       const refreshed = await this.onRefreshToken()
       if (refreshed) return this.execute<T>(input, true)
+    }
+
+    if (blobResponse) {
+      if (!response.ok) {
+        const text = await response.text()
+        let errBody: unknown = text
+        try {
+          errBody = JSON.parse(text)
+        } catch {
+          /* keep text */
+        }
+        throw new ApiError(
+          response.status,
+          resolveHttpErrorMessage(
+            response.status,
+            response.statusText,
+            errBody,
+          ),
+          errBody,
+        )
+      }
+      const blob = await response.blob()
+      return { status: response.status, data: blob as T }
     }
 
     const text = await response.text()

@@ -2,7 +2,9 @@ import { AuditLogService } from '@src/core/audit/AuditLogService'
 import { AuthSessionService } from '@src/core/auth/AuthSessionService'
 import { ApiClient } from '@src/core/http/ApiClient'
 import { FlatDirectoryCacheService } from '@src/core/gate/FlatDirectoryCacheService'
+import { DailyHelpService } from '@src/core/daily-help/DailyHelpService'
 import { GateService } from '@src/core/gate/GateService'
+import { VehicleService } from '@src/core/vehicles/VehicleService'
 import { GuestPassService } from '@src/core/gate/GuestPassService'
 import { NoticesService } from '@src/core/notices/NoticesService'
 import { IndexedDbOfflineQueue } from '@src/core/offline/IndexedDbOfflineQueue'
@@ -14,6 +16,8 @@ export type AppServices = {
   auth: AuthSessionService
   flats: FlatDirectoryCacheService
   gate: GateService
+  dailyHelp: DailyHelpService
+  vehicles: VehicleService
   passes: GuestPassService
   notices: NoticesService
   polls: PollsService
@@ -35,9 +39,22 @@ export function createAppServices(): AppServices {
   const queue = new IndexedDbOfflineQueue()
   const flats = new FlatDirectoryCacheService(api)
   const gate = new GateService(api, queue)
+  const dailyHelp = new DailyHelpService(api)
+  const vehicles = new VehicleService(api)
   const passes = new GuestPassService(api)
   const notices = new NoticesService(api)
   const polls = new PollsService(api)
   const audit = new AuditLogService(api)
-  return { auth, flats, gate, passes, notices, polls, audit, queue }
+  return {
+    auth,
+    flats,
+    gate,
+    dailyHelp,
+    vehicles,
+    passes,
+    notices,
+    polls,
+    audit,
+    queue,
+  }
 }
