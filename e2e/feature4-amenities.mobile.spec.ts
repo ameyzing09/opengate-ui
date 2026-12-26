@@ -11,11 +11,16 @@ import {
   stubApiProxy,
 } from './feature3-helpers'
 
-const SEEDED_DAY = '2027-01-15T08:00:00+05:30'
 const PII_RE = /A-101|Family gathering|Resident A-101|resident-a101|7700011122/i
 
+/** Matches API seedClubhouseWindow: 10:00 IST two calendar days ahead. */
+function seedDateKey(now = new Date()): string {
+  return new Date(now.getTime() + 5.5 * 3_600_000 + 2 * 86_400_000)
+    .toISOString()
+    .slice(0, 10)
+}
+
 async function openAmenities(page: Page): Promise<void> {
-  await page.clock.setFixedTime(new Date(SEEDED_DAY))
   await login(page, RESIDENT_EMAIL)
   await page.getByRole('button', { name: /society services/i }).click()
   await expect(page).toHaveURL(/\/home\/services/)
@@ -27,6 +32,15 @@ async function openAmenities(page: Page): Promise<void> {
     timeout: 15_000,
   })
   await page.getByRole('button', { name: 'Clubhouse Hall' }).click()
+  const seedDate = seedDateKey()
+  const jumped = page.waitForResponse(
+    (r) =>
+      r.request().method() === 'GET' &&
+      r.url().includes(`/bookings?date=${seedDate}`) &&
+      r.ok(),
+  )
+  await page.getByLabel(/jump to date/i).fill(seedDate)
+  await jumped
 }
 
 async function assertNoA101Leak(page: Page): Promise<void> {
@@ -49,13 +63,14 @@ test.describe('Phase 1 Feature 4 amenities (mobile 390×844)', () => {
     page,
   }) => {
     await openAmenities(page)
+    const seedDate = seedDateKey()
     const dayLoaded = page.waitForResponse(
       (r) =>
         r.request().method() === 'GET' &&
         r
           .url()
           .includes(
-            '5eed0006-0000-4000-8000-000000000001/bookings?date=2027-01-15',
+            `5eed0006-0000-4000-8000-000000000001/bookings?date=${seedDate}`,
           ) &&
         r.ok(),
     )

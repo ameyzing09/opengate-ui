@@ -7,7 +7,7 @@ import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { BottomSheet } from '@src/design-system/primitives/BottomSheet'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
-import { AmenityDateStrip } from '@src/features/amenities/AmenityDateStrip'
+import { AmenityDateBar } from '@src/features/amenities/AmenityDateBar'
 import {
   formatDateKey,
   formatSlotTime,
@@ -23,7 +23,8 @@ type Props = {
 export function CommitteeAmenityBookingsSheet({ amenity, onClose }: Props) {
   const { t } = useTranslation()
   const { amenities } = useAppServices()
-  const [dateKey, setDateKey] = useState(formatDateKey(new Date()))
+  const [today] = useState(() => new Date())
+  const [dateKey, setDateKey] = useState(formatDateKey(today))
   const [rows, setRows] = useState<AmenityBooking[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -55,9 +56,10 @@ export function CommitteeAmenityBookingsSheet({ amenity, onClose }: Props) {
       title={t('amenities.adminBookingsTitle', { name: amenity.name })}
       onClose={onClose}
     >
-      <AmenityDateStrip
-        anchor={new Date()}
+      <AmenityDateBar
+        anchor={today}
         value={dateKey}
+        maxAdvanceDays={amenity.maxAdvanceDays}
         onPick={setDateKey}
       />
       {loading ? <LoadingLine /> : null}

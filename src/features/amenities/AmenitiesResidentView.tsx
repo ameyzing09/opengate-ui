@@ -5,7 +5,7 @@ import type { AmenityBooking } from '@src/core/api/amenitySchemas'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
 import { useAppServices } from '@src/app/services/useAppServices'
-import { AmenityDateStrip } from '@src/features/amenities/AmenityDateStrip'
+import { AmenityDateBar } from '@src/features/amenities/AmenityDateBar'
 import { AmenityPillRow } from '@src/features/amenities/AmenityPillRow'
 import { AmenitySlotRow } from '@src/features/amenities/AmenitySlotRow'
 import {
@@ -26,7 +26,8 @@ export function AmenitiesResidentView({ active }: Props) {
   const [bookings, setBookings] = useState<AmenityBooking[]>([])
   const [myBookings, setMyBookings] = useState<AmenityBooking[]>([])
   const [amenityId, setAmenityId] = useState<string>()
-  const [dateKey, setDateKey] = useState(formatDateKey(new Date()))
+  const [today] = useState(() => new Date())
+  const [dateKey, setDateKey] = useState(formatDateKey(today))
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [bookSlot, setBookSlot] = useState<{
@@ -107,14 +108,17 @@ export function AmenitiesResidentView({ active }: Props) {
               void loadFor(id, dateKey)
             }}
           />
-          <AmenityDateStrip
-            anchor={new Date()}
-            value={dateKey}
-            onPick={(key) => {
-              setDateKey(key)
-              void loadFor(amenityId, key)
-            }}
-          />
+          {selected ? (
+            <AmenityDateBar
+              anchor={today}
+              value={dateKey}
+              maxAdvanceDays={selected.maxAdvanceDays}
+              onPick={(key) => {
+                setDateKey(key)
+                void loadFor(amenityId, key)
+              }}
+            />
+          ) : null}
           <MyUpcomingBookings
             items={myBookings}
             open={mineOpen}

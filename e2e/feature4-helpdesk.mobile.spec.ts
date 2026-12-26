@@ -163,7 +163,7 @@ test.describe('Phase 1 Feature 4 helpdesk (mobile 390×844)', () => {
     await sheet.getByLabel(/short title/i).fill('Overflow')
     await sheet.getByLabel(/describe the issue/i).fill('Pipe burst')
     await sheet.getByRole('button', { name: /submit complaint/i }).click()
-    const alert = page.locator('[role="alert"]')
+    const alert = sheet.locator('[role="alert"]')
     await expect(alert).toBeVisible()
     await expect(alert).toContainText(/unavailable/i)
     await expect(sheet.getByLabel(/short title/i)).toHaveValue('Overflow')

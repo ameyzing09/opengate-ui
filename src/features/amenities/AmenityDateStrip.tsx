@@ -8,12 +8,14 @@ export function AmenityDateStrip({
   anchor,
   value,
   onPick,
+  dayCount = 7,
 }: {
   anchor: Date
   value: string
   onPick: (key: string) => void
+  dayCount?: number
 }) {
-  const days = Array.from({ length: 7 }, (_, i) => addDays(anchor, i))
+  const days = Array.from({ length: dayCount }, (_, i) => addDays(anchor, i))
   return (
     <div className="scrollbar-none flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1">
       {days.map((d) => {

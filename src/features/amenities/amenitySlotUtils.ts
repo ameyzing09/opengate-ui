@@ -20,6 +20,23 @@ export function addDays(base: Date, delta: number): Date {
   return next
 }
 
+export function bookingDateBounds(
+  anchor: Date,
+  maxAdvanceDays: number,
+): { min: string; max: string } {
+  const days = Math.max(0, Math.floor(maxAdvanceDays))
+  return {
+    min: formatDateKey(anchor),
+    max: formatDateKey(addDays(anchor, days)),
+  }
+}
+
+export function clampDateKey(key: string, min: string, max: string): string {
+  if (key < min) return min
+  if (key > max) return max
+  return key
+}
+
 export function buildSlotsForDay(
   amenity: Amenity,
   dateKey: string,

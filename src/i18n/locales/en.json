@@ -221,6 +221,7 @@
     "myUpcoming": "My upcoming bookings",
     "myUpcomingEmpty": "No upcoming bookings.",
     "slotsEmpty": "No slots for this day.",
+    "jumpDate": "Jump to date",
     "adminTitle": "Amenity management",
     "addCta": "+ Add amenity",
     "addTitle": "New amenity",
