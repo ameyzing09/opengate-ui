@@ -49,8 +49,22 @@ export function CreateAmenitySheet({ open, onClose, onCreated }: Props) {
   }
 
   return (
-    <BottomSheet open={open} title={t('amenities.addTitle')} onClose={onClose}>
-      <div className="flex flex-col gap-3">
+    <BottomSheet
+      open={open}
+      title={t('amenities.addTitle')}
+      onClose={onClose}
+      footer={
+        <TactileButton
+          loading={saving}
+          disabled={!name.trim()}
+          className="w-full"
+          onClick={() => void submit()}
+        >
+          {t('amenities.addAction')}
+        </TactileButton>
+      }
+    >
+      <div className="flex flex-col gap-3 pb-2">
         {error ? (
           <InlineAlert message={error} onRetry={() => void submit()} />
         ) : null}
@@ -84,13 +98,6 @@ export function CreateAmenitySheet({ open, onClose, onCreated }: Props) {
           value={advanceDays}
           onChange={setAdvanceDays}
         />
-        <TactileButton
-          loading={saving}
-          disabled={!name.trim()}
-          onClick={() => void submit()}
-        >
-          {t('amenities.addAction')}
-        </TactileButton>
       </div>
     </BottomSheet>
   )

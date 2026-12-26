@@ -18,7 +18,7 @@ export function OperationsSegment({
         <TactileButton
           key={id}
           variant={value === id ? 'primary' : 'ghost'}
-          className="min-h-[var(--tap-min)] flex-1"
+          className="min-h-[var(--touch-target)] flex-1"
           onClick={() => onChange(id)}
         >
           {t(`committee.ops.${id}`)}

@@ -24,7 +24,7 @@ export function HelpdeskCategoryChips({ value, onPick }: Props) {
         <div key={c} className="snap-start shrink-0">
           <TactileButton
             variant={value === c ? 'primary' : 'ghost'}
-            className="min-h-[var(--tap-min)] px-3"
+            className="min-h-[var(--touch-target)] px-3"
             onClick={() => onPick(c)}
           >
             {t(`helpdesk.category.${c}`)}

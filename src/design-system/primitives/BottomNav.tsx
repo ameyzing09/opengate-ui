@@ -96,7 +96,7 @@ function NavTab({
   return (
     <button
       type="button"
-      className="relative flex min-h-[var(--tap-min)] min-w-[var(--tap-min)] flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] text-[var(--text-muted)]"
+      className="relative flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] text-[var(--text-muted)]"
       onClick={() => onSelect(item.id)}
       aria-current={active ? 'page' : undefined}
     >
@@ -140,7 +140,7 @@ function FabButton({
         type="button"
         whileTap={{ scale: 0.94 }}
         transition={snappy}
-        className="-mt-6 flex size-14 min-h-[var(--tap-min)] min-w-[var(--tap-min)] items-center justify-center rounded-full bg-[var(--accent)] text-[var(--bg-canvas)] shadow-lg"
+        className="-mt-6 flex size-14 min-h-[var(--touch-target)] min-w-[var(--touch-target)] items-center justify-center rounded-full bg-[var(--accent)] text-[var(--bg-canvas)] shadow-lg"
         onClick={onFab}
         aria-label={label}
       >

@@ -1,20 +1,19 @@
-import { useEffect, useState } from 'react'
+import type { ComponentProps } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BottomSheet } from '@src/design-system/primitives/BottomSheet'
+import { StableTabPanels } from '@src/design-system/primitives/StableTabPanels'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
 import type { GateEntry } from '@src/core/api/gateSchemas'
-import type { FlatRow } from '@src/core/gate/FlatsDirectoryDb'
-import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
-import { useOnline } from '@src/app/hooks/useOnline'
-import { useAppServices } from '@src/app/services/useAppServices'
+import type { components } from '@src/generated/api-types'
+import { ChildExitQuickField } from '@src/features/gate/components/ChildExitQuickField'
+import { DailyHelpQuickField } from '@src/features/gate/components/DailyHelpQuickField'
+import { DeliveryChips } from '@src/features/gate/components/DeliveryChips'
 import { EntryTypeSegment } from '@src/features/gate/components/EntryTypeSegment'
 import { FlatPicker } from '@src/features/gate/components/FlatPicker'
+import { QuickEntryPhotoBlock } from '@src/features/gate/components/QuickEntryPhotoBlock'
 import { WingChips } from '@src/features/gate/components/WingChips'
-import type { components } from '@src/generated/api-types'
+import { useQuickEntrySheet } from '@src/features/gate/components/useQuickEntrySheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { QuickFields } from '@src/features/gate/components/QuickEntryFields'
-import { QuickEntryPhotoCapture } from '@src/features/gate/components/QuickEntryPhotoCapture'
-import { submitQuickEntry } from '@src/features/gate/components/quickEntrySubmit'
 
 type EntryType = components['schemas']['CreateGateEntryDto']['entryType']
 type Partner = components['schemas']['CreateGateEntryDto']['deliveryPartner']
@@ -25,122 +24,182 @@ type QuickEntrySheetProps = {
   onLogged: (entry: GateEntry) => void
 }
 
-export function QuickEntrySheet({
-  open,
-  onClose,
-  onLogged,
-}: QuickEntrySheetProps) {
+const ENTRY_TYPES: EntryType[] = [
+  'VISITOR',
+  'DELIVERY',
+  'DAILY_HELP',
+  'CHILD_EXIT',
+]
+
+export function QuickEntrySheet(props: QuickEntrySheetProps) {
   const { t } = useTranslation()
-  const online = useOnline()
-  const { gate, flats } = useAppServices()
-  const [entryType, setEntryType] = useState<EntryType>('VISITOR')
-  const [wing, setWing] = useState<string | undefined>()
-  const [flat, setFlat] = useState<FlatRow | undefined>()
-  const [partner, setPartner] = useState<Partner>()
-  const [visitorName, setVisitorName] = useState('')
-  const [vehicle, setVehicle] = useState('')
-  const [wings, setWings] = useState<string[]>([])
-  const [loading, setLoading] = useState(false)
-  const [syncError, setSyncError] = useState<string | null>(null)
-  const [photoBlob, setPhotoBlob] = useState<Blob | null>(null)
-  const [photoPreview, setPhotoPreview] = useState<string | null>(null)
-  const [photoError, setPhotoError] = useState<string | null>(null)
-  const [photoSkippedOffline, setPhotoSkippedOffline] = useState(false)
-
-  useEffect(() => {
-    if (!open) return
-    void (async () => {
-      await flats.syncFromNetwork().catch(() => undefined)
-      setWings(await flats.listWings())
-    })()
-  }, [open, flats])
-
-  const submit = async () => {
-    if (!flat) return
-    setLoading(true)
-    setSyncError(null)
-    try {
-      const outcome = await submitQuickEntry(gate, {
-        flat,
-        entryType,
-        visitorName,
-        partner,
-        vehicle,
-        photoBlob,
-        online,
-      })
-      setPhotoSkippedOffline(outcome.photoSkippedOffline)
-      if (outcome.mode === 'queued' && online) {
-        const flushed = await gate.flushOfflineQueue()
-        if (!flushed.ok) {
-          setSyncError(flushed.message || t('gate.syncFailed'))
-          return
-        }
-      }
-      onLogged(outcome.entry)
-      onClose()
-    } catch (err: unknown) {
-      setSyncError(getApiErrorMessage(err))
-    } finally {
-      setLoading(false)
-    }
-  }
+  const sheet = useQuickEntrySheet(props.open, props.onClose, props.onLogged)
 
   return (
     <BottomSheet
-      open={open}
+      open={props.open}
       title={t('gate.quickEntryTitle')}
-      onClose={onClose}
-    >
-      <div className="flex flex-col gap-4">
-        {syncError ? (
-          <InlineAlert message={syncError} onRetry={() => void submit()} />
-        ) : null}
-        <EntryTypeSegment value={entryType} onChange={setEntryType} />
-        <WingChips wings={wings} active={wing} onSelect={setWing} />
-        <FlatPicker wing={wing} value={flat?.flatId} onPick={setFlat} />
-        <QuickFields
-          entryType={entryType}
-          partner={partner}
-          visitorName={visitorName}
-          vehicle={vehicle}
-          onPartner={setPartner}
-          onVisitor={setVisitorName}
-          onVehicle={setVehicle}
+      onClose={props.onClose}
+      headerAppend={
+        <EntryTypeSegment
+          value={sheet.entryType}
+          onChange={sheet.setEntryType}
         />
-        {entryType === 'VISITOR' || entryType === 'DELIVERY' ? (
-          <>
-            {photoError ? (
-              <p className="text-sm text-[var(--danger)]" role="alert">
-                {photoError}
-              </p>
-            ) : null}
-            <QuickEntryPhotoCapture
-              previewUrl={photoPreview}
-              onBlob={(blob) => {
-                if (photoPreview?.startsWith('blob:')) {
-                  URL.revokeObjectURL(photoPreview)
-                }
-                setPhotoBlob(blob)
-                setPhotoPreview(blob ? URL.createObjectURL(blob) : null)
-              }}
-              onError={setPhotoError}
-            />
-          </>
-        ) : null}
-        {photoSkippedOffline ? (
-          <p className="text-sm text-[var(--text-muted)]" role="status">
-            {t('gate.photoSkippedOffline')}
-          </p>
-        ) : null}
+      }
+      footer={
         <TactileButton
-          loading={loading}
-          disabled={!flat}
-          onClick={() => void submit()}
+          loading={sheet.loading}
+          disabled={!sheet.flat}
+          className="w-full"
+          onClick={() => void sheet.submit()}
         >
           {t('gate.submitEntry')}
         </TactileButton>
-      </div>
+      }
+    >
+      <QuickEntrySheetBody sheet={sheet} />
     </BottomSheet>
+  )
+}
+
+function QuickEntrySheetBody({
+  sheet,
+}: {
+  sheet: ReturnType<typeof useQuickEntrySheet>
+}) {
+  const { t } = useTranslation()
+  const photoProps = {
+    photoError: sheet.photoError,
+    photoPreview: sheet.photoPreview,
+    photoSkippedOffline: sheet.photoSkippedOffline,
+    onBlob: sheet.setPhoto,
+    onError: sheet.setPhotoError,
+  }
+
+  return (
+    <div className="flex flex-col gap-4 pb-2">
+      {sheet.syncError ? (
+        <InlineAlert
+          message={sheet.syncError}
+          onRetry={() => void sheet.submit()}
+        />
+      ) : null}
+      <WingChips
+        wings={sheet.wings}
+        active={sheet.wing}
+        onSelect={sheet.setWing}
+      />
+      <FlatPicker
+        wing={sheet.wing}
+        value={sheet.flat?.flatId}
+        onPick={sheet.setFlat}
+      />
+      <StableTabPanels
+        active={sheet.entryType}
+        panels={ENTRY_TYPES.map((type) => ({
+          id: type,
+          children: (
+            <EntryTypePanel
+              active={sheet.entryType === type}
+              type={type}
+              partner={sheet.partner}
+              visitorName={sheet.visitorName}
+              vehicle={sheet.vehicle}
+              onPartner={sheet.setPartner}
+              onVisitor={sheet.setVisitorName}
+              onVehicle={sheet.setVehicle}
+              photoProps={photoProps}
+              visitorPlaceholder={t('gate.visitorName')}
+              vehiclePlaceholder={t('gate.vehicle')}
+            />
+          ),
+        }))}
+      />
+    </div>
+  )
+}
+
+function EntryTypePanel({
+  active,
+  type,
+  partner,
+  visitorName,
+  vehicle,
+  onPartner,
+  onVisitor,
+  onVehicle,
+  photoProps,
+  visitorPlaceholder,
+  vehiclePlaceholder,
+}: {
+  active: boolean
+  type: EntryType
+  partner?: Partner
+  visitorName: string
+  vehicle: string
+  onPartner: (p: Partner) => void
+  onVisitor: (v: string) => void
+  onVehicle: (v: string) => void
+  photoProps: ComponentProps<typeof QuickEntryPhotoBlock>
+  visitorPlaceholder: string
+  vehiclePlaceholder: string
+}) {
+  const showPhoto = type === 'VISITOR' || type === 'DELIVERY'
+  return (
+    <div className="flex flex-col gap-4">
+      {type === 'DELIVERY' ? (
+        <DeliveryChips value={partner} onPick={onPartner} />
+      ) : null}
+      {type === 'DAILY_HELP' ? (
+        <DailyHelpQuickField value={visitorName} onChange={onVisitor} />
+      ) : null}
+      {type === 'CHILD_EXIT' ? (
+        <ChildExitQuickField value={visitorName} onChange={onVisitor} />
+      ) : null}
+      {type === 'VISITOR' ? (
+        <>
+          <input
+            className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
+            placeholder={visitorPlaceholder}
+            value={visitorName}
+            onChange={(e) => onVisitor(e.target.value)}
+          />
+          <input
+            className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
+            placeholder={vehiclePlaceholder}
+            value={vehicle}
+            onChange={(e) => onVehicle(e.target.value)}
+          />
+        </>
+      ) : null}
+      {showPhoto ? (
+        active ? (
+          <QuickEntryPhotoBlock {...photoProps} />
+        ) : (
+          <QuickEntryPhotoHeightPlaceholder
+            previewUrl={photoProps.photoPreview}
+          />
+        )
+      ) : null}
+    </div>
+  )
+}
+
+function QuickEntryPhotoHeightPlaceholder({
+  previewUrl,
+}: {
+  previewUrl: string | null
+}) {
+  return (
+    <div aria-hidden className="invisible pointer-events-none">
+      {previewUrl ? (
+        <div className="flex items-center gap-3">
+          <div className="size-16 shrink-0 rounded-xl" />
+          <div className="min-h-[var(--touch-target)] flex-1" />
+        </div>
+      ) : (
+        <div className="min-h-[var(--touch-target)] w-full" />
+      )}
+    </div>
   )
 }

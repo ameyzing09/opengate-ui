@@ -54,9 +54,25 @@ export function RaiseComplaintSheet({ open, onClose, onCreated }: Props) {
     }
   }
 
+  const canSubmit = Boolean(title.trim() && description.trim())
+
   return (
-    <BottomSheet open={open} title={t('helpdesk.raiseTitle')} onClose={onClose}>
-      <div className="flex flex-col gap-3">
+    <BottomSheet
+      open={open}
+      title={t('helpdesk.raiseTitle')}
+      onClose={onClose}
+      footer={
+        <TactileButton
+          loading={saving}
+          disabled={!canSubmit}
+          className="w-full"
+          onClick={() => void submit()}
+        >
+          {t('helpdesk.submitComplaint')}
+        </TactileButton>
+      }
+    >
+      <div className="flex flex-col gap-3 pb-2">
         {error ? (
           <InlineAlert message={error} onRetry={() => void submit()} />
         ) : null}
@@ -74,13 +90,6 @@ export function RaiseComplaintSheet({ open, onClose, onCreated }: Props) {
           multiline
         />
         <ComplaintPhotoField file={photoFile} onPick={setPhotoFile} />
-        <TactileButton
-          loading={saving}
-          disabled={!title.trim() || !description.trim()}
-          onClick={() => void submit()}
-        >
-          {t('helpdesk.submitComplaint')}
-        </TactileButton>
       </div>
     </BottomSheet>
   )

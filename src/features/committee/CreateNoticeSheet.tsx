@@ -56,13 +56,26 @@ export function CreateNoticeSheet({
     : ['GENERAL', 'MAINTENANCE', 'EVENT']
 
   return (
-    <BottomSheet open={open} title={t('committee.newNotice')} onClose={onClose}>
-      <div className="flex flex-col gap-3 text-sm">
+    <BottomSheet
+      open={open}
+      title={t('committee.newNotice')}
+      onClose={onClose}
+      footer={
+        <TactileButton
+          loading={loading}
+          className="w-full"
+          onClick={() => void submit()}
+        >
+          {t('committee.publish')}
+        </TactileButton>
+      }
+    >
+      <div className="flex flex-col gap-3 pb-2 text-sm">
         {error ? (
           <InlineAlert message={error} onRetry={() => void submit()} />
         ) : null}
         <input
-          className="min-h-[var(--tap-min)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
+          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
           placeholder={t('committee.noticeTitle')}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
@@ -76,7 +89,7 @@ export function CreateNoticeSheet({
         <label className="flex flex-col gap-1">
           <span>{t('committee.noticeCategory')}</span>
           <select
-            className="min-h-[var(--tap-min)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
+            className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
             value={category}
             onChange={(e) => setCategory(e.target.value as Category)}
           >
@@ -87,7 +100,7 @@ export function CreateNoticeSheet({
             ))}
           </select>
         </label>
-        <label className="flex min-h-[var(--tap-min)] items-center gap-2">
+        <label className="flex min-h-[var(--touch-target)] items-center gap-2">
           <input
             type="checkbox"
             checked={pinned}
@@ -95,9 +108,6 @@ export function CreateNoticeSheet({
           />
           {t('committee.noticePinned')}
         </label>
-        <TactileButton loading={loading} onClick={() => void submit()}>
-          {t('committee.publish')}
-        </TactileButton>
       </div>
     </BottomSheet>
   )

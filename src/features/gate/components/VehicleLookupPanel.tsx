@@ -52,7 +52,7 @@ export function VehicleLookupPanel({ active }: VehicleLookupPanelProps) {
           {t('vehicles.searchLabel')}
         </span>
         <input
-          className="min-h-[var(--tap-min)] rounded-xl bg-[var(--bg-elevated)] px-3 uppercase"
+          className="min-h-[var(--touch-target)] rounded-xl bg-[var(--bg-elevated)] px-3 uppercase"
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder={t('vehicles.searchPlaceholder')}

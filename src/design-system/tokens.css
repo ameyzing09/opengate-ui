@@ -14,7 +14,26 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --shell-max: 28rem;
-  --tap-min: 2.75rem;
+  --touch-target: 2.75rem;
+  --sheet-max-h: calc(100dvh - env(safe-area-inset-top) - 1rem);
+  --badge-neutral-bg: color-mix(
+    in oklab,
+    var(--bg-elevated) 40%,
+    var(--bg-canvas)
+  );
+  --badge-neutral-fg: var(--text-muted);
+  --badge-accent-bg: color-mix(in oklab, var(--accent) 18%, transparent);
+  --badge-accent-fg: var(--accent);
+  --badge-accent-border: color-mix(in oklab, var(--accent) 45%, transparent);
+  --badge-success-bg: color-mix(in oklab, var(--success) 18%, transparent);
+  --badge-success-fg: var(--success);
+  --badge-success-border: color-mix(in oklab, var(--success) 45%, transparent);
+  --badge-warning-bg: color-mix(in oklab, var(--warning) 18%, transparent);
+  --badge-warning-fg: var(--warning);
+  --badge-warning-border: color-mix(in oklab, var(--warning) 45%, transparent);
+  --badge-danger-bg: color-mix(in oklab, var(--danger) 18%, transparent);
+  --badge-danger-fg: var(--danger);
+  --badge-danger-border: color-mix(in oklab, var(--danger) 45%, transparent);
   color-scheme: dark;
 }
 

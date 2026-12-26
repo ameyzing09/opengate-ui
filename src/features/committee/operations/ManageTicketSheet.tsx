@@ -68,8 +68,18 @@ export function ManageTicketSheet({ ticket, onClose, onSaved }: Props) {
       open
       title={t('helpdesk.manageTitle', { id: ticket.ticketNumber })}
       onClose={onClose}
+      footer={
+        <TactileButton
+          loading={busy}
+          disabled={!note.trim()}
+          className="w-full"
+          onClick={() => void resolve('RESOLVED')}
+        >
+          {t('helpdesk.resolveAction')}
+        </TactileButton>
+      }
     >
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 pb-2">
         {error ? (
           <InlineAlert message={error} onRetry={() => void assign()} />
         ) : null}
@@ -99,13 +109,6 @@ export function ManageTicketSheet({ ticket, onClose, onSaved }: Props) {
           onClick={() => void resolve('ESCALATED')}
         >
           {t('helpdesk.escalateAction')}
-        </TactileButton>
-        <TactileButton
-          loading={busy}
-          disabled={!note.trim()}
-          onClick={() => void resolve('RESOLVED')}
-        >
-          {t('helpdesk.resolveAction')}
         </TactileButton>
       </div>
     </BottomSheet>

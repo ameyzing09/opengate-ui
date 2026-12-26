@@ -17,17 +17,16 @@ export function DeliveryChips({
 }) {
   const { t } = useTranslation()
   return (
-    <div className="scrollbar-none flex snap-x snap-mandatory gap-2 overflow-x-auto">
+    <div className="flex flex-wrap gap-3">
       {PARTNERS.map((p) => (
-        <div key={p} className="snap-start shrink-0">
-          <TactileButton
-            variant={value === p ? 'primary' : 'ghost'}
-            className="min-w-[var(--tap-min)] px-3"
-            onClick={() => onPick(p)}
-          >
-            {t(`delivery.${p}`)}
-          </TactileButton>
-        </div>
+        <TactileButton
+          key={p}
+          variant={value === p ? 'primary' : 'ghost'}
+          className="min-w-[var(--touch-target)] px-3"
+          onClick={() => onPick(p)}
+        >
+          {t(`delivery.${p}`)}
+        </TactileButton>
       ))}
     </div>
   )

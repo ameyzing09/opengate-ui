@@ -27,7 +27,7 @@ export function AmenityDateJump({
         min={min}
         max={max}
         value={value}
-        className="min-h-[var(--tap-min)] min-w-[var(--tap-min)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 text-sm text-[var(--text-primary)]"
+        className="min-h-[var(--touch-target)] min-w-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 text-sm text-[var(--text-primary)]"
         onChange={(e) => {
           const next = e.target.value
           if (next) onPick(clampDateKey(next, min, max))

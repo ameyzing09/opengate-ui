@@ -18,7 +18,7 @@ export function AmenitySlotRow({ slot, onBook, onCancelBooking }: Props) {
     return (
       <button
         type="button"
-        className="flex min-h-[var(--tap-min)] items-center justify-between rounded-xl bg-[var(--bg-surface)] px-3"
+        className="flex min-h-[var(--touch-target)] items-center justify-between rounded-xl bg-[var(--bg-surface)] px-3"
         onClick={onBook}
       >
         <span>{label}</span>
@@ -31,7 +31,7 @@ export function AmenitySlotRow({ slot, onBook, onCancelBooking }: Props) {
 
   if (booking.isOwnFlat) {
     return (
-      <div className="flex min-h-[var(--tap-min)] items-center justify-between rounded-xl bg-[var(--bg-surface)] px-3">
+      <div className="flex min-h-[var(--touch-target)] items-center justify-between rounded-xl bg-[var(--bg-surface)] px-3">
         <span>{label}</span>
         <div className="flex items-center gap-2">
           <span className="text-sm text-[var(--accent)]">
@@ -49,7 +49,7 @@ export function AmenitySlotRow({ slot, onBook, onCancelBooking }: Props) {
   }
 
   return (
-    <div className="flex min-h-[var(--tap-min)] items-center justify-between rounded-xl bg-[var(--bg-elevated)] px-3">
+    <div className="flex min-h-[var(--touch-target)] items-center justify-between rounded-xl bg-[var(--bg-elevated)] px-3">
       <span>{label}</span>
       <span className="text-sm text-[var(--text-muted)]">
         {t('amenities.booked')}

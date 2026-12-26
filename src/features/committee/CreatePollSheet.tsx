@@ -50,13 +50,26 @@ export function CreatePollSheet({
   }
 
   return (
-    <BottomSheet open={open} title={t('committee.newPoll')} onClose={onClose}>
-      <div className="flex flex-col gap-3 text-sm">
+    <BottomSheet
+      open={open}
+      title={t('committee.newPoll')}
+      onClose={onClose}
+      footer={
+        <TactileButton
+          loading={loading}
+          className="w-full"
+          onClick={() => void submit()}
+        >
+          {t('committee.publish')}
+        </TactileButton>
+      }
+    >
+      <div className="flex flex-col gap-3 pb-2 text-sm">
         {error ? (
           <InlineAlert message={error} onRetry={() => void submit()} />
         ) : null}
         <input
-          className="min-h-[var(--tap-min)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
+          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
           placeholder={t('committee.pollQuestion')}
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
@@ -69,13 +82,10 @@ export function CreatePollSheet({
         />
         <input
           type="datetime-local"
-          className="min-h-[var(--tap-min)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
+          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
           value={closesAt}
           onChange={(e) => setClosesAt(e.target.value)}
         />
-        <TactileButton loading={loading} onClick={() => void submit()}>
-          {t('committee.publish')}
-        </TactileButton>
       </div>
     </BottomSheet>
   )

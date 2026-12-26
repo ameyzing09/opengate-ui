@@ -1,6 +1,5 @@
-import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
-import { snappy } from '@src/design-system/motion'
+import { SegmentedControl } from '@src/design-system/primitives/SegmentedControl'
 
 export type ServicesSection = 'helpdesk' | 'amenities'
 
@@ -14,31 +13,14 @@ export function ServicesSegment({
   const { t } = useTranslation()
   const tabs: ServicesSection[] = ['helpdesk', 'amenities']
   return (
-    <div
-      className="flex gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1"
-      role="tablist"
-    >
-      {tabs.map((id) => {
-        const active = value === id
-        return (
-          <motion.button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={active}
-            whileTap={{ scale: 0.98 }}
-            transition={snappy}
-            className={
-              active
-                ? 'min-h-[var(--tap-min)] flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-sm font-semibold text-[var(--text-primary)]'
-                : 'min-h-[var(--tap-min)] flex-1 rounded-lg border border-transparent text-sm font-semibold text-[var(--text-muted)]'
-            }
-            onClick={() => onChange(id)}
-          >
-            {t(`services.segment.${id}`)}
-          </motion.button>
-        )
-      })}
-    </div>
+    <SegmentedControl
+      value={value}
+      onChange={onChange}
+      aria-label={t('services.title')}
+      options={tabs.map((id) => ({
+        id,
+        label: t(`services.segment.${id}`),
+      }))}
+    />
   )
 }

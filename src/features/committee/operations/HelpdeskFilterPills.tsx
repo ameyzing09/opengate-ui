@@ -26,7 +26,7 @@ export function HelpdeskFilterPills({
         <div key={f} className="snap-start shrink-0">
           <TactileButton
             variant={value === f ? 'primary' : 'ghost'}
-            className="min-h-[var(--tap-min)] px-3"
+            className="min-h-[var(--touch-target)] px-3"
             onClick={() => onPick(f)}
           >
             {t(`helpdesk.filter.${f}`)}

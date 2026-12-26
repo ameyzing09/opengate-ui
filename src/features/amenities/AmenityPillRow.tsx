@@ -16,7 +16,7 @@ export function AmenityPillRow({
         <div key={a.id} className="snap-start shrink-0">
           <TactileButton
             variant={activeId === a.id ? 'primary' : 'ghost'}
-            className="min-h-[var(--tap-min)] px-3"
+            className="min-h-[var(--touch-target)] px-3"
             onClick={() => onPick(a.id)}
           >
             {a.name}

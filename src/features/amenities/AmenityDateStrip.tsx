@@ -28,7 +28,7 @@ export function AmenityDateStrip({
           <div key={key} className="snap-start shrink-0">
             <TactileButton
               variant={value === key ? 'primary' : 'ghost'}
-              className="min-h-[var(--tap-min)] px-3"
+              className="min-h-[var(--touch-target)] px-3"
               onClick={() => onPick(key)}
             >
               {label}

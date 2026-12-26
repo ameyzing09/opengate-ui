@@ -8,8 +8,25 @@ globs:
 
 # Visual hierarchy & spacing
 
-- **Vertical rhythm**: `gap-3` / `space-y-3` (12px) between sibling interactive rows; `gap-4` / `space-y-4` (16px) between distinct sections. Interactive controls must not touch or visually merge.
+- **Zero magic px / vh in `src/features/**`**: Do not use raw Tailwind sizes such as `h-[80vh]`, `max-h-[640px]`, or `min-h-[44px]` in feature code. Use **`--touch-target`** for tap minima, **`--sheet-max-h`** only as a viewport overflow safety cap on sheets, and primitives (`<BottomSheet>`, `<TactileButton>`, `<StableTabPanels>`).
+- **No arbitrary sheet height detents**: Do not add tokens or classes that fix sheet body height with `dvh` / `vh` / `rem` clamps (e.g. `h-[80dvh]`, `--sheet-tall-h`). Tabbed sheets stay stable via **intrinsic CSS Grid stacking** (`<StableTabPanels>`: overlapping `col-start-1 row-start-1` panels, inactive `invisible pointer-events-none` + `<fieldset disabled>`).
+- **Vertical rhythm**: `gap-3` / `space-y-3` between sibling interactive rows; `gap-4` / `space-y-4` between distinct sections. Interactive controls must not touch or visually merge.
 - **Primary accent**: solid `--accent` fill only for the **one** primary CTA per screen/sheet (e.g. `+ Raise complaint`). Segmented switches use a recessed `--bg-surface` track, `--bg-elevated` active pill, and crisp `--border-subtle` — never solid `--accent`.
 - **Badges** (never identical styling): **Category** = neutral subtle pill; **Priority** = `HIGH` `--danger`, `MEDIUM` `--warning`, `LOW` muted; **Status** = `CLOSED`/`RESOLVED` `--success`, `ESCALATED` `--danger`, `IN_PROGRESS` `--warning`, `OPEN` accent-tinted.
-- **Sub-page nav**: back = compact **44×44px** icon button inline in the top header beside the title — not a standalone pill in `<main>`.
+- **Sub-page nav**: back = compact icon button at **`--touch-target`** inline in the top header beside the title — not a standalone pill in `<main>`.
 - **Photo thumbs**: subtle border, `object-cover`, fixed aspect ratio; caption `Issue` / `Proof` when multiple photo types appear on one card.
+
+## BottomSheet anatomy (mandatory)
+
+Sheets use **`max-h-[var(--sheet-max-h)] flex flex-col`** (safety cap only — no fixed tall height). Three regions:
+
+1. **Pinned header** — handle, title, close, plus tab/segment switcher when present (`headerAppend`). Must not scroll.
+2. **Scrollable body** — `flex-1 min-h-0 overflow-y-auto` for dynamic fields; tabbed flows use **`<StableTabPanels>`** in the body so height matches the tallest tab without vertical jump.
+3. **Pinned footer** — `border-t` + `pb-[max(1rem,env(safe-area-inset-bottom))]` for the **one** primary CTA (`footer` prop).
+
+The drawer anchors **flush** at `inset-x-0 bottom-0` with **no floating gap** under the sheet. Switching tabs/segments must **never** shift the header, tabs, or primary CTA vertically.
+
+## Buttons & chip rows
+
+- **Inline button icon alignment**: icon + label buttons (e.g. Take photo) use horizontal `inline-flex flex-row items-center justify-center gap-2` — never stack icons vertically inside a standard button row.
+- **No half-clipped short chip sets**: chip lists with ≤6 short options (e.g. delivery partners) use `flex-wrap` with **`gap-3`**, not horizontal overflow that clips the last chip off-screen. Tap height comes from `<TactileButton>` / `--touch-target`, not literal `44px` classes in features.

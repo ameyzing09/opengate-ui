@@ -53,13 +53,27 @@ export function CreateGuestPassSheet({
   }
 
   return (
-    <BottomSheet open={open} title={t('passes.createTitle')} onClose={onClose}>
-      <div className="flex flex-col gap-4">
+    <BottomSheet
+      open={open}
+      title={t('passes.createTitle')}
+      onClose={onClose}
+      footer={
+        <TactileButton
+          loading={loading}
+          disabled={!guestName.trim()}
+          className="w-full"
+          onClick={() => void submit()}
+        >
+          {t('passes.createAction')}
+        </TactileButton>
+      }
+    >
+      <div className="flex flex-col gap-4 pb-2">
         {error ? (
           <InlineAlert message={error} onRetry={() => void submit()} />
         ) : null}
         <input
-          className="min-h-[var(--tap-min)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
+          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
           placeholder={t('passes.guestName')}
           value={guestName}
           onChange={(e) => setGuestName(e.target.value)}
@@ -68,14 +82,11 @@ export function CreateGuestPassSheet({
         {preset === 'CUSTOM' ? (
           <input
             type="datetime-local"
-            className="min-h-[var(--tap-min)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
+            className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
             value={customUntil}
             onChange={(e) => setCustomUntil(e.target.value)}
           />
         ) : null}
-        <TactileButton loading={loading} onClick={() => void submit()}>
-          {t('passes.createAction')}
-        </TactileButton>
       </div>
     </BottomSheet>
   )

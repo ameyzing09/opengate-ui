@@ -39,7 +39,7 @@ function Chip({
   return (
     <button
       type="button"
-      className="relative min-h-[var(--tap-min)] rounded-xl px-3 text-sm font-semibold"
+      className="relative min-h-[var(--touch-target)] rounded-xl px-3 text-sm font-semibold"
       onClick={onClick}
     >
       {active ? (

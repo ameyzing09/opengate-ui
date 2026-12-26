@@ -59,7 +59,7 @@ export function TicketPhotoThumb({ ticketId, kind, caption }: Props) {
         <img
           src={url}
           alt=""
-          className="max-h-[60vh] w-full rounded-xl object-contain"
+          className="max-h-[var(--sheet-max-h)] w-full rounded-xl object-contain"
         />
       </BottomSheet>
     </>

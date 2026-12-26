@@ -156,7 +156,7 @@ function Chip({
   return (
     <button
       type="button"
-      className={`min-h-[var(--tap-min)] rounded-xl px-3 py-1 font-semibold ${
+      className={`min-h-[var(--touch-target)] rounded-xl px-3 py-1 font-semibold ${
         active
           ? 'bg-[var(--accent)] text-[var(--bg-canvas)]'
           : 'bg-[var(--bg-elevated)]'

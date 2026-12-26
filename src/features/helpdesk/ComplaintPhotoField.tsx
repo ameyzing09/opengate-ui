@@ -19,7 +19,7 @@ export function ComplaintPhotoField({ file, onPick }: Props) {
 
   return (
     <div className="flex flex-col gap-2">
-      <label className="min-h-[var(--tap-min)] cursor-pointer rounded-xl border border-dashed border-[var(--border-subtle)] px-3 py-2 text-center text-sm">
+      <label className="min-h-[var(--touch-target)] cursor-pointer rounded-xl border border-dashed border-[var(--border-subtle)] px-3 py-2 text-center text-sm">
         <input
           type="file"
           accept="image/*"

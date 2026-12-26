@@ -59,29 +59,37 @@ export function BookSlotSheet({
       open={open}
       title={t('amenities.confirmTitle')}
       onClose={onClose}
+      footer={
+        <TactileButton
+          loading={saving}
+          className="w-full"
+          onClick={() => void confirm()}
+        >
+          {t('amenities.confirmBooking')}
+        </TactileButton>
+      }
     >
-      <p className="text-sm font-medium">
-        {t('amenities.slotRange', {
-          start: formatSlotTime(startsAt),
-          end: formatSlotTime(endsAt),
-        })}
-      </p>
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="text-[var(--text-muted)]">
-          {t('amenities.purpose')}
-        </span>
-        <input
-          className="min-h-[var(--tap-min)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
-          value={purpose}
-          onChange={(e) => setPurpose(e.target.value)}
-        />
-      </label>
-      {error ? (
-        <InlineAlert message={error} onRetry={() => void confirm()} />
-      ) : null}
-      <TactileButton loading={saving} onClick={() => void confirm()}>
-        {t('amenities.confirmBooking')}
-      </TactileButton>
+      <div className="flex flex-col gap-4 pb-2">
+        <p className="text-sm font-medium">
+          {t('amenities.slotRange', {
+            start: formatSlotTime(startsAt),
+            end: formatSlotTime(endsAt),
+          })}
+        </p>
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="text-[var(--text-muted)]">
+            {t('amenities.purpose')}
+          </span>
+          <input
+            className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
+            value={purpose}
+            onChange={(e) => setPurpose(e.target.value)}
+          />
+        </label>
+        {error ? (
+          <InlineAlert message={error} onRetry={() => void confirm()} />
+        ) : null}
+      </div>
     </BottomSheet>
   )
 }

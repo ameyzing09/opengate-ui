@@ -20,7 +20,7 @@ export function InlineAlert({ message, onRetry, children }: InlineAlertProps) {
       {onRetry ? (
         <TactileButton
           variant="ghost"
-          className="!min-h-[var(--tap-min)]"
+          className="!min-h-[var(--touch-target)]"
           onClick={onRetry}
         >
           {t('ux.retry')}

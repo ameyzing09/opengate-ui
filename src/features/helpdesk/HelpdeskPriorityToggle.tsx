@@ -18,7 +18,7 @@ export function HelpdeskPriorityToggle({
         <TactileButton
           key={p}
           variant={value === p ? 'primary' : 'ghost'}
-          className="min-h-[var(--tap-min)] flex-1"
+          className="min-h-[var(--touch-target)] flex-1"
           onClick={() => onPick(p)}
         >
           {t(`helpdesk.priority.${p}`)}

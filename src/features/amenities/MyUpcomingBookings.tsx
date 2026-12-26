@@ -17,7 +17,7 @@ export function MyUpcomingBookings({ items, open, onToggle, onCancel }: Props) {
     <section className="rounded-2xl bg-[var(--bg-surface)] p-3">
       <button
         type="button"
-        className="flex min-h-[var(--tap-min)] w-full items-center justify-between text-left font-medium"
+        className="flex min-h-[var(--touch-target)] w-full items-center justify-between text-left font-medium"
         onClick={onToggle}
       >
         {t('amenities.myUpcoming')}

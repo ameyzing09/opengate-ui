@@ -15,7 +15,7 @@ export function TicketStarRow({
         <button
           key={n}
           type="button"
-          className="flex min-h-[var(--tap-min)] min-w-[var(--tap-min)] items-center justify-center rounded-xl bg-[var(--bg-elevated)]"
+          className="flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] items-center justify-center rounded-xl bg-[var(--bg-elevated)]"
           aria-label={t('helpdesk.starLabel', { count: n })}
           onClick={() => onPick(n)}
         >

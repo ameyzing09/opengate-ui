@@ -12,7 +12,7 @@ export function HelpdeskFormField({
   multiline,
 }: Props) {
   const shared =
-    'min-h-[var(--tap-min)] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm'
+    'min-h-[var(--touch-target)] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm'
   return (
     <label className="flex flex-col gap-1 text-sm">
       <span className="text-[var(--text-muted)]">{label}</span>
