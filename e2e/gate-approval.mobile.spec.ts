@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { RESIDENT_EMAIL, stubApiProxy } from './feature3-helpers'
 import {
   assertMobileHygiene,
   assertNoResidentPhoneInDom,
@@ -6,25 +7,6 @@ import {
 
 const PASSWORD = 'Test@1234'
 const GUARD_EMAIL = 'guard@opengate.local'
-const RESIDENT_EMAIL = 'resident-b304@opengate.local'
-
-async function stubApiProxy(page: Page): Promise<void> {
-  const raw = process.env.E2E_API_URL
-  if (!raw) return
-  const apiBase = raw.replace(/\/$/, '')
-  await page.route('**/api/**', async (route) => {
-    const src = new URL(route.request().url())
-    const target = `${apiBase}${src.pathname}${src.search}`
-    await route.continue({ url: target })
-  })
-  await page.route('**/health**', async (route) => {
-    const src = new URL(route.request().url())
-    await route.continue({
-      url: `${apiBase}${src.pathname}${src.search}`,
-    })
-  })
-}
-
 async function login(
   page: Page,
   identifier: string,
