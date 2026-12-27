@@ -73,11 +73,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     globals: true,
-    exclude: [
-      '**/node_modules/**',
-      '**/dist/**',
-      '**/e2e/**',
-      'opengate-api/**',
-    ],
+    include: ['src/**/*.spec.ts'],
+    exclude: ['**/node_modules/**', '**/dist/**'],
   },
 })
