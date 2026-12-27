@@ -7,6 +7,7 @@ import { AuditLogTab } from '@src/features/committee/AuditLogTab'
 import { CommitteeDirectoryTab } from '@src/features/committee/CommitteeDirectoryTab'
 import { CommitteeOverviewTab } from '@src/features/committee/CommitteeOverviewTab'
 import { CommitteePublisherTab } from '@src/features/committee/CommitteePublisherTab'
+import { CommitteeOperationsTab } from '@src/features/committee/CommitteeOperationsTab'
 import { committeeNavItems } from '@src/features/committee/committeeNav'
 
 export default function CommitteePage() {
@@ -37,6 +38,9 @@ export default function CommitteePage() {
       ) : null}
       {tab === 'directory' ? (
         <CommitteeDirectoryTab active={tab === 'directory'} />
+      ) : null}
+      {tab === 'operations' ? (
+        <CommitteeOperationsTab active={tab === 'operations'} />
       ) : null}
       {tab === 'overview' ? <CommitteeOverviewTab role={role} /> : null}
     </AppShell>

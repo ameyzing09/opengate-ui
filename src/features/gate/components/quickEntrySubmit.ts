@@ -41,7 +41,9 @@ export async function submitQuickEntry(
     flatNumber: formatFlatLabel(fields.flat.wing, fields.flat.flatNumber),
     entryType: fields.entryType,
     visitorName:
-      fields.entryType === 'VISITOR' ? fields.visitorName : undefined,
+      fields.entryType === 'DELIVERY'
+        ? undefined
+        : fields.visitorName || undefined,
     deliveryPartner:
       fields.entryType === 'DELIVERY' ? fields.partner : undefined,
     vehicleNumber: fields.vehicle || undefined,

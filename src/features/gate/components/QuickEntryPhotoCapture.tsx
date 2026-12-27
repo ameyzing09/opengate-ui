@@ -107,7 +107,7 @@ function PhotoPreview({
         </TactileButton>
         <button
           type="button"
-          className="inline-flex min-h-[var(--tap-min)] min-w-[var(--tap-min)] items-center justify-center rounded-xl bg-[var(--bg-elevated)]"
+          className="inline-flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] items-center justify-center rounded-xl bg-[var(--bg-elevated)]"
           onClick={onRemove}
           aria-label={t('gate.removePhoto')}
         >

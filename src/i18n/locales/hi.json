@@ -63,6 +63,10 @@
     "flat": "फ़्लैट",
     "flatSearch": "फ़्लैट नंबर खोजें",
     "visitorName": "आगंतुक का नाम",
+    "dailyHelpStaffName": "स्टाफ / हेल्पर का नाम",
+    "dailyHelpPinHint": "6-अंकी PIN है? {{tools}} → {{dailyHelp}} का उपयोग करें",
+    "childExitHelper": "बच्चा गेट से निकलते ही निवासियों को तुरंत सूचित करें।",
+    "childGuardianName": "बच्चे या अभिभावक का नाम",
     "vehicle": "वाहन नंबर (वैकल्पिक)",
     "submitEntry": "प्रवेश दर्ज करें",
     "verifyTitle": "अतिथि पास जाँचें",
@@ -142,6 +146,101 @@
   "ux": {
     "retry": "फिर कोशिश करें"
   },
+  "services": {
+    "title": "सोसायटी सेवाएँ",
+    "backHome": "होम पर वापस",
+    "segment": {
+      "helpdesk": "हेल्पडेस्क",
+      "amenities": "सुविधाएँ"
+    }
+  },
+  "helpdesk": {
+    "raiseCta": "+ शिकायत दर्ज करें",
+    "raiseTitle": "शिकायत दर्ज करें",
+    "submitComplaint": "शिकायत भेजें",
+    "titleLabel": "छोटा शीर्षक",
+    "descriptionLabel": "समस्या बताएँ",
+    "attachPhoto": "फ़ोटो जोड़ें",
+    "viewPhoto": "टिकट फ़ोटो देखें",
+    "photoIssue": "समस्या",
+    "photoProof": "प्रमाण",
+    "ratingScore": "{{value}}/5",
+    "empty": "आपके फ़्लैट की अभी कोई शिकायत नहीं है।",
+    "cancelTicket": "टिकट रद्द करें",
+    "confirmCancel": "हाँ, रद्द करें",
+    "assignee": "{{name}} को सौंपा गया",
+    "ratePrompt": "समाधान कैसा रहा?",
+    "rateComment": "वैकल्पिक टिप्पणी",
+    "submitRating": "रेटिंग दें और बंद करें",
+    "starLabel": "{{count}} सितारे दें",
+    "queueTitle": "हेल्पडेस्क कतार",
+    "manageCta": "प्रबंधित करें",
+    "manageTitle": "टिकट {{id}}",
+    "assigneeLabel": "कर्मचारी/विक्रेता को सौंपें",
+    "assignAction": "सौंपें",
+    "resolutionNote": "समाधान नोट",
+    "escalateAction": "बढ़ाएँ",
+    "resolveAction": "हल कर चिह्नित करें",
+    "category": {
+      "PLUMBING": "प्लंबिंग",
+      "ELECTRICAL": "बिजली",
+      "LIFT": "लिफ्ट",
+      "HOUSEKEEPING": "हाउसकीपिंग",
+      "SECURITY": "सुरक्षा",
+      "OTHER": "अन्य"
+    },
+    "priority": {
+      "LOW": "कम",
+      "MEDIUM": "मध्यम",
+      "HIGH": "उच्च"
+    },
+    "status": {
+      "OPEN": "खुला",
+      "IN_PROGRESS": "प्रगति में",
+      "ESCALATED": "बढ़ाया गया",
+      "RESOLVED": "हल",
+      "CLOSED": "बंद",
+      "CANCELLED": "रद्द"
+    },
+    "filter": {
+      "ALL": "सभी",
+      "OPEN": "खुला",
+      "IN_PROGRESS": "प्रगति में",
+      "ESCALATED": "बढ़ाया गया",
+      "RESOLVED": "हल"
+    }
+  },
+  "amenities": {
+    "available": "उपलब्ध",
+    "booked": "बुक",
+    "yourBooking": "आपकी बुकिंग",
+    "cancelBooking": "रद्द करें",
+    "confirmTitle": "बुकिंग पुष्टि",
+    "confirmBooking": "बुकिंग पुष्टि करें",
+    "purpose": "उद्देश्य (वैकल्पिक)",
+    "slotRange": "{{start}} – {{end}}",
+    "conflict": "यह स्लॉट अभी बुक हो गया। समयसारणी अपडेट की गई।",
+    "myUpcoming": "मेरी आगामी बुकिंग",
+    "myUpcomingEmpty": "कोई आगामी बुकिंग नहीं।",
+    "slotsEmpty": "इस दिन के लिए कोई स्लॉट नहीं।",
+    "jumpDate": "तिथि चुनें",
+    "adminTitle": "सुविधा प्रबंधन",
+    "addCta": "+ सुविधा जोड़ें",
+    "addTitle": "नई सुविधा",
+    "addAction": "सुविधा बनाएँ",
+    "nameLabel": "सुविधा का नाम",
+    "openHour": "खुलने का समय (घंटा, २४)",
+    "closeHour": "बंद होने का समय (घंटा, २४)",
+    "slotMinutes": "स्लॉट अवधि (मिनट)",
+    "maxHours": "अधिकतम बुकिंग घंटे",
+    "advanceDays": "अधिकतम अग्रिम दिन",
+    "active": "सक्रिय",
+    "inactive": "निष्क्रिय",
+    "activate": "सक्रिय करें",
+    "deactivate": "निष्क्रिय करें",
+    "viewBookings": "बुकिंग",
+    "adminBookingsTitle": "{{name}} बुकिंग"
+  },
   "home": {
     "cardAlerts": "लंबित गेट अलर्ट",
     "cardPasses": "सक्रिय अतिथि पास",
@@ -210,7 +309,12 @@
       "audit": "ऑडिट लॉग",
       "publish": "सूचनाएँ और मतदान",
       "overview": "अवलोकन",
-      "directory": "निर्देशिका"
+      "directory": "निर्देशिका",
+      "operations": "ऑपरेशन्स"
+    },
+    "ops": {
+      "helpdesk": "हेल्पडेस्क",
+      "amenities": "सुविधाएँ"
     },
     "overviewTitle": "सोसायटी अवलोकन",
     "overviewBody": "परिपत्रक प्रकाशित करें, मतदान चलाएँ और निवासियों को सूचित रखें।",

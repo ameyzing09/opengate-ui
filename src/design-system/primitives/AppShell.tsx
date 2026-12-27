@@ -1,13 +1,42 @@
+import { ArrowLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
+import {
+  formatDeploymentLabel,
+  getBuildMetadata,
+} from '@src/core/build/buildMetadata'
 
 type AppShellProps = {
   header?: ReactNode
+  title?: string
+  onBack?: () => void
+  backLabel?: string
+  showVersion?: boolean
   footer?: ReactNode
   banner?: ReactNode
   children: ReactNode
 }
 
-export function AppShell({ header, footer, banner, children }: AppShellProps) {
+export function AppShell({
+  header,
+  title,
+  onBack,
+  backLabel,
+  showVersion = false,
+  footer,
+  banner,
+  children,
+}: AppShellProps) {
+  const builtInHeader =
+    header === undefined && title && onBack && backLabel ? (
+      <AppShellTitleRow
+        title={title}
+        backLabel={backLabel}
+        onBack={onBack}
+        showVersion={showVersion}
+      />
+    ) : null
+  const headerNode = header ?? builtInHeader
+
   return (
     <div className="min-h-dvh bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <div
@@ -18,12 +47,49 @@ export function AppShell({ header, footer, banner, children }: AppShellProps) {
         }}
       >
         {banner}
-        {header ? (
-          <header className="shrink-0 px-4 pt-4">{header}</header>
+        {headerNode ? (
+          <header className="shrink-0 px-4 pt-4 pb-1">{headerNode}</header>
         ) : null}
-        <main className="flex-1 px-4 py-4 pb-28">{children}</main>
+        <main className="flex flex-1 flex-col gap-4 px-4 py-3 pb-28">
+          {children}
+        </main>
         {footer}
       </div>
+    </div>
+  )
+}
+
+export function AppShellTitleRow({
+  title,
+  backLabel,
+  onBack,
+  showVersion = false,
+}: {
+  title: ReactNode
+  backLabel: string
+  onBack: () => void
+  showVersion?: boolean
+}) {
+  const versionLabel = formatDeploymentLabel(getBuildMetadata())
+  return (
+    <div className="flex items-center gap-2">
+      <button
+        type="button"
+        aria-label={backLabel}
+        onClick={onBack}
+        className="inline-flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)]"
+      >
+        <ArrowLeft className="size-5" aria-hidden />
+      </button>
+      <h1 className="min-w-0 flex-1 text-lg font-semibold">{title}</h1>
+      {showVersion ? (
+        <span
+          className="shrink-0 font-mono text-[10px] text-[var(--text-muted)]"
+          data-testid="header-app-version"
+        >
+          {versionLabel}
+        </span>
+      ) : null}
     </div>
   )
 }

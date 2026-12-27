@@ -28,7 +28,7 @@ export function NoticePollSegment({ value, onChange }: NoticePollSegmentProps) {
           type="button"
           role="tab"
           aria-selected={value === tab.id}
-          className="relative min-h-[var(--tap-min)] rounded-lg text-sm font-semibold"
+          className="relative min-h-[var(--touch-target)] rounded-lg text-sm font-semibold"
           onClick={() => onChange(tab.id)}
         >
           {value === tab.id ? (

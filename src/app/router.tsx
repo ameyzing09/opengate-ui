@@ -9,6 +9,9 @@ const GateConsolePage = lazy(() => import('@src/features/gate/GateConsolePage'))
 const ResidentHomePage = lazy(
   () => import('@src/features/resident/ResidentHomePage'),
 )
+const ResidentServicesPage = lazy(
+  () => import('@src/features/resident/ResidentServicesPage'),
+)
 const CommitteePage = lazy(
   () => import('@src/features/committee/CommitteePage'),
 )
@@ -32,6 +35,16 @@ const prodRoutes = [
       <RequireAuth>
         <RequireRole allow={['RESIDENT']}>
           <ResidentHomePage />
+        </RequireRole>
+      </RequireAuth>
+    ),
+  },
+  {
+    path: '/home/services',
+    element: (
+      <RequireAuth>
+        <RequireRole allow={['RESIDENT']}>
+          <ResidentServicesPage />
         </RequireRole>
       </RequireAuth>
     ),

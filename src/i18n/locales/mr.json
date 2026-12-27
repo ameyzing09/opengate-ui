@@ -63,6 +63,10 @@
     "flat": "फ्लॅट",
     "flatSearch": "फ्लॅट क्रमांक शोधा",
     "visitorName": "भेट देणाऱ्याचे नाव",
+    "dailyHelpStaffName": "कर्मचारी / मदतनीसाचे नाव",
+    "dailyHelpPinHint": "६-अंकी PIN आहे? {{tools}} → {{dailyHelp}} वापरा",
+    "childExitHelper": "मूल गेटवरून बाहेर पडताच रहिवाशांना लगेच कळवा.",
+    "childGuardianName": "मुलाचे किंवा पालकाचे नाव",
     "vehicle": "वाहन क्रमांक (ऐच्छिक)",
     "submitEntry": "प्रवेश नोंदवा",
     "verifyTitle": "अतिथी पास तपासा",
@@ -142,6 +146,101 @@
   "ux": {
     "retry": "पुन्हा प्रयत्न करा"
   },
+  "services": {
+    "title": "सोसायटी सेवा",
+    "backHome": "मुख्यपृष्ठावर परत",
+    "segment": {
+      "helpdesk": "हेल्पडेस्क",
+      "amenities": "सुविधा"
+    }
+  },
+  "helpdesk": {
+    "raiseCta": "+ तक्रार नोंदवा",
+    "raiseTitle": "तक्रार नोंदवा",
+    "submitComplaint": "तक्रार सादर करा",
+    "titleLabel": "लहान शीर्षक",
+    "descriptionLabel": "समस्या वर्णन करा",
+    "attachPhoto": "फोटो जोडा",
+    "viewPhoto": "तिकीट फोटो पाहा",
+    "photoIssue": "समस्या",
+    "photoProof": "पुरावा",
+    "ratingScore": "{{value}}/5",
+    "empty": "तुमच्या फ्लॅटसाठी अद्याप तक्रारी नाहीत.",
+    "cancelTicket": "तिकीट रद्द करा",
+    "confirmCancel": "होय, रद्द करा",
+    "assignee": "{{name}} यांना नेमले",
+    "ratePrompt": "निराकरण कसे होते?",
+    "rateComment": "पर्यायी टिप्पणी",
+    "submitRating": "रेटिंग द्या आणि बंद करा",
+    "starLabel": "{{count}} तारे द्या",
+    "queueTitle": "हेल्पडेस्क रांग",
+    "manageCta": "व्यवस्थापित करा",
+    "manageTitle": "तिकीट {{id}}",
+    "assigneeLabel": "कर्मचारी/विक्रेत्याला नेमणी",
+    "assignAction": "नेमणूक करा",
+    "resolutionNote": "निराकरण टीप",
+    "escalateAction": "वाढवा",
+    "resolveAction": "निराकरण चिन्हांकित करा",
+    "category": {
+      "PLUMBING": "प्लंबिंग",
+      "ELECTRICAL": "वीज",
+      "LIFT": "लिफ्ट",
+      "HOUSEKEEPING": "हाउसकीपिंग",
+      "SECURITY": "सुरक्षा",
+      "OTHER": "इतर"
+    },
+    "priority": {
+      "LOW": "कमी",
+      "MEDIUM": "मध्यम",
+      "HIGH": "उच्च"
+    },
+    "status": {
+      "OPEN": "खुले",
+      "IN_PROGRESS": "प्रगतीत",
+      "ESCALATED": "वाढवले",
+      "RESOLVED": "निराकरण",
+      "CLOSED": "बंद",
+      "CANCELLED": "रद्द"
+    },
+    "filter": {
+      "ALL": "सर्व",
+      "OPEN": "खुले",
+      "IN_PROGRESS": "प्रगतीत",
+      "ESCALATED": "वाढवले",
+      "RESOLVED": "निराकरण"
+    }
+  },
+  "amenities": {
+    "available": "उपलब्ध",
+    "booked": "बुक",
+    "yourBooking": "तुमची बुकिंग",
+    "cancelBooking": "रद्द करा",
+    "confirmTitle": "बुकिंग निश्चित करा",
+    "confirmBooking": "बुकिंग निश्चित करा",
+    "purpose": "उद्देश (पर्यायी)",
+    "slotRange": "{{start}} – {{end}}",
+    "conflict": "हा स्लॉट आत्ताच बुक झाला. वेळापत्रक अद्यतन केले.",
+    "myUpcoming": "माझ्या आगामी बुकिंग",
+    "myUpcomingEmpty": "आगामी बुकिंग नाहीत.",
+    "slotsEmpty": "या दिवसासाठी स्लॉट नाहीत.",
+    "jumpDate": "दिनांक निवडा",
+    "adminTitle": "सुविधा व्यवस्थापन",
+    "addCta": "+ सुविधा जोडा",
+    "addTitle": "नवीन सुविधा",
+    "addAction": "सुविधा तयार करा",
+    "nameLabel": "सुविधेचे नाव",
+    "openHour": "उघडणे (तास, २४ तास)",
+    "closeHour": "बंद (तास, २४ तास)",
+    "slotMinutes": "स्लॉट कालावधी (मिनिटे)",
+    "maxHours": "कमाल बुकिंग तास",
+    "advanceDays": "कमाल आगाऊ दिवस",
+    "active": "सक्रिय",
+    "inactive": "निष्क्रिय",
+    "activate": "सक्रिय करा",
+    "deactivate": "निष्क्रिय करा",
+    "viewBookings": "बुकिंग",
+    "adminBookingsTitle": "{{name}} बुकिंग"
+  },
   "home": {
     "cardAlerts": "प्रलंबित गेट सूचना",
     "cardPasses": "सक्रिय अतिथी पास",
@@ -210,7 +309,12 @@
       "audit": "ऑडिट लॉग",
       "publish": "सूचना आणि मतदान",
       "overview": "आढावा",
-      "directory": "निर्देशिका"
+      "directory": "निर्देशिका",
+      "operations": "ऑपरेशन्स"
+    },
+    "ops": {
+      "helpdesk": "हेल्पडेस्क",
+      "amenities": "सुविधा"
     },
     "overviewTitle": "सोसायटी आढावा",
     "overviewBody": "परिपत्रके प्रकाशित करा, मतदाने चालवा आणि रहिवाशांना माहिती द्या.",

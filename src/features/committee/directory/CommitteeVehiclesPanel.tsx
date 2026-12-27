@@ -87,7 +87,7 @@ export function CommitteeVehiclesPanel({
   return (
     <div className="flex flex-col gap-3">
       <input
-        className="min-h-[var(--tap-min)] rounded-xl bg-[var(--bg-elevated)] px-3 uppercase"
+        className="min-h-[var(--touch-target)] rounded-xl bg-[var(--bg-elevated)] px-3 uppercase"
         value={query}
         onChange={(e) => onQueryChange(e.target.value)}
         placeholder={t('vehicles.searchPlaceholder')}
@@ -142,13 +142,13 @@ function RegisterBlock(props: {
     <div className="flex flex-col gap-2 rounded-xl bg-[var(--bg-surface)] p-3">
       <FlatPicker onPick={(flat) => props.onFlat(flat.flatId)} />
       <input
-        className="min-h-[var(--tap-min)] rounded-xl bg-[var(--bg-elevated)] px-3 uppercase"
+        className="min-h-[var(--touch-target)] rounded-xl bg-[var(--bg-elevated)] px-3 uppercase"
         value={props.plate}
         onChange={(e) => props.onPlate(e.target.value)}
         placeholder={t('vehicles.plateLabel')}
       />
       <input
-        className="min-h-[var(--tap-min)] rounded-xl bg-[var(--bg-elevated)] px-3"
+        className="min-h-[var(--touch-target)] rounded-xl bg-[var(--bg-elevated)] px-3"
         value={props.sticker}
         onChange={(e) => props.onSticker(e.target.value)}
         placeholder={t('vehicles.stickerLabel')}
@@ -183,7 +183,7 @@ function CommitteeVehicleRow({
       </p>
       <div className="mt-2 flex gap-2">
         <input
-          className="min-h-[var(--tap-min)] flex-1 rounded-xl bg-[var(--bg-elevated)] px-3"
+          className="min-h-[var(--touch-target)] flex-1 rounded-xl bg-[var(--bg-elevated)] px-3"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder={t('vehicles.stickerLabel')}

@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BottomSheet } from '@src/design-system/primitives/BottomSheet'
+import { TactileButton } from '@src/design-system/primitives/TactileButton'
 import type { Vehicle, VehicleType } from '@src/core/api/vehicleSchemas'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useAppServices } from '@src/app/services/useAppServices'
@@ -73,6 +74,18 @@ export function ResidentVehiclesSheet({
       open={open}
       title={t('vehicles.myFlatTitle')}
       onClose={onClose}
+      footer={
+        adding ? (
+          <TactileButton
+            loading={busy}
+            disabled={!plate.trim()}
+            className="w-full"
+            onClick={() => void add()}
+          >
+            {t('vehicles.addAction')}
+          </TactileButton>
+        ) : undefined
+      }
     >
       <ResidentVehiclesSheetBody
         loading={loading}

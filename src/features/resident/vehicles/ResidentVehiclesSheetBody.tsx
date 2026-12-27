@@ -94,13 +94,13 @@ function AddForm(props: BodyProps) {
   return (
     <div className="flex flex-col gap-2">
       <input
-        className="min-h-[var(--tap-min)] rounded-xl bg-[var(--bg-elevated)] px-3 uppercase"
+        className="min-h-[var(--touch-target)] rounded-xl bg-[var(--bg-elevated)] px-3 uppercase"
         value={props.plate}
         onChange={(e) => props.onPlate(e.target.value)}
         placeholder={t('vehicles.plateLabel')}
       />
       <select
-        className="min-h-[var(--tap-min)] rounded-xl bg-[var(--bg-elevated)] px-3"
+        className="min-h-[var(--touch-target)] rounded-xl bg-[var(--bg-elevated)] px-3"
         value={props.vehicleType}
         onChange={(e) => props.onType(e.target.value as VehicleType)}
       >
@@ -112,9 +112,6 @@ function AddForm(props: BodyProps) {
           ),
         )}
       </select>
-      <TactileButton loading={props.busy} onClick={props.onAdd}>
-        {t('vehicles.addAction')}
-      </TactileButton>
     </div>
   )
 }

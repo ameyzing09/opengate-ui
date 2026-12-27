@@ -24,7 +24,7 @@ export function EntryPhotoThumb({ entryId }: EntryPhotoThumbProps) {
     <>
       <button
         type="button"
-        className="min-h-[var(--tap-min)] min-w-[var(--tap-min)] overflow-hidden rounded-xl"
+        className="min-h-[var(--touch-target)] min-w-[var(--touch-target)] overflow-hidden rounded-xl"
         onClick={() => setOpen(true)}
         aria-label={t('resident.viewPhoto')}
       >
@@ -38,7 +38,7 @@ export function EntryPhotoThumb({ entryId }: EntryPhotoThumbProps) {
         <img
           src={url}
           alt=""
-          className="max-h-[60vh] w-full rounded-xl object-contain"
+          className="max-h-[var(--sheet-max-h)] w-full rounded-xl object-contain"
         />
       </BottomSheet>
     </>

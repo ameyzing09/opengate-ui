@@ -24,7 +24,7 @@ export function FlatPicker({ wing, value, onPick }: FlatPickerProps) {
   return (
     <div className="flex flex-col gap-2">
       <input
-        className="min-h-[var(--tap-min)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
+        className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
         placeholder={t('gate.flatSearch')}
         value={query}
         onChange={(e) => setQuery(e.target.value)}

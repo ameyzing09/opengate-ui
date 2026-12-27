@@ -44,7 +44,7 @@ function SegBtn({
   return (
     <button
       type="button"
-      className={`min-h-[var(--tap-min)] flex-1 rounded-xl text-sm font-semibold ${
+      className={`min-h-[var(--touch-target)] flex-1 rounded-xl text-sm font-semibold ${
         active
           ? 'bg-[var(--accent)] text-[var(--bg-canvas)]'
           : 'bg-[var(--bg-elevated)] text-[var(--text-muted)]'

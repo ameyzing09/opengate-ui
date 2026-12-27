@@ -9,6 +9,8 @@ import { GuestPassService } from '@src/core/gate/GuestPassService'
 import { NoticesService } from '@src/core/notices/NoticesService'
 import { IndexedDbOfflineQueue } from '@src/core/offline/IndexedDbOfflineQueue'
 import { PollsService } from '@src/core/polls/PollsService'
+import { HelpdeskService } from '@src/core/helpdesk/HelpdeskService'
+import { AmenityService } from '@src/core/amenities/AmenityService'
 
 const baseUrl = import.meta.env.VITE_API_BASE_URL ?? ''
 
@@ -22,6 +24,8 @@ export type AppServices = {
   notices: NoticesService
   polls: PollsService
   audit: AuditLogService
+  helpdesk: HelpdeskService
+  amenities: AmenityService
   queue: IndexedDbOfflineQueue
 }
 
@@ -45,6 +49,8 @@ export function createAppServices(): AppServices {
   const notices = new NoticesService(api)
   const polls = new PollsService(api)
   const audit = new AuditLogService(api)
+  const helpdesk = new HelpdeskService(api)
+  const amenities = new AmenityService(api)
   return {
     auth,
     flats,
@@ -55,6 +61,8 @@ export function createAppServices(): AppServices {
     notices,
     polls,
     audit,
+    helpdesk,
+    amenities,
     queue,
   }
 }

@@ -20,7 +20,7 @@ export function PollOptionBar({
     <button
       type="button"
       disabled={disabled}
-      className={`relative min-h-[var(--tap-min)] w-full overflow-hidden rounded-xl border px-3 text-left text-sm font-semibold ${
+      className={`relative min-h-[var(--touch-target)] w-full overflow-hidden rounded-xl border px-3 text-left text-sm font-semibold ${
         selected ? 'border-[var(--accent)]' : 'border-[var(--border-subtle)]'
       }`}
       onClick={onVote}

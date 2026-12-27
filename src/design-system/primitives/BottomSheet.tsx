@@ -10,6 +10,8 @@ type BottomSheetProps = {
   title: string
   onClose: () => void
   children: ReactNode
+  headerAppend?: ReactNode
+  footer?: ReactNode
 }
 
 const DISMISS_OFFSET = 96
@@ -19,12 +21,21 @@ export function BottomSheet({
   title,
   onClose,
   children,
+  headerAppend,
+  footer,
 }: BottomSheetProps) {
   const { t } = useTranslation()
   const closeLabel = t('a11y.close')
   const onDragEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.y > DISMISS_OFFSET || info.velocity.y > 600) onClose()
   }
+
+  const shellClass = [
+    'flex max-h-[var(--sheet-max-h)] flex-col rounded-t-2xl bg-[var(--bg-surface)] px-4 pt-3 shadow-xl',
+    footer ? '' : 'pb-[max(1.5rem,env(safe-area-inset-bottom))]',
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   const overlay = (
     <AnimatePresence>
@@ -40,7 +51,7 @@ export function BottomSheet({
             onClick={onClose}
           />
           <motion.div
-            className="fixed inset-x-0 bottom-0 z-50 mx-auto max-w-[var(--shell-max)] sm:max-w-3xl"
+            className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-w-[var(--shell-max)] flex-col sm:max-w-3xl"
             initial={{ opacity: 0, y: '100%' }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: '100%' }}
@@ -49,18 +60,19 @@ export function BottomSheet({
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0.05, bottom: 0.35 }}
             onDragEnd={onDragEnd}
-            style={{ paddingBottom: 'max(1rem, var(--safe-bottom))' }}
           >
-            <div className="rounded-t-2xl bg-[var(--bg-surface)] px-4 pb-6 pt-3 shadow-xl">
-              <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--border-subtle)]" />
+            <div className={shellClass}>
+              <div className="mx-auto mb-3 h-1 w-10 shrink-0 rounded-full bg-[var(--border-subtle)]" />
               <SheetHeader
                 title={title}
                 closeLabel={closeLabel}
                 onClose={onClose}
               />
-              <div className="max-h-[min(70dvh,32rem)] overflow-y-auto">
-                {children}
-              </div>
+              {headerAppend ? (
+                <div className="shrink-0 pb-4">{headerAppend}</div>
+              ) : null}
+              <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
+              {footer ? <SheetFooter>{footer}</SheetFooter> : null}
             </div>
           </motion.div>
         </>
@@ -70,6 +82,14 @@ export function BottomSheet({
 
   if (typeof document === 'undefined') return overlay
   return createPortal(overlay, document.body)
+}
+
+function SheetFooter({ children }: { children: ReactNode }) {
+  return (
+    <div className="shrink-0 border-t border-[var(--border-subtle)] pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      {children}
+    </div>
+  )
 }
 
 function SheetHeader({
@@ -82,11 +102,11 @@ function SheetHeader({
   onClose: () => void
 }) {
   return (
-    <div className="mb-4 flex items-center justify-between gap-2">
+    <div className="mb-4 flex shrink-0 items-center justify-between gap-2">
       <h2 className="text-base font-semibold">{title}</h2>
       <button
         type="button"
-        className="flex min-h-[var(--tap-min)] min-w-[var(--tap-min)] items-center justify-center rounded-lg text-[var(--text-muted)]"
+        className="flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] items-center justify-center rounded-lg text-[var(--text-muted)]"
         onClick={onClose}
         aria-label={closeLabel}
       >

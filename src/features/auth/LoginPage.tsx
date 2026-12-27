@@ -112,7 +112,7 @@ function LoginForm({
       <label className="flex flex-col gap-1 text-sm">
         <span className="text-[var(--text-muted)]">{t('auth.identifier')}</span>
         <input
-          className="min-h-[var(--tap-min)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
+          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
           value={identifier}
           onChange={(e) => onIdentifier(e.target.value)}
           autoComplete="username"
@@ -122,7 +122,7 @@ function LoginForm({
         <span className="text-[var(--text-muted)]">{t('auth.secret')}</span>
         <input
           type="password"
-          className="min-h-[var(--tap-min)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
+          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
           value={secret}
           onChange={(e) => onSecret(e.target.value)}
           autoComplete="current-password"

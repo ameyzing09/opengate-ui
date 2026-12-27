@@ -47,7 +47,7 @@ export function PassesTab({ active }: { active: boolean }) {
       {active ? (
         <button
           type="button"
-          className="fixed bottom-[calc(var(--tap-min)+4.5rem)] right-4 z-30 flex min-h-[var(--tap-min)] items-center gap-2 rounded-full bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--bg-canvas)] shadow-lg"
+          className="fixed bottom-[calc(var(--touch-target)+4.5rem)] right-4 z-30 flex min-h-[var(--touch-target)] items-center gap-2 rounded-full bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--bg-canvas)] shadow-lg"
           onClick={() => setSheetOpen(true)}
         >
           <Plus className="size-5" aria-hidden />

@@ -50,7 +50,7 @@ function SegmentBtn({
       type="button"
       role="tab"
       aria-selected={active}
-      className={`relative min-h-[var(--tap-min)] rounded-lg px-2 text-xs font-semibold ${
+      className={`relative min-h-[var(--touch-target)] rounded-lg px-2 text-xs font-semibold ${
         danger ? 'text-[var(--danger)]' : ''
       }`}
       onClick={onClick}

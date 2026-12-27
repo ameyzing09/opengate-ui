@@ -54,22 +54,34 @@ export function CreateDailyHelpSheet({
       open={open}
       title={t('directory.addStaff')}
       onClose={closeSheet}
+      footer={
+        created ? undefined : (
+          <TactileButton
+            loading={busy}
+            disabled={!fullName.trim()}
+            className="w-full"
+            onClick={() => void submit()}
+          >
+            {t('directory.registerStaff')}
+          </TactileButton>
+        )
+      }
     >
-      {error ? (
-        <InlineAlert message={error} onRetry={() => void submit()} />
-      ) : null}
-      {created ? (
-        <StaffCredentials staff={created} />
-      ) : (
-        <StaffForm
-          fullName={fullName}
-          role={role}
-          busy={busy}
-          onName={setFullName}
-          onRole={setRole}
-          onSubmit={() => void submit()}
-        />
-      )}
+      <div className="flex flex-col gap-3 pb-2">
+        {error ? (
+          <InlineAlert message={error} onRetry={() => void submit()} />
+        ) : null}
+        {created ? (
+          <StaffCredentials staff={created} />
+        ) : (
+          <StaffForm
+            fullName={fullName}
+            role={role}
+            onName={setFullName}
+            onRole={setRole}
+          />
+        )}
+      </div>
     </BottomSheet>
   )
 }
@@ -77,22 +89,20 @@ export function CreateDailyHelpSheet({
 function StaffForm(props: {
   fullName: string
   role: DailyHelpStaff['role']
-  busy: boolean
   onName: (v: string) => void
   onRole: (v: DailyHelpStaff['role']) => void
-  onSubmit: () => void
 }) {
   const { t } = useTranslation()
   return (
     <div className="flex flex-col gap-3">
       <input
-        className="min-h-[var(--tap-min)] rounded-xl bg-[var(--bg-elevated)] px-3"
+        className="min-h-[var(--touch-target)] rounded-xl bg-[var(--bg-elevated)] px-3"
         value={props.fullName}
         onChange={(e) => props.onName(e.target.value)}
         placeholder={t('directory.staffName')}
       />
       <select
-        className="min-h-[var(--tap-min)] rounded-xl bg-[var(--bg-elevated)] px-3"
+        className="min-h-[var(--touch-target)] rounded-xl bg-[var(--bg-elevated)] px-3"
         value={props.role}
         onChange={(e) => props.onRole(e.target.value as DailyHelpStaff['role'])}
       >
@@ -104,9 +114,6 @@ function StaffForm(props: {
           </option>
         ))}
       </select>
-      <TactileButton loading={props.busy} onClick={props.onSubmit}>
-        {t('directory.registerStaff')}
-      </TactileButton>
     </div>
   )
 }

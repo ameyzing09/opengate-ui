@@ -84,7 +84,7 @@ export function DailyHelpGuardPanel({ active }: DailyHelpGuardPanelProps) {
           {t('dailyHelp.qrFallback')}
         </span>
         <input
-          className="min-h-[var(--tap-min)] rounded-xl bg-[var(--bg-elevated)] px-3"
+          className="min-h-[var(--touch-target)] rounded-xl bg-[var(--bg-elevated)] px-3"
           value={qrToken}
           onChange={(e) => setQrToken(e.target.value)}
           placeholder={t('dailyHelp.qrPlaceholder')}
