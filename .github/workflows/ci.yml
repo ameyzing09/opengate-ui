@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [master, 'feat/**']
+  pull_request:
+    branches: [master]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: opengate
+          POSTGRES_PASSWORD: opengate
+          POSTGRES_DB: opengate
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U opengate -d opengate"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://opengate:opengate@localhost:5432/opengate?schema=public
+      JWT_SECRET: ci-test-secret
+      STORAGE_DRIVER: memory
+      AI_WORKER_ENABLED: 'false'
+      PORT: '3000'
+      E2E_API_URL: http://127.0.0.1:3000
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ameyzing09/opengate-api
+          path: opengate-api
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install API dependencies
+        working-directory: opengate-api
+        run: pnpm install --frozen-lockfile
+
+      - name: Migrate and seed OpenGate API
+        working-directory: opengate-api
+        run: |
+          pnpm exec prisma generate
+          pnpm exec prisma migrate deploy
+          npx prisma db seed
+
+      - name: Start OpenGate API
+        working-directory: opengate-api
+        run: |
+          pnpm build
+          node dist/main.js &
+          for i in $(seq 1 90); do
+            curl -sf "http://127.0.0.1:3000/health" && exit 0
+            sleep 1
+          done
+          echo "API failed to become healthy" >&2
+          exit 1
+
+      - name: Install UI dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck, lint, and unit tests
+        run: |
+          pnpm typecheck
+          pnpm lint
+          pnpm test
+
+      - name: Playwright mobile E2E
+        env:
+          CI: 'true'
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:e2e
