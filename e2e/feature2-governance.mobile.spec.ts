@@ -1,9 +1,9 @@
 import { test, expect, type Page } from '@playwright/test'
+import { RESIDENT_EMAIL, stubApiProxy } from './feature3-helpers'
 import { assertMobileHygiene } from './mobile-hygiene'
 
 const PASSWORD = 'Test@1234'
 const GUARD_EMAIL = 'guard@opengate.local'
-const RESIDENT_EMAIL = 'resident-b304@opengate.local'
 const CHAIRMAN_EMAIL = 'chairman@opengate.local'
 const SECRETARY_EMAIL = 'secretary@opengate.local'
 
@@ -11,17 +11,6 @@ function futureDatetimeLocal(hoursAhead = 48): string {
   const d = new Date(Date.now() + hoursAhead * 3_600_000)
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
-}
-
-async function stubApiProxy(page: Page): Promise<void> {
-  const raw = process.env.E2E_API_URL
-  if (!raw) return
-  const apiBase = raw.replace(/\/$/, '')
-  await page.route('**/api/**', async (route) => {
-    const src = new URL(route.request().url())
-    const target = `${apiBase}${src.pathname}${src.search}`
-    await route.continue({ url: target })
-  })
 }
 
 async function login(

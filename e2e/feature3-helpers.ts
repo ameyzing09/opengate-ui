@@ -3,7 +3,8 @@ import { assertMobileHygiene } from './mobile-hygiene'
 
 export const PASSWORD = 'Test@1234'
 export const GUARD_EMAIL = 'guard@opengate.local'
-export const RESIDENT_EMAIL = 'resident-b304@opengate.local'
+/** Matches `resident@opengate.local` in opengate-api `prisma/seed.ts`. */
+export const RESIDENT_EMAIL = 'resident@opengate.local'
 
 export const BOTTOM_SHEET = '.fixed.inset-x-0.bottom-0.z-50 .rounded-t-2xl'
 
@@ -16,7 +17,9 @@ export async function stubApiProxy(page: Page): Promise<void> {
   const apiBase = raw.replace(/\/$/, '')
   await page.route('**/api/**', async (route) => {
     const src = new URL(route.request().url())
-    await route.continue({ url: `${apiBase}${src.pathname}${src.search}` })
+    const target = `${apiBase}${src.pathname}${src.search}`
+    const response = await route.fetch({ url: target })
+    await route.fulfill({ response })
   })
 }
 
@@ -34,7 +37,7 @@ export async function login(page: Page, identifier: string): Promise<void> {
   await page.getByRole('textbox', { name: /email or id/i }).fill(identifier)
   await page.getByLabel(/password|gate pin/i).fill(PASSWORD)
   await page.getByRole('button', { name: /sign in/i }).click()
-  await page.waitForURL(/\/(gate|home)/)
+  await page.waitForURL(/\/(gate|home|committee)/)
 }
 
 export function primaryNav(page: Page): Locator {
