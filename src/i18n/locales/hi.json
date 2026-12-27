@@ -422,11 +422,13 @@
     },
     "ops": {
       "helpdesk": "हेल्पडेस्क",
-      "amenities": "सुविधाएँ"
+      "amenities": "सुविधाएँ",
+      "vendors": "विक्रेता और AMC",
+      "handover": "हैंडओवर वॉल्ट"
     },
+    "opsAria": "समिति संचालन खंड",
     "overviewTitle": "सोसायटी अवलोकन",
     "overviewBody": "परिपत्रक प्रकाशित करें, मतदान चलाएँ और निवासियों को सूचित रखें।",
-    "treasurerNote": "खर्च खाता अगले संस्करण में आएगा। आज आप यहाँ अवलोकन देख सकते हैं।",
     "newNotice": "नई सूचना",
     "newPoll": "नया मतदान",
     "noticeTitle": "शीर्षक",
@@ -458,6 +460,168 @@
     },
     "kyc": {
       "tab": "KYC और लीज"
+    }
+  },
+  "accounts": {
+    "title": "खाते और सोसायटी दस्तावेज़",
+    "back": "होम पर वापस",
+    "tabsAria": "खाता अनुभाग",
+    "tabs": {
+      "dues": "मेरे बकाया और NOC",
+      "finances": "सोसायटी वित्त",
+      "docs": "सोसायटी दस्तावेज़"
+    },
+    "outstandingLabel": "बकाया राशि",
+    "billsTitle": "रखरखाव बिल",
+    "billsEmpty": "अभी कोई बिल नहीं।",
+    "nocTitle": "नो-ड्यूज प्रमाणपत्र",
+    "nocEmpty": "आपके फ्लैट के लिए अभी कोई प्रमाणपत्र नहीं।",
+    "dueOn": "देय {{date}}",
+    "billStatus": {
+      "PAID": "भुगतान हो चुका",
+      "PARTIAL": "आंशिक",
+      "OVERDUE": "अतिदेय",
+      "PENDING": "लंबित"
+    },
+    "totalCollected": "कुल वसूली",
+    "totalExpenses": "कुल खर्च",
+    "netBalance": "शुद्ध शेष",
+    "expensesTitle": "सोसायटी खर्च",
+    "expensesEmpty": "इस अवधि के लिए कोई खर्च दर्ज नहीं।",
+    "viewReceipt": "रसीद देखें",
+    "receiptTitle": "खर्च रसीद",
+    "expenseCategory": {
+      "MAINTENANCE": "रखरखाव",
+      "UTILITIES": "उपयोगिताएँ",
+      "STAFF_SALARY": "कर्मचारी वेतन",
+      "VENDOR_AMC": "विक्रेता AMC",
+      "REPAIRS": "मरम्मत",
+      "ADMIN": "प्रशासन",
+      "OTHER": "अन्य"
+    }
+  },
+  "treasurer": {
+    "title": "कोषाध्यक्ष कंसोल",
+    "tabsAria": "कोषाध्यक्ष उपकरण",
+    "tabs": {
+      "billing": "बिलिंग",
+      "expenses": "खर्च",
+      "defaulters": "डिफॉल्टर",
+      "vault": "वॉल्ट और AMC"
+    },
+    "generateBills": "+ मासिक बिल बनाएँ",
+    "generateTitle": "रखरखाव बिल बनाएँ",
+    "generateConfirm": "बिल बनाएँ",
+    "billingPeriod": "बिलिंग अवधि (YYYY-MM)",
+    "billAmount": "राशि (₹ पूर्ण रुपये)",
+    "dueDate": "देय तिथि",
+    "billsEmpty": "फ़िल्टर से मेल खाने वाले बिल नहीं।",
+    "recordPayment": "भुगतान दर्ज करें",
+    "issueNoc": "NOC जारी करें",
+    "paymentTitle": "भुगतान दर्ज करें",
+    "paymentConfirm": "भुगतान सहेजें",
+    "paymentDue": "बकाया {{amount}}",
+    "paymentAmount": "भुगतान राशि (₹)",
+    "paymentRef": "संदर्भ",
+    "nocTitle": "नो-ड्यूज प्रमाणपत्र",
+    "nocConfirm": "प्रमाणपत्र जारी करें",
+    "nocPurpose": "उद्देश्य",
+    "nocPendingDues": "इस फ्लैट पर अभी बकाया है। NOC से पहले भुगतान निपटाएँ।",
+    "logExpense": "+ खर्च दर्ज करें",
+    "expenseTitle": "सोसायटी खर्च दर्ज करें",
+    "expenseConfirm": "खर्च सहेजें",
+    "expenseName": "शीर्षक",
+    "expenseVendor": "विक्रेता नाम",
+    "expenseDate": "खर्च तिथि",
+    "expenseCategory": "श्रेणी",
+    "expenseReceipt": "रसीद (वैकल्पिक)",
+    "formInvalid": "फ़ील्ड जाँचें और पुनः प्रयास करें।",
+    "defaultersEmpty": "कोई डिफॉल्टर नहीं — सभी फ्लैट अद्यतन।",
+    "unpaidCount": "{{count}} अवैतनिक बिल",
+    "defaulterBadge": "अतिदेय"
+  },
+  "vault": {
+    "auditNotice": "पहुँच ऑडिट के लिए लॉग होती है। सोसायटी के बाहर साझा न करें।",
+    "docsEmpty": "अभी कोई दस्तावेज़ अपलोड नहीं।",
+    "viewDoc": "देखें",
+    "committeeDocs": "शासन दस्तावेज़",
+    "uploadDoc": "+ दस्तावेज़ अपलोड करें",
+    "uploadTitle": "शासन दस्तावेज़ अपलोड",
+    "uploadConfirm": "अपलोड करें",
+    "docTitle": "दस्तावेज़ शीर्षक",
+    "docCategoryLabel": "श्रेणी",
+    "visibilityLabel": "दृश्यता",
+    "fileLabel": "PDF या छवि",
+    "archive": "संग्रह",
+    "docCategory": {
+      "REGISTRATION_CERT": "पंजीकरण",
+      "BYLAWS": "नियमावली",
+      "BLUEPRINT": "ब्लूप्रिंट",
+      "AGM_MINUTES": "AGM विवरण",
+      "SGM_MINUTES": "SGM विवरण",
+      "AMC_CONTRACT": "AMC अनुबंध",
+      "BANK_STATEMENT": "बैंक विवरण",
+      "OTHER": "अन्य"
+    },
+    "visibility": {
+      "PUBLIC": "सार्वजनिक",
+      "COMMITTEE_ONLY": "केवल समिति"
+    }
+  },
+  "vendors": {
+    "amcAlertsTitle": "AMC समाप्ति अलर्ट",
+    "amcEmpty": "जल्द समाप्त होने वाले AMC अनुबंध नहीं।",
+    "amcSeverity": {
+      "EXPIRED": "समाप्त",
+      "EXPIRING_SOON": "जल्द समाप्त"
+    },
+    "addVendor": "+ विक्रेता जोड़ें",
+    "addTitle": "विक्रेता जोड़ें",
+    "addConfirm": "विक्रेता सहेजें",
+    "empty": "फ़िल्टर से मेल खाने वाले विक्रेता नहीं।",
+    "name": "विक्रेता नाम",
+    "contact": "संपर्क व्यक्ति",
+    "phone": "फ़ोन",
+    "categoryLabel": "सेवा श्रेणी",
+    "category": {
+      "LIFT": "लिफ्ट",
+      "GENERATOR": "जनरेटर",
+      "CCTV": "CCTV",
+      "WATER_TANK": "पानी की टंकी",
+      "SECURITY": "सुरक्षा",
+      "HOUSEKEEPING": "हाउसकीपिंग",
+      "PLUMBING": "प्लंबिंग",
+      "ELECTRICAL": "इलेक्ट्रिकल",
+      "OTHER": "अन्य"
+    },
+    "detailTitle": "विक्रेता विवरण",
+    "contractsTitle": "AMC अनुबंध",
+    "addContract": "+ अनुबंध जोड़ें",
+    "contractTitle": "अनुबंध शीर्षक",
+    "startDate": "प्रारंभ तिथि",
+    "endDate": "समाप्ति तिथि",
+    "logsTitle": "सेवा इतिहास",
+    "logService": "+ सेवा दर्ज करें",
+    "logConfirm": "लॉग सहेजें",
+    "serviceDate": "सेवा तिथि",
+    "serviceSummary": "सारांश",
+    "contractOptional": "अनुबंध (वैकल्पिक)"
+  },
+  "handover": {
+    "transferSection": "समिति हैंडओवर",
+    "transferHint": "ऑडिट ट्रेल के साथ पद हस्तांतरित करें।",
+    "transferCta": "समिति पद हस्तांतरित करें",
+    "transferSheetTitle": "समिति पद हस्तांतरित करें",
+    "transferConfirm": "हस्तांतरण पुष्टि करें",
+    "transferWarning": "हस्तांतरण के बाद पुराने सदस्य की इस पद पर पहुँच तुरंत समाप्त हो जाएगी।",
+    "roleLabel": "हस्तांतरित करने वाला पद",
+    "fromUserId": "वर्तमान सदस्य user ID",
+    "toUserId": "नए सदस्य user ID",
+    "note": "हैंडओवर नोट",
+    "role": {
+      "CHAIRMAN": "अध्यक्ष",
+      "SECRETARY": "सचिव",
+      "TREASURER": "कोषाध्यक्ष"
     }
   },
   "a11y": {

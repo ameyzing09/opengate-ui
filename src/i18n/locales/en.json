@@ -422,11 +422,13 @@
     },
     "ops": {
       "helpdesk": "Helpdesk",
-      "amenities": "Amenities"
+      "amenities": "Amenities",
+      "vendors": "Vendors & AMC",
+      "handover": "Handover vault"
     },
+    "opsAria": "Committee operations sections",
     "overviewTitle": "Society overview",
     "overviewBody": "Publish circulars, run polls, and keep residents informed.",
-    "treasurerNote": "Expense ledger arrives in the next release. You can review the overview here today.",
     "newNotice": "New notice",
     "newPoll": "New poll",
     "noticeTitle": "Title",
@@ -458,6 +460,168 @@
     },
     "kyc": {
       "tab": "KYC & leases"
+    }
+  },
+  "accounts": {
+    "title": "Accounts & society docs",
+    "back": "Back to home",
+    "tabsAria": "Accounts sections",
+    "tabs": {
+      "dues": "My dues & NOC",
+      "finances": "Society finances",
+      "docs": "Society docs"
+    },
+    "outstandingLabel": "Outstanding balance",
+    "billsTitle": "Maintenance bills",
+    "billsEmpty": "No maintenance bills yet.",
+    "nocTitle": "No-dues certificates",
+    "nocEmpty": "No certificates issued for your flat yet.",
+    "dueOn": "Due {{date}}",
+    "billStatus": {
+      "PAID": "Paid",
+      "PARTIAL": "Partial",
+      "OVERDUE": "Overdue",
+      "PENDING": "Pending"
+    },
+    "totalCollected": "Total collected",
+    "totalExpenses": "Total expenses",
+    "netBalance": "Net balance",
+    "expensesTitle": "Society expenses",
+    "expensesEmpty": "No expenses logged for this period.",
+    "viewReceipt": "View receipt",
+    "receiptTitle": "Expense receipt",
+    "expenseCategory": {
+      "MAINTENANCE": "Maintenance",
+      "UTILITIES": "Utilities",
+      "STAFF_SALARY": "Staff salary",
+      "VENDOR_AMC": "Vendor AMC",
+      "REPAIRS": "Repairs",
+      "ADMIN": "Administration",
+      "OTHER": "Other"
+    }
+  },
+  "treasurer": {
+    "title": "Treasurer console",
+    "tabsAria": "Treasurer tools",
+    "tabs": {
+      "billing": "Billing",
+      "expenses": "Expenses",
+      "defaulters": "Defaulters",
+      "vault": "Vault & AMC"
+    },
+    "generateBills": "+ Generate monthly bills",
+    "generateTitle": "Generate maintenance bills",
+    "generateConfirm": "Generate bills",
+    "billingPeriod": "Billing period (YYYY-MM)",
+    "billAmount": "Amount (₹ whole rupees)",
+    "dueDate": "Due date",
+    "billsEmpty": "No bills match your filters.",
+    "recordPayment": "Record payment",
+    "issueNoc": "Issue NOC",
+    "paymentTitle": "Record payment",
+    "paymentConfirm": "Save payment",
+    "paymentDue": "Outstanding {{amount}}",
+    "paymentAmount": "Payment amount (₹)",
+    "paymentRef": "Payment reference",
+    "nocTitle": "Issue no-dues certificate",
+    "nocConfirm": "Issue certificate",
+    "nocPurpose": "Purpose",
+    "nocPendingDues": "This flat still has pending dues. Clear payments before issuing an NOC.",
+    "logExpense": "+ Log expense",
+    "expenseTitle": "Log society expense",
+    "expenseConfirm": "Save expense",
+    "expenseName": "Title",
+    "expenseVendor": "Vendor name",
+    "expenseDate": "Expense date",
+    "expenseCategory": "Category",
+    "expenseReceipt": "Receipt (optional)",
+    "formInvalid": "Check the fields and try again.",
+    "defaultersEmpty": "No defaulters — all flats are up to date.",
+    "unpaidCount": "{{count}} unpaid bills",
+    "defaulterBadge": "Overdue"
+  },
+  "vault": {
+    "auditNotice": "Access is logged for audit. Do not share outside the society.",
+    "docsEmpty": "No documents uploaded yet.",
+    "viewDoc": "View",
+    "committeeDocs": "Governance documents",
+    "uploadDoc": "+ Upload document",
+    "uploadTitle": "Upload governance document",
+    "uploadConfirm": "Upload",
+    "docTitle": "Document title",
+    "docCategoryLabel": "Category",
+    "visibilityLabel": "Visibility",
+    "fileLabel": "PDF or image",
+    "archive": "Archive",
+    "docCategory": {
+      "REGISTRATION_CERT": "Registration",
+      "BYLAWS": "Bylaws",
+      "BLUEPRINT": "Blueprint",
+      "AGM_MINUTES": "AGM minutes",
+      "SGM_MINUTES": "SGM minutes",
+      "AMC_CONTRACT": "AMC contract",
+      "BANK_STATEMENT": "Bank statement",
+      "OTHER": "Other"
+    },
+    "visibility": {
+      "PUBLIC": "Public",
+      "COMMITTEE_ONLY": "Committee only"
+    }
+  },
+  "vendors": {
+    "amcAlertsTitle": "AMC expiry alerts",
+    "amcEmpty": "No AMC contracts expiring soon.",
+    "amcSeverity": {
+      "EXPIRED": "Expired",
+      "EXPIRING_SOON": "Expiring soon"
+    },
+    "addVendor": "+ Add vendor",
+    "addTitle": "Add vendor",
+    "addConfirm": "Save vendor",
+    "empty": "No vendors match your filters.",
+    "name": "Vendor name",
+    "contact": "Contact person",
+    "phone": "Phone",
+    "categoryLabel": "Service category",
+    "category": {
+      "LIFT": "Lift",
+      "GENERATOR": "Generator",
+      "CCTV": "CCTV",
+      "WATER_TANK": "Water tank",
+      "SECURITY": "Security",
+      "HOUSEKEEPING": "Housekeeping",
+      "PLUMBING": "Plumbing",
+      "ELECTRICAL": "Electrical",
+      "OTHER": "Other"
+    },
+    "detailTitle": "Vendor details",
+    "contractsTitle": "AMC contracts",
+    "addContract": "+ Add contract",
+    "contractTitle": "Contract title",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "logsTitle": "Service history",
+    "logService": "+ Log service",
+    "logConfirm": "Save log",
+    "serviceDate": "Service date",
+    "serviceSummary": "Summary",
+    "contractOptional": "Linked contract (optional)"
+  },
+  "handover": {
+    "transferSection": "Committee handover",
+    "transferHint": "Transfer an office role with a full audit trail.",
+    "transferCta": "Transfer committee role",
+    "transferSheetTitle": "Transfer committee role",
+    "transferConfirm": "Confirm transfer",
+    "transferWarning": "Outgoing members lose access to this role immediately after transfer.",
+    "roleLabel": "Role to transfer",
+    "fromUserId": "Outgoing member user ID",
+    "toUserId": "Incoming member user ID",
+    "note": "Handover note",
+    "role": {
+      "CHAIRMAN": "Chairman",
+      "SECRETARY": "Secretary",
+      "TREASURER": "Treasurer"
     }
   },
   "a11y": {

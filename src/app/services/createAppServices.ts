@@ -13,6 +13,9 @@ import { HelpdeskService } from '@src/core/helpdesk/HelpdeskService'
 import { AmenityService } from '@src/core/amenities/AmenityService'
 import { DirectoryService } from '@src/core/directory/DirectoryService'
 import { KycService } from '@src/core/kyc/KycService'
+import { HandoverService } from '@src/core/handover/HandoverService'
+import { LedgerService } from '@src/core/ledger/LedgerService'
+import { VendorService } from '@src/core/vendors/VendorService'
 
 const baseUrl = import.meta.env.VITE_API_BASE_URL ?? ''
 
@@ -30,6 +33,9 @@ export type AppServices = {
   amenities: AmenityService
   directory: DirectoryService
   kyc: KycService
+  ledger: LedgerService
+  handover: HandoverService
+  vendors: VendorService
   queue: IndexedDbOfflineQueue
 }
 
@@ -57,6 +63,9 @@ export function createAppServices(): AppServices {
   const amenities = new AmenityService(api)
   const directory = new DirectoryService(api)
   const kyc = new KycService(api)
+  const ledger = new LedgerService(api)
+  const handover = new HandoverService(api)
+  const vendors = new VendorService(api)
   return {
     auth,
     flats,
@@ -71,6 +80,9 @@ export function createAppServices(): AppServices {
     amenities,
     directory,
     kyc,
+    ledger,
+    handover,
+    vendors,
     queue,
   }
 }
