@@ -130,6 +130,114 @@
       "OTHER": "Other"
     }
   },
+  "flatKyc": {
+    "title": "My flat & KYC",
+    "back": "Back",
+    "segment": "Flat directory sections",
+    "tabFamily": "Family & flat",
+    "tabKyc": "Tenant & KYC",
+    "flatLabel": "Flat {{flat}}",
+    "sectionMembers": "Family & residents",
+    "sectionPets": "Pets",
+    "sectionContacts": "Emergency contacts",
+    "emptyMembers": "No family members listed yet. Add residents who live in your flat.",
+    "emptyPets": "No pets registered yet.",
+    "emptyContacts": "No emergency contacts yet.",
+    "addMember": "+ Add",
+    "addPet": "+ Add",
+    "addContact": "+ Add",
+    "addMemberTitle": "Add family member",
+    "addPetTitle": "Register pet",
+    "addContactTitle": "Add emergency contact",
+    "memberName": "Full name",
+    "memberRelation": "Relation",
+    "memberPhone": "Phone (optional)",
+    "primaryContact": "Primary contact for society calls",
+    "emergencyFlag": "Also emergency contact",
+    "petName": "Pet name",
+    "petSpecies": "Species",
+    "petBreed": "Breed (optional)",
+    "petVaccination": "Vaccination valid until (YYYY-MM-DD)",
+    "contactName": "Contact name",
+    "contactRelation": "Relation",
+    "contactPhone": "Phone",
+    "save": "Save",
+    "delete": "Remove",
+    "confirmDelete": "Confirm remove",
+    "cancel": "Cancel",
+    "none": "None listed",
+    "occupancy": {
+      "OCCUPIED": "Occupied",
+      "VACANT": "Vacant"
+    },
+    "relation": {
+      "OWNER": "Owner",
+      "CO_OWNER": "Co-owner",
+      "SPOUSE": "Spouse",
+      "CHILD": "Child",
+      "PARENT": "Parent",
+      "TENANT": "Tenant",
+      "OTHER": "Other"
+    },
+    "species": {
+      "DOG": "Dog",
+      "CAT": "Cat",
+      "BIRD": "Bird",
+      "OTHER": "Other"
+    }
+  },
+  "kyc": {
+    "status": {
+      "PENDING": "Pending",
+      "VERIFIED": "Verified",
+      "REJECTED": "Rejected"
+    },
+    "alert": {
+      "EXPIRED": "Lease expired",
+      "EXPIRING_SOON": "{{days}} days left",
+      "expiringSoon": "{{days}} days left"
+    },
+    "leasesTitle": "Tenant leases",
+    "documentsTitle": "KYC documents",
+    "emptyLeases": "No tenant leases on file.",
+    "emptyDocs": "No KYC documents uploaded yet.",
+    "leaseDates": "{{start}} → {{end}}",
+    "view": "View",
+    "addCta": "+ Add tenant / KYC",
+    "addTitle": "Tenant or KYC",
+    "addSegment": "Registration type",
+    "tabLease": "Tenant lease",
+    "tabDocument": "Upload KYC",
+    "tenantName": "Tenant full name",
+    "tenantPhone": "Tenant phone",
+    "leaseStart": "Lease start (YYYY-MM-DD)",
+    "leaseEnd": "Lease end (YYYY-MM-DD)",
+    "docTypeField": "Document type",
+    "filePick": "PDF or photo",
+    "fileHint": "PDFs pass through unchanged. Photos are compressed. Maximum 5 MB.",
+    "fileTooLarge": "File must be 5 MB or smaller.",
+    "previewTitle": "KYC document",
+    "auditNotice": "Every KYC view is recorded in the society audit log.",
+    "alertsTitle": "Lease-expiry alerts",
+    "alertsEmpty": "No leases expiring in the selected window.",
+    "queueLeases": "Pending leases",
+    "queueLeasesEmpty": "No leases awaiting review.",
+    "queueDocs": "Pending KYC documents",
+    "queueDocsEmpty": "No documents awaiting review.",
+    "review": "Review",
+    "reviewTitle": "Approve or reject",
+    "reviewNote": "Note or rejection reason",
+    "rejectNoteRequired": "Add a reason before rejecting.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "docType": {
+      "RENT_AGREEMENT": "Rent agreement",
+      "POLICE_VERIFICATION": "Police verification",
+      "OWNER_ID_PROOF": "Owner ID proof",
+      "TENANT_ID_PROOF": "Tenant ID proof",
+      "OTHER": "Other"
+    }
+  },
   "directory": {
     "title": "Directory",
     "segmentHelp": "Daily help",
@@ -340,6 +448,16 @@
       "NOTICE_CREATED": "Notice created",
       "POLL_CREATED": "Poll created",
       "GATE_ENTRY": "Gate entry"
+    },
+    "flats": {
+      "tab": "Flats",
+      "allWings": "All wings",
+      "search": "Search flat label",
+      "empty": "No flats match your filters.",
+      "counts": "{{members}} members · {{pets}} pets · {{tenants}} tenants"
+    },
+    "kyc": {
+      "tab": "KYC & leases"
     }
   },
   "a11y": {

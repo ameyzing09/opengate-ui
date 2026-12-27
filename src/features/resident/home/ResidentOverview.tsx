@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { Car, Wrench } from 'lucide-react'
+import { Car, Home, Wrench } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
@@ -89,6 +89,10 @@ export function ResidentOverview({
         ))}
       </div>
       <DailyHelpTodayStrip active={active} />
+      <TactileButton variant="ghost" onClick={() => navigate('/home/my-flat')}>
+        <Home className="size-4" aria-hidden />
+        {t('flatKyc.title')}
+      </TactileButton>
       <TactileButton variant="ghost" onClick={() => navigate('/home/services')}>
         <Wrench className="size-4" aria-hidden />
         {t('services.title')}

@@ -130,6 +130,114 @@
       "OTHER": "अन्य"
     }
   },
+  "flatKyc": {
+    "title": "मेरा फ़्लैट और KYC",
+    "back": "वापस",
+    "segment": "फ़्लैट अनुभाग",
+    "tabFamily": "परिवार और फ़्लैट",
+    "tabKyc": "किरायेदार और KYC",
+    "flatLabel": "फ़्लैट {{flat}}",
+    "sectionMembers": "परिवार और निवासी",
+    "sectionPets": "पालतू",
+    "sectionContacts": "आपातकालीन संपर्क",
+    "emptyMembers": "अभी कोई सदस्य दर्ज नहीं है।",
+    "emptyPets": "अभी कोई पालतू दर्ज नहीं है।",
+    "emptyContacts": "अभी कोई आपातकालीन संपर्क नहीं है।",
+    "addMember": "+ जोड़ें",
+    "addPet": "+ जोड़ें",
+    "addContact": "+ जोड़ें",
+    "addMemberTitle": "परिवार का सदस्य जोड़ें",
+    "addPetTitle": "पालतू दर्ज करें",
+    "addContactTitle": "आपातकालीन संपर्क जोड़ें",
+    "memberName": "पूरा नाम",
+    "memberRelation": "रिश्ता",
+    "memberPhone": "फ़ोन (वैकल्पिक)",
+    "primaryContact": "सोसायटी कॉल के लिए प्राथमिक संपर्क",
+    "emergencyFlag": "आपातकालीन संपर्क भी",
+    "petName": "पालतू का नाम",
+    "petSpecies": "प्रकार",
+    "petBreed": "नस्ल (वैकल्पिक)",
+    "petVaccination": "टीका वैधता (YYYY-MM-DD)",
+    "contactName": "संपर्क का नाम",
+    "contactRelation": "रिश्ता",
+    "contactPhone": "फ़ोन",
+    "save": "सहेजें",
+    "delete": "हटाएँ",
+    "confirmDelete": "हटाना पुष्टि करें",
+    "cancel": "रद्द",
+    "none": "कोई नहीं",
+    "occupancy": {
+      "OCCUPIED": "रहा हुआ",
+      "VACANT": "खाली"
+    },
+    "relation": {
+      "OWNER": "मालिक",
+      "CO_OWNER": "सह-मालिक",
+      "SPOUSE": "जीवनसाथी",
+      "CHILD": "बच्चा",
+      "PARENT": "अभिभावक",
+      "TENANT": "किरायेदार",
+      "OTHER": "अन्य"
+    },
+    "species": {
+      "DOG": "कुत्ता",
+      "CAT": "बिल्ली",
+      "BIRD": "पक्षी",
+      "OTHER": "अन्य"
+    }
+  },
+  "kyc": {
+    "status": {
+      "PENDING": "लंबित",
+      "VERIFIED": "सत्यापित",
+      "REJECTED": "अस्वीकृत"
+    },
+    "alert": {
+      "EXPIRED": "लीज समाप्त",
+      "EXPIRING_SOON": "{{days}} दिन शेष",
+      "expiringSoon": "{{days}} दिन शेष"
+    },
+    "leasesTitle": "किरायेदारी अनुबंध",
+    "documentsTitle": "KYC दस्तावेज़",
+    "emptyLeases": "कोई लीज दर्ज नहीं है।",
+    "emptyDocs": "अभी कोई KYC अपलोड नहीं है।",
+    "leaseDates": "{{start}} → {{end}}",
+    "view": "देखें",
+    "addCta": "+ किरायेदार / KYC जोड़ें",
+    "addTitle": "किरायेदार या KYC",
+    "addSegment": "पंजीकरण प्रकार",
+    "tabLease": "लीज",
+    "tabDocument": "KYC अपलोड",
+    "tenantName": "किरायेदार का पूरा नाम",
+    "tenantPhone": "किरायेदार का फ़ोन",
+    "leaseStart": "शुरू (YYYY-MM-DD)",
+    "leaseEnd": "समाप्ति (YYYY-MM-DD)",
+    "docTypeField": "दस्तावेज़ प्रकार",
+    "filePick": "PDF या फ़ोटो",
+    "fileHint": "PDF बिना बदलाव के जाते हैं। फ़ोटो संकुचित होते हैं। अधिकतम 5 MB।",
+    "fileTooLarge": "फ़ाइल 5 MB या उससे छोटी होनी चाहिए।",
+    "previewTitle": "KYC दस्तावेज़",
+    "auditNotice": "हर KYC देखना ऑडिट लॉग में दर्ज होता है।",
+    "alertsTitle": "लीज समाप्ति अलर्ट",
+    "alertsEmpty": "चयनित अवधि में कोई लीज समाप्त नहीं हो रही।",
+    "queueLeases": "लंबित लीज",
+    "queueLeasesEmpty": "समीक्षा के लिए कोई लीज नहीं।",
+    "queueDocs": "लंबित KYC",
+    "queueDocsEmpty": "समीक्षा के लिए कोई दस्तावेज़ नहीं।",
+    "review": "समीक्षा",
+    "reviewTitle": "स्वीकृत या अस्वीकार",
+    "reviewNote": "टिप्पणी या अस्वीकार का कारण",
+    "rejectNoteRequired": "अस्वीकार करने से पहले कारण लिखें।",
+    "approve": "स्वीकृत",
+    "reject": "अस्वीकार",
+    "docType": {
+      "RENT_AGREEMENT": "किराया अनुबंध",
+      "POLICE_VERIFICATION": "पुलिस सत्यापन",
+      "OWNER_ID_PROOF": "मालिक का आईडी प्रमाण",
+      "TENANT_ID_PROOF": "किरायेदार का आईडी प्रमाण",
+      "OTHER": "अन्य"
+    }
+  },
   "directory": {
     "title": "निर्देशिका",
     "segmentHelp": "दैनिक सहायता",
@@ -340,6 +448,16 @@
       "NOTICE_CREATED": "सूचना बनाई",
       "POLL_CREATED": "मतदान बनाया",
       "GATE_ENTRY": "गेट प्रवेश"
+    },
+    "flats": {
+      "tab": "फ़्लैट",
+      "allWings": "सभी विंग",
+      "search": "फ़्लैट खोजें",
+      "empty": "फ़िल्टर से कोई फ़्लैट नहीं मिला।",
+      "counts": "{{members}} सदस्य · {{pets}} पालतू · {{tenants}} किरायेदार"
+    },
+    "kyc": {
+      "tab": "KYC और लीज"
     }
   },
   "a11y": {
