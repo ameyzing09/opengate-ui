@@ -11,6 +11,8 @@ import { IndexedDbOfflineQueue } from '@src/core/offline/IndexedDbOfflineQueue'
 import { PollsService } from '@src/core/polls/PollsService'
 import { HelpdeskService } from '@src/core/helpdesk/HelpdeskService'
 import { AmenityService } from '@src/core/amenities/AmenityService'
+import { DirectoryService } from '@src/core/directory/DirectoryService'
+import { KycService } from '@src/core/kyc/KycService'
 
 const baseUrl = import.meta.env.VITE_API_BASE_URL ?? ''
 
@@ -26,6 +28,8 @@ export type AppServices = {
   audit: AuditLogService
   helpdesk: HelpdeskService
   amenities: AmenityService
+  directory: DirectoryService
+  kyc: KycService
   queue: IndexedDbOfflineQueue
 }
 
@@ -51,6 +55,8 @@ export function createAppServices(): AppServices {
   const audit = new AuditLogService(api)
   const helpdesk = new HelpdeskService(api)
   const amenities = new AmenityService(api)
+  const directory = new DirectoryService(api)
+  const kyc = new KycService(api)
   return {
     auth,
     flats,
@@ -63,6 +69,8 @@ export function createAppServices(): AppServices {
     audit,
     helpdesk,
     amenities,
+    directory,
+    kyc,
     queue,
   }
 }

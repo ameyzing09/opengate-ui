@@ -1,7 +1,9 @@
+import { Home } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { AppShell } from '@src/design-system/primitives/AppShell'
+import { TactileButton } from '@src/design-system/primitives/TactileButton'
 import { AmenitiesResidentView } from '@src/features/amenities/AmenitiesResidentView'
 import { HelpdeskResidentView } from '@src/features/helpdesk/HelpdeskResidentView'
 import { ServicesSegment } from '@src/features/resident/ServicesSegment'
@@ -19,6 +21,13 @@ export default function ResidentServicesPage() {
       showVersion
     >
       <div className="flex flex-col gap-4">
+        <TactileButton
+          variant="ghost"
+          onClick={() => navigate('/home/my-flat')}
+        >
+          <Home className="size-4" aria-hidden />
+          {t('flatKyc.title')}
+        </TactileButton>
         <ServicesSegment value={section} onChange={setSection} />
         {section === 'helpdesk' ? (
           <HelpdeskResidentView active />

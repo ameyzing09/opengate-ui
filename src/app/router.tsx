@@ -12,6 +12,9 @@ const ResidentHomePage = lazy(
 const ResidentServicesPage = lazy(
   () => import('@src/features/resident/ResidentServicesPage'),
 )
+const MyFlatKycPage = lazy(
+  () => import('@src/features/directory/MyFlatKycPage'),
+)
 const CommitteePage = lazy(
   () => import('@src/features/committee/CommitteePage'),
 )
@@ -45,6 +48,16 @@ const prodRoutes = [
       <RequireAuth>
         <RequireRole allow={['RESIDENT']}>
           <ResidentServicesPage />
+        </RequireRole>
+      </RequireAuth>
+    ),
+  },
+  {
+    path: '/home/my-flat',
+    element: (
+      <RequireAuth>
+        <RequireRole allow={['RESIDENT']}>
+          <MyFlatKycPage />
         </RequireRole>
       </RequireAuth>
     ),

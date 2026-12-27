@@ -130,6 +130,114 @@
       "OTHER": "इतर"
     }
   },
+  "flatKyc": {
+    "title": "माझा फ्लॅट आणि KYC",
+    "back": "मागे",
+    "segment": "फ्लॅट विभाग",
+    "tabFamily": "कुटुंब आणि फ्लॅट",
+    "tabKyc": "भाडेकरू आणि KYC",
+    "flatLabel": "फ्लॅट {{flat}}",
+    "sectionMembers": "कुटुंब आणि रहिवासी",
+    "sectionPets": "पाळीव प्राणी",
+    "sectionContacts": "आपत्कालीन संपर्क",
+    "emptyMembers": "अद्याप कोणीही सदस्य नोंदलेले नाहीत.",
+    "emptyPets": "अद्याप पाळीव प्राणी नोंदलेले नाहीत.",
+    "emptyContacts": "अद्याप आपत्कालीन संपर्क नाहीत.",
+    "addMember": "+ जोडा",
+    "addPet": "+ जोडा",
+    "addContact": "+ जोडा",
+    "addMemberTitle": "कुटुंबातील सदस्य जोडा",
+    "addPetTitle": "पाळीव प्राणी नोंदवा",
+    "addContactTitle": "आपत्कालीन संपर्क जोडा",
+    "memberName": "पूर्ण नाव",
+    "memberRelation": "नाते",
+    "memberPhone": "फोन (ऐच्छिक)",
+    "primaryContact": "सोसायटी कॉलसाठी प्राथमिक संपर्क",
+    "emergencyFlag": "आपत्कालीन संपर्क म्हणून",
+    "petName": "प्राण्याचे नाव",
+    "petSpecies": "प्रकार",
+    "petBreed": "जात (ऐच्छिक)",
+    "petVaccination": "लसीकरण वैधतेपर्यंत (YYYY-MM-DD)",
+    "contactName": "संपर्काचे नाव",
+    "contactRelation": "नाते",
+    "contactPhone": "फोन",
+    "save": "जतन करा",
+    "delete": "काढा",
+    "confirmDelete": "काढणे निश्चित करा",
+    "cancel": "रद्द",
+    "none": "काही नाही",
+    "occupancy": {
+      "OCCUPIED": "वास्तव्य",
+      "VACANT": "रिकामे"
+    },
+    "relation": {
+      "OWNER": "मालक",
+      "CO_OWNER": "सह-मालक",
+      "SPOUSE": "जोडीदार",
+      "CHILD": "मुलगा/मुलगी",
+      "PARENT": "पालक",
+      "TENANT": "भाडेकरू",
+      "OTHER": "इतर"
+    },
+    "species": {
+      "DOG": "कुत्रा",
+      "CAT": "मांजर",
+      "BIRD": "पक्षी",
+      "OTHER": "इतर"
+    }
+  },
+  "kyc": {
+    "status": {
+      "PENDING": "प्रलंबित",
+      "VERIFIED": "सत्यापित",
+      "REJECTED": "नाकारले"
+    },
+    "alert": {
+      "EXPIRED": "भाडेपट्टा संपला",
+      "EXPIRING_SOON": "{{days}} दिवस शिल्लक",
+      "expiringSoon": "{{days}} दिवस शिल्लक"
+    },
+    "leasesTitle": "भाडेपट्टे",
+    "documentsTitle": "KYC कागदपत्रे",
+    "emptyLeases": "कोणतेही भाडेपट्टे नाहीत.",
+    "emptyDocs": "अद्याप KYC अपलोड केलेले नाही.",
+    "leaseDates": "{{start}} → {{end}}",
+    "view": "पहा",
+    "addCta": "+ भाडेकरू / KYC जोडा",
+    "addTitle": "भाडेकरू किंवा KYC",
+    "addSegment": "नोंदणी प्रकार",
+    "tabLease": "भाडेपट्टा",
+    "tabDocument": "KYC अपलोड",
+    "tenantName": "भाडेकऱ्याचे पूर्ण नाव",
+    "tenantPhone": "भाडेकऱ्याचा फोन",
+    "leaseStart": "सुरुवात (YYYY-MM-DD)",
+    "leaseEnd": "समाप्ती (YYYY-MM-DD)",
+    "docTypeField": "कागदपत्र प्रकार",
+    "filePick": "PDF किंवा फोटो",
+    "fileHint": "PDF जसाच्या तसे जातात. फोटो संक्षिप्त केले जातात. कमाल 5 MB.",
+    "fileTooLarge": "फाईल 5 MB पेक्षा लहान असावी.",
+    "previewTitle": "KYC कागदपत्र",
+    "auditNotice": "प्रत्येक KYC पाहणे ऑडिट लॉगमध्ये नोंदले जाते.",
+    "alertsTitle": "भाडेपट्टा संपण्याची सूचना",
+    "alertsEmpty": "निवडलेल्या कालावधीत संपणारे भाडेपट्टे नाहीत.",
+    "queueLeases": "प्रलंबित भाडेपट्टे",
+    "queueLeasesEmpty": "तपासणीसाठी भाडेपट्टे नाहीत.",
+    "queueDocs": "प्रलंबित KYC",
+    "queueDocsEmpty": "तपासणीसाठी कागदपत्रे नाहीत.",
+    "review": "तपासा",
+    "reviewTitle": "मंजूर किंवा नाकारा",
+    "reviewNote": "टीप किंवा नकाराचे कारण",
+    "rejectNoteRequired": "नकार देण्यापूर्वी कारण लिहा.",
+    "approve": "मंजूर",
+    "reject": "नकारा",
+    "docType": {
+      "RENT_AGREEMENT": "भाडेपट्टा",
+      "POLICE_VERIFICATION": "पोलीस पडताळणी",
+      "OWNER_ID_PROOF": "मालकाची ओळखपत्र",
+      "TENANT_ID_PROOF": "भाडेकऱ्याची ओळखपत्र",
+      "OTHER": "इतर"
+    }
+  },
   "directory": {
     "title": "निर्देशिका",
     "segmentHelp": "दैनिक मदत",
@@ -340,6 +448,16 @@
       "NOTICE_CREATED": "सूचना तयार",
       "POLL_CREATED": "मतदान तयार",
       "GATE_ENTRY": "गेट प्रवेश"
+    },
+    "flats": {
+      "tab": "फ्लॅट",
+      "allWings": "सर्व विंग",
+      "search": "फ्लॅट शोधा",
+      "empty": "फिल्टरशी जुळणारे फ्लॅट नाहीत.",
+      "counts": "{{members}} सदस्य · {{pets}} प्राणी · {{tenants}} भाडेकरू"
+    },
+    "kyc": {
+      "tab": "KYC आणि भाडेपट्टे"
     }
   },
   "a11y": {
