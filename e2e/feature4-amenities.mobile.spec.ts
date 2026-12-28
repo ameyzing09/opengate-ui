@@ -13,14 +13,53 @@ import {
 
 const PII_RE = /A-101|Family gathering|Resident A-101|resident-a101|7700011122/i
 
-/** Matches API seedClubhouseWindow: 10:00 IST two calendar days ahead. */
+const IST_OFFSET_MS = 5.5 * 3_600_000
+const CLUBHOUSE_AMENITY_ID = '5eed0006-0000-4000-8000-000000000001'
+
+/** Matches API `seedClubhouseWindow`: IST calendar day two days ahead of `now`. */
 function seedDateKey(now = new Date()): string {
-  return new Date(now.getTime() + 5.5 * 3_600_000 + 2 * 86_400_000)
+  return new Date(now.getTime() + IST_OFFSET_MS + 2 * 86_400_000)
     .toISOString()
     .slice(0, 10)
 }
 
-async function openAmenities(page: Page): Promise<void> {
+function istDateKeyOffset(key: string, deltaDays: number): string {
+  const dayStart = new Date(`${key}T00:00:00.000+05:30`)
+  const shifted = new Date(dayStart.getTime() + deltaDays * 86_400_000)
+  return new Date(shifted.getTime() + IST_OFFSET_MS).toISOString().slice(0, 10)
+}
+
+/** Seed runs on a rolling clock; allow ±1 IST day vs the current instant. */
+function clubhouseSeedDateCandidates(now = new Date()): string[] {
+  const anchor = seedDateKey(now)
+  return [istDateKeyOffset(anchor, -1), anchor, istDateKeyOffset(anchor, 1)]
+}
+
+async function jumpClubhouseToSeededDay(page: Page): Promise<string> {
+  for (const date of clubhouseSeedDateCandidates()) {
+    const jumped = page.waitForResponse(
+      (r) =>
+        r.request().method() === 'GET' &&
+        r.url().includes(`${CLUBHOUSE_AMENITY_ID}/bookings?date=${date}`) &&
+        r.ok(),
+    )
+    await page.getByLabel(/jump to date/i).fill(date)
+    await jumped
+    if (
+      await page
+        .getByText(/^Booked$/)
+        .first()
+        .isVisible()
+    ) {
+      return date
+    }
+  }
+  throw new Error(
+    'Seeded clubhouse booking not found — run prisma db seed in opengate-api',
+  )
+}
+
+async function openAmenities(page: Page): Promise<string> {
   await login(page, RESIDENT_EMAIL)
   await page.getByRole('button', { name: /society services/i }).click()
   await expect(page).toHaveURL(/\/home\/services/)
@@ -32,15 +71,7 @@ async function openAmenities(page: Page): Promise<void> {
     timeout: 15_000,
   })
   await page.getByRole('button', { name: 'Clubhouse Hall' }).click()
-  const seedDate = seedDateKey()
-  const jumped = page.waitForResponse(
-    (r) =>
-      r.request().method() === 'GET' &&
-      r.url().includes(`/bookings?date=${seedDate}`) &&
-      r.ok(),
-  )
-  await page.getByLabel(/jump to date/i).fill(seedDate)
-  await jumped
+  return jumpClubhouseToSeededDay(page)
 }
 
 async function assertNoA101Leak(page: Page): Promise<void> {
@@ -62,16 +93,11 @@ test.describe('Phase 1 Feature 4 amenities (mobile 390×844)', () => {
   test('B-304 sees A-101 slot as Booked without PII, books, cancels', async ({
     page,
   }) => {
-    await openAmenities(page)
-    const seedDate = seedDateKey()
+    const seedDate = await openAmenities(page)
     const dayLoaded = page.waitForResponse(
       (r) =>
         r.request().method() === 'GET' &&
-        r
-          .url()
-          .includes(
-            `5eed0006-0000-4000-8000-000000000001/bookings?date=${seedDate}`,
-          ) &&
+        r.url().includes(`${CLUBHOUSE_AMENITY_ID}/bookings?date=${seedDate}`) &&
         r.ok(),
     )
     await page.getByRole('button', { name: 'Badminton Court' }).click()

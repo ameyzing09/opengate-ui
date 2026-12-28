@@ -12,6 +12,13 @@ export const vendorServiceCategorySchema = z.enum([
   'OTHER',
 ])
 
+export const vendorServiceFrequencySchema = z.enum([
+  'MONTHLY',
+  'QUARTERLY',
+  'HALF_YEARLY',
+  'YEARLY',
+])
+
 export const amcAlertSeveritySchema = z.enum(['EXPIRED', 'EXPIRING_SOON'])
 
 export const vendorSchema = z.object({
@@ -61,6 +68,9 @@ export const vendorServiceLogSchema = z.object({
 })
 
 export type VendorServiceCategory = z.infer<typeof vendorServiceCategorySchema>
+export type VendorServiceFrequency = z.infer<
+  typeof vendorServiceFrequencySchema
+>
 export type Vendor = z.infer<typeof vendorSchema>
 export type VendorAmcContract = z.infer<typeof vendorAmcContractSchema>
 export type AmcAlert = z.infer<typeof amcAlertSchema>

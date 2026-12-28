@@ -117,6 +117,14 @@ test.describe('Phase 1 Feature 5B ledger (mobile 390×844)', () => {
     await page.getByRole('tab', { name: /^billing$/i }).click()
     const overdue = page.locator('article:visible').filter({ hasText: 'A-101' })
     await expect(overdue).toBeVisible({ timeout: 15_000 })
+    await overdue.getByRole('button', { name: /issue noc/i }).click()
+    const overdueSheet = page.locator(BOTTOM_SHEET)
+    await expect(overdueSheet.getByRole('status')).toBeVisible()
+    await expect(
+      overdueSheet.getByRole('button', { name: /issue certificate/i }),
+    ).toBeDisabled()
+    await overdueSheet.getByRole('button', { name: /close/i }).click()
+
     await page.route('**/api/v1/ledger/flats/*/noc', async (route) => {
       if (route.request().method() !== 'POST') {
         await route.continue()
@@ -131,15 +139,17 @@ test.describe('Phase 1 Feature 5B ledger (mobile 390×844)', () => {
         }),
       })
     })
-    await overdue.getByRole('button', { name: /issue noc/i }).click()
+    const eligible = page
+      .locator('article:visible')
+      .filter({ hasText: 'B-304' })
+    await expect(eligible).toBeVisible({ timeout: 15_000 })
+    await eligible.getByRole('button', { name: /issue noc/i }).click()
     const sheet = page.locator(BOTTOM_SHEET)
     await sheet.getByLabel(/purpose/i).fill('Blocked NOC')
     await sheet.getByRole('button', { name: /issue certificate/i }).click()
-    await expect(
-      page
-        .locator('[role="alert"]')
-        .filter({ hasText: /pending maintenance dues/i }),
-    ).toBeVisible()
+    const alert409 = page.locator('[role="alert"]')
+    await expect(alert409).toBeVisible()
+    await expect(alert409).toContainText('Flat has pending maintenance dues')
     await sheet.getByRole('button', { name: /close/i }).click()
 
     await page.unroute('**/api/v1/ledger/flats/*/noc')

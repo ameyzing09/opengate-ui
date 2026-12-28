@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { ZodError } from 'zod'
 import { ApiClient, ApiError } from '@src/core/http/ApiClient'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import type { IHttpClient } from '@src/core/interfaces/IHttpClient'
@@ -96,17 +97,16 @@ describe('VendorService', () => {
     })
   })
 
-  it('rejects malformed AMC alert payloads with readable errors', async () => {
+  it('rejects malformed AMC alert payloads with ZodError', async () => {
     const http: IHttpClient = {
       request: vi.fn().mockResolvedValue({
         status: 200,
         data: { data: [{ vendorName: 'X' }] },
       }),
     }
-    const err = await new VendorService(http)
-      .listExpiringAmc()
-      .catch((e: unknown) => e)
-    expect(getApiErrorMessage(err).trim().length).toBeGreaterThan(0)
+    await expect(new VendorService(http).listExpiringAmc()).rejects.toThrow(
+      ZodError,
+    )
   })
 
   it('surfaces vendor API failures without empty error messaging', async () => {

@@ -1,6 +1,10 @@
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { Vendor, VendorServiceCategory } from '@src/core/api/vendorSchemas'
+import {
+  vendorServiceCategorySchema,
+  type Vendor,
+  type VendorServiceCategory,
+} from '@src/core/api/vendorSchemas'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
 import { useAppServices } from '@src/app/services/useAppServices'
@@ -13,10 +17,7 @@ import { LoadingLine } from '@src/features/shared/LoadingLine'
 
 const categories: (VendorServiceCategory | 'ALL')[] = [
   'ALL',
-  'LIFT',
-  'SECURITY',
-  'HOUSEKEEPING',
-  'OTHER',
+  ...vendorServiceCategorySchema.options,
 ]
 
 export function CommitteeVendorsSection({ active }: { active: boolean }) {

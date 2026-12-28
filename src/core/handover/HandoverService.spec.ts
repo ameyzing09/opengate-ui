@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ApiClient, ApiError } from '@src/core/http/ApiClient'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import type { IHttpClient } from '@src/core/interfaces/IHttpClient'
@@ -37,6 +37,10 @@ function jsonResponse(status: number, body: unknown): Response {
 }
 
 describe('HandoverService', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
   it('lists documents and transfers from wrapped envelopes', async () => {
     const http: IHttpClient = {
       request: vi

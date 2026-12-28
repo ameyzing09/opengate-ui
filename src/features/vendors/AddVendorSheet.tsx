@@ -1,25 +1,82 @@
-import { useState } from 'react'
+import { useId, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { VendorServiceCategory } from '@src/core/api/vendorSchemas'
+import {
+  vendorServiceCategorySchema,
+  type VendorServiceCategory,
+} from '@src/core/api/vendorSchemas'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { BottomSheet } from '@src/design-system/primitives/BottomSheet'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
+import { VendorSheetField } from '@src/features/vendors/VendorSheetField'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
+
+const categories = vendorServiceCategorySchema.options
 
 type Props = { open: boolean; onClose: () => void; onSaved: () => void }
 
 export function AddVendorSheet({ open, onClose, onSaved }: Props) {
+  const { t } = useTranslation()
+  const formId = useId()
+  const [pending, setPending] = useState(false)
+
+  return (
+    <BottomSheet
+      open={open}
+      title={t('vendors.addTitle')}
+      onClose={onClose}
+      footer={
+        open ? (
+          <TactileButton
+            variant="primary"
+            type="submit"
+            form={formId}
+            loading={pending}
+            disabled={pending}
+          >
+            {t('vendors.addConfirm')}
+          </TactileButton>
+        ) : null
+      }
+    >
+      {open ? (
+        <AddVendorForm
+          key="add-vendor"
+          formId={formId}
+          pending={pending}
+          setPending={setPending}
+          onClose={onClose}
+          onSaved={onSaved}
+        />
+      ) : null}
+    </BottomSheet>
+  )
+}
+
+function AddVendorForm({
+  formId,
+  pending,
+  setPending,
+  onClose,
+  onSaved,
+}: {
+  formId: string
+  pending: boolean
+  setPending: (v: boolean) => void
+  onClose: () => void
+  onSaved: () => void
+}) {
   const { t } = useTranslation()
   const { vendors } = useAppServices()
   const [name, setName] = useState('')
   const [contactPerson, setContactPerson] = useState('')
   const [phone, setPhone] = useState('')
   const [category, setCategory] = useState<VendorServiceCategory>('LIFT')
-  const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const submit = async () => {
+  const onSubmit = async (event: FormEvent) => {
+    event.preventDefault()
+    if (pending) return
     if (!name.trim() || !contactPerson.trim() || !phone.trim()) {
       setError(t('treasurer.formInvalid'))
       return
@@ -42,104 +99,45 @@ export function AddVendorSheet({ open, onClose, onSaved }: Props) {
   }
 
   return (
-    <BottomSheet
-      open={open}
-      title={t('vendors.addTitle')}
-      onClose={onClose}
-      footer={
-        <TactileButton
-          variant="primary"
-          disabled={pending}
-          onClick={() => void submit()}
-        >
-          {t('vendors.addConfirm')}
-        </TactileButton>
-      }
+    <form
+      id={formId}
+      className="flex flex-col gap-3 pb-4"
+      onSubmit={(e) => void onSubmit(e)}
     >
-      <VendorFormFields
-        error={error}
-        name={name}
-        contactPerson={contactPerson}
-        phone={phone}
-        category={category}
-        setName={setName}
-        setContactPerson={setContactPerson}
-        setPhone={setPhone}
-        setCategory={setCategory}
-        t={t}
-      />
-    </BottomSheet>
-  )
-}
-
-function VendorFormFields(props: {
-  error: string | null
-  name: string
-  contactPerson: string
-  phone: string
-  category: VendorServiceCategory
-  setName: (v: string) => void
-  setContactPerson: (v: string) => void
-  setPhone: (v: string) => void
-  setCategory: (v: VendorServiceCategory) => void
-  t: (k: string) => string
-}) {
-  const { error, t } = props
-  return (
-    <div className="flex flex-col gap-3 pb-4">
       {error ? <InlineAlert message={error} /> : null}
-      <Input
+      <VendorSheetField
         label={t('vendors.name')}
-        value={props.name}
-        onChange={props.setName}
+        value={name}
+        disabled={pending}
+        onChange={setName}
       />
-      <Input
+      <VendorSheetField
         label={t('vendors.contact')}
-        value={props.contactPerson}
-        onChange={props.setContactPerson}
+        value={contactPerson}
+        disabled={pending}
+        onChange={setContactPerson}
       />
-      <Input
+      <VendorSheetField
         label={t('vendors.phone')}
-        value={props.phone}
-        onChange={props.setPhone}
+        value={phone}
+        disabled={pending}
+        onChange={setPhone}
       />
       <label className="flex flex-col gap-2 text-sm">
         <span>{t('vendors.categoryLabel')}</span>
         <select
           className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
-          value={props.category}
-          onChange={(e) =>
-            props.setCategory(e.target.value as VendorServiceCategory)
-          }
+          value={category}
+          disabled={pending}
+          onChange={(e) => setCategory(e.target.value as VendorServiceCategory)}
         >
-          {(['LIFT', 'SECURITY', 'HOUSEKEEPING', 'OTHER'] as const).map((c) => (
+          {categories.map((c) => (
             <option key={c} value={c}>
               {t(`vendors.category.${c}`)}
             </option>
           ))}
         </select>
       </label>
-    </div>
-  )
-}
-
-function Input({
-  label,
-  value,
-  onChange,
-}: {
-  label: string
-  value: string
-  onChange: (v: string) => void
-}) {
-  return (
-    <label className="flex flex-col gap-2 text-sm">
-      <span>{label}</span>
-      <input
-        className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-      />
-    </label>
+    </form>
   )
 }

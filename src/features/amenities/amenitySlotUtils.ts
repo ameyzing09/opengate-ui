@@ -1,6 +1,11 @@
 import type { Amenity } from '@src/core/api/amenitySchemas'
 import type { AmenityBooking } from '@src/core/api/amenitySchemas'
 
+/** Midnight IST for a YYYY-MM-DD calendar key (matches opengate-api `istDayBounds`). */
+export function istDayStart(dateKey: string): Date {
+  return new Date(`${dateKey}T00:00:00.000+05:30`)
+}
+
 export type SlotRow = {
   startsAt: string
   endsAt: string
@@ -42,15 +47,14 @@ export function buildSlotsForDay(
   dateKey: string,
   bookings: AmenityBooking[],
 ): SlotRow[] {
-  const [y, m, d] = dateKey.split('-').map(Number)
-  const dayStart = new Date(y ?? 0, (m ?? 1) - 1, d ?? 1, 0, 0, 0, 0)
+  const dayStart = istDayStart(dateKey)
   const slots: SlotRow[] = []
   let minute = amenity.openMinute
   while (minute + amenity.slotDurationMinutes <= amenity.closeMinute) {
-    const start = new Date(dayStart)
-    start.setMinutes(minute)
-    const end = new Date(dayStart)
-    end.setMinutes(minute + amenity.slotDurationMinutes)
+    const start = new Date(dayStart.getTime() + minute * 60_000)
+    const end = new Date(
+      dayStart.getTime() + (minute + amenity.slotDurationMinutes) * 60_000,
+    )
     const startsAt = start.toISOString()
     const endsAt = end.toISOString()
     const booking = bookings.find(

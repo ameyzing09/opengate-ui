@@ -612,7 +612,16 @@
     "detailTitle": "Vendor details",
     "contractsTitle": "AMC contracts",
     "addContract": "+ Add contract",
+    "contractConfirm": "Save contract",
+    "contractNone": "None",
     "contractTitle": "Contract title",
+    "serviceFrequencyLabel": "Service frequency",
+    "serviceFrequency": {
+      "MONTHLY": "Monthly",
+      "QUARTERLY": "Quarterly",
+      "HALF_YEARLY": "Half-yearly",
+      "YEARLY": "Yearly"
+    },
     "startDate": "Start date",
     "endDate": "End date",
     "logsTitle": "Service history",

@@ -612,7 +612,16 @@
     "detailTitle": "विक्रेता तपशील",
     "contractsTitle": "AMC करार",
     "addContract": "+ करार जोडा",
+    "contractConfirm": "करार जतन करा",
+    "contractNone": "काहीही नाही",
     "contractTitle": "करार शीर्षक",
+    "serviceFrequencyLabel": "सेवा वारंवारता",
+    "serviceFrequency": {
+      "MONTHLY": "मासिक",
+      "QUARTERLY": "त्रैमासिक",
+      "HALF_YEARLY": "सहामासिक",
+      "YEARLY": "वार्षिक"
+    },
     "startDate": "सुरुवात तारीख",
     "endDate": "समाप्ती तारीख",
     "logsTitle": "सेवा इतिहास",

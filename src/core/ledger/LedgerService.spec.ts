@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { ZodError } from 'zod'
 import { ApiClient, ApiError } from '@src/core/http/ApiClient'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import type { IHttpClient } from '@src/core/interfaces/IHttpClient'
@@ -138,14 +139,42 @@ describe('LedgerService', () => {
     expect((fd.get('file') as File).type).toBe('application/pdf')
   })
 
-  it('rejects invalid list payloads without empty error text', async () => {
+  it('rejects invalid list payloads with ZodError', async () => {
     const http: IHttpClient = {
       request: vi.fn().mockResolvedValue({ status: 200, data: { data: [{}] } }),
     }
-    const err = await new LedgerService(http)
-      .listBills()
-      .catch((e: unknown) => e)
-    expect(getApiErrorMessage(err).trim().length).toBeGreaterThan(0)
+    await expect(new LedgerService(http).listBills()).rejects.toThrow(ZodError)
+  })
+
+  it('parses my-flat ledger envelope', async () => {
+    const http: IHttpClient = {
+      request: vi.fn().mockResolvedValue({
+        status: 200,
+        data: {
+          totalBilledPaise: 450_000,
+          totalPaidPaise: 0,
+          outstandingPaise: 450_000,
+          bills: [bill],
+          nocs: [noc],
+        },
+      }),
+    }
+    const ledger = await new LedgerService(http).getMyFlatLedger()
+    expect(ledger.outstandingPaise).toBe(450_000)
+    expect(ledger.bills[0]?.flatNumber).toBe('101')
+    expect(ledger.nocs[0]?.nocNumber).toBe('NOC-2026-001')
+  })
+
+  it('fetchReceiptBlob uses blob mimeType', async () => {
+    const blob = new Blob(['%PDF'], { type: 'application/pdf' })
+    const http: IHttpClient = {
+      request: vi.fn().mockResolvedValue({ status: 200, data: blob }),
+    }
+    const svc = new LedgerService(http)
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:receipt')
+    const handle = await svc.fetchReceiptBlob('e1')
+    expect(handle.mimeType).toBe('application/pdf')
+    handle.revoke()
   })
 
   it('surfaces ledger POST failures without empty messaging', async () => {

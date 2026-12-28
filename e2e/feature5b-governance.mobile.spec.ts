@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { assertMobileHygiene } from './mobile-hygiene'
 import {
+  BOTTOM_SHEET,
   GUARD_EMAIL,
   RESIDENT_EMAIL,
   clearSession,
@@ -67,6 +68,15 @@ test.describe('Phase 1 Feature 5B governance (mobile 390×844)', () => {
     await expect(page.getByText(/public/i).first()).toBeVisible()
     await expect(page.getByText(/committee only/i).first()).toBeVisible()
     await expect(page.getByText(/committee handover/i)).toBeVisible()
+    await page.getByRole('button', { name: /transfer committee role/i }).click()
+    const transferSheet = page.locator(BOTTOM_SHEET)
+    await expect(transferSheet.locator('select').first()).toBeVisible({
+      timeout: 15_000,
+    })
+    expect(
+      await transferSheet.locator('select').count(),
+    ).toBeGreaterThanOrEqual(2)
+    await transferSheet.getByRole('button', { name: /close/i }).click()
     await assertMobileHygiene(page)
 
     await clearSession(page)
