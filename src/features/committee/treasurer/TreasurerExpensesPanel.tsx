@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { SocietyExpense } from '@src/core/api/ledgerSchemas'
 import { formatInrFromPaise } from '@src/core/ledger/formatInrFromPaise'
@@ -7,6 +7,8 @@ import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
 import { LogExpenseSheet } from '@src/features/committee/treasurer/LogExpenseSheet'
+import { TreasurerExpenseCard } from '@src/features/committee/treasurer/TreasurerExpenseCard'
+import { AuthenticatedBlobSheet } from '@src/features/shared/AuthenticatedBlobSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
 import { LoadingLine } from '@src/features/shared/LoadingLine'
 
@@ -19,6 +21,15 @@ export function TreasurerExpensesPanel({ active }: { active: boolean }) {
   const [summary, setSummary] = useState({ expenses: 0, net: 0 })
   const [rows, setRows] = useState<SocietyExpense[]>([])
   const [logOpen, setLogOpen] = useState(false)
+  const [selectedExpenseId, setSelectedExpenseId] = useState<string | null>(
+    null,
+  )
+
+  const fetchReceipt = useCallback(
+    () => ledger.fetchReceiptBlob(selectedExpenseId ?? ''),
+    [ledger, selectedExpenseId],
+  )
+  const resourceKey = useMemo(() => selectedExpenseId, [selectedExpenseId])
 
   const refresh = useCallback(async () => {
     if (!active) return
@@ -80,20 +91,24 @@ export function TreasurerExpensesPanel({ active }: { active: boolean }) {
         </p>
       ) : null}
       {rows.map((row) => (
-        <article
+        <TreasurerExpenseCard
           key={row.id}
-          className="rounded-2xl bg-[var(--bg-surface)] p-4"
-        >
-          <p className="font-medium">{row.title}</p>
-          <p className="text-sm text-[var(--text-muted)]">
-            {formatInrFromPaise(row.amountPaise)} · {row.expenseDate}
-          </p>
-        </article>
+          expense={row}
+          onViewReceipt={setSelectedExpenseId}
+        />
       ))}
       <LogExpenseSheet
         open={logOpen}
         onClose={() => setLogOpen(false)}
         onSaved={() => void refresh()}
+      />
+      <AuthenticatedBlobSheet
+        open={Boolean(selectedExpenseId)}
+        title={t('accounts.receiptTitle')}
+        resourceKey={resourceKey}
+        showAuditNotice={false}
+        onClose={() => setSelectedExpenseId(null)}
+        fetchBlob={fetchReceipt}
       />
     </section>
   )
