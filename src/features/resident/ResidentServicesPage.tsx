@@ -1,4 +1,4 @@
-import { Home } from 'lucide-react'
+import { Home, IndianRupee } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -27,6 +27,13 @@ export default function ResidentServicesPage() {
         >
           <Home className="size-4" aria-hidden />
           {t('flatKyc.title')}
+        </TactileButton>
+        <TactileButton
+          variant="ghost"
+          onClick={() => navigate('/home/accounts')}
+        >
+          <IndianRupee className="size-4" aria-hidden />
+          {t('accounts.title')}
         </TactileButton>
         <ServicesSegment value={section} onChange={setSection} />
         {section === 'helpdesk' ? (
