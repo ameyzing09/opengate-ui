@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 import { expect } from '@playwright/test'
 
 const TAP_MIN_PX = 44
@@ -10,20 +10,36 @@ export async function assertNoHorizontalOverflow(page: Page): Promise<void> {
   expect(ok).toBe(true)
 }
 
+/** `ok` when root is gone or every visible button meets tap size. */
+async function tapTargetsState(
+  root: Locator,
+  rootSelector: string,
+): Promise<string> {
+  if (!(await root.isVisible().catch(() => false))) return 'ok'
+  const buttons = root.locator('button:visible')
+  const count = await buttons.count()
+  for (let i = 0; i < count; i += 1) {
+    const box = await buttons.nth(i).boundingBox()
+    if (box === null) {
+      return `tap target ${i} in ${rootSelector} unsettled`
+    }
+    const width = Math.ceil(box.width)
+    const height = Math.ceil(box.height)
+    if (width < TAP_MIN_PX || height < TAP_MIN_PX) {
+      return `tap target ${i} in ${rootSelector} too small (${width}×${height})`
+    }
+  }
+  return 'ok'
+}
+
 async function assertTapTargets(
   page: Page,
   rootSelector: string,
 ): Promise<void> {
-  const buttons = page.locator(`${rootSelector} button:visible`)
-  const count = await buttons.count()
-  for (let i = 0; i < count; i += 1) {
-    const box = await buttons.nth(i).boundingBox()
-    expect(box, `tap target ${i} in ${rootSelector}`).not.toBeNull()
-    const width = Math.ceil(box?.width ?? 0)
-    const height = Math.ceil(box?.height ?? 0)
-    expect(width).toBeGreaterThanOrEqual(TAP_MIN_PX)
-    expect(height).toBeGreaterThanOrEqual(TAP_MIN_PX)
-  }
+  const root = page.locator(rootSelector)
+  await expect
+    .poll(() => tapTargetsState(root, rootSelector), { timeout: 8_000 })
+    .toBe('ok')
 }
 
 const BOTTOM_SHEET_ROOT = '.fixed.inset-x-0.bottom-0.z-50 .rounded-t-2xl'
