@@ -83,6 +83,7 @@ test.describe('Phase 1 Feature 4 helpdesk (mobile 390×844)', () => {
     await expect(
       page.getByRole('article').filter({ hasText: title }),
     ).toBeVisible()
+    await expect(page.locator(BOTTOM_SHEET)).toHaveCount(0)
     await assertMobileHygiene(page)
 
     await clearSession(page)
