@@ -53,6 +53,7 @@ export default function LoginPage() {
 
   return (
     <AppShell
+      showAccountControl={false}
       header={
         <div className="flex items-start justify-between gap-3">
           <h1 className="text-lg font-semibold">{t('auth.loginTitle')}</h1>

@@ -30,3 +30,5 @@ The drawer anchors **flush** at `inset-x-0 bottom-0` with **no floating gap** un
 
 - **Inline button icon alignment**: icon + label buttons (e.g. Take photo) use horizontal `inline-flex flex-row items-center justify-center gap-2` — never stack icons vertically inside a standard button row.
 - **No half-clipped short chip sets**: chip lists with ≤6 short options (e.g. delivery partners) use `flex-wrap` with **`gap-3`**, not horizontal overflow that clips the last chip off-screen. Tap height comes from `<TactileButton>` / `--touch-target`, not literal `44px` classes in features.
+- **Session chrome**: All authenticated screens inherit Account / Logout / Language via `AppShell` (`AccountSheet`); never duplicate ad-hoc logout buttons inside feature pages.
+- **Sub-route back nav**: Every non-root sub-route must wire `AppShell`'s inline `onBack` using `useSafeBack` with its role-home (or sensible parent) fallback — root tab screens (`/home`, `/gate`, `/committee`) omit `onBack`.

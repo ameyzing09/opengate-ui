@@ -44,8 +44,16 @@ async function assertTapTargets(
 
 const BOTTOM_SHEET_ROOT = '.fixed.inset-x-0.bottom-0.z-50 .rounded-t-2xl'
 
+export async function assertHeaderTapTargets(page: Page): Promise<void> {
+  const header = page.locator('[data-testid="app-shell-header"]')
+  if (await header.isVisible().catch(() => false)) {
+    await assertTapTargets(page, '[data-testid="app-shell-header"]')
+  }
+}
+
 export async function assertMobileHygiene(page: Page): Promise<void> {
   await assertNoHorizontalOverflow(page)
+  await assertHeaderTapTargets(page)
   await assertTapTargets(page, 'nav.fixed.bottom-0')
   const sheetOpen = await page
     .locator(BOTTOM_SHEET_ROOT)

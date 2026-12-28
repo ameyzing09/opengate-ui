@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
 import { AppShell } from '@src/design-system/primitives/AppShell'
+import { useSafeBack } from '@src/app/useSafeBack'
 import { SegmentedControl } from '@src/design-system/primitives/SegmentedControl'
 import { StableTabPanels } from '@src/design-system/primitives/StableTabPanels'
 import { FamilyFlatPanel } from '@src/features/directory/FamilyFlatPanel'
@@ -11,7 +11,7 @@ type Tab = 'family' | 'kyc'
 
 export default function MyFlatKycPage() {
   const { t } = useTranslation()
-  const navigate = useNavigate()
+  const onBack = useSafeBack('/home')
   const [tab, setTab] = useState<Tab>('family')
   const options = useMemo(
     () => [
@@ -25,7 +25,7 @@ export default function MyFlatKycPage() {
     <AppShell
       title={t('flatKyc.title')}
       backLabel={t('flatKyc.back')}
-      onBack={() => navigate(-1)}
+      onBack={onBack}
       showVersion
     >
       <div className="flex flex-col gap-4">

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
 import { AppShell } from '@src/design-system/primitives/AppShell'
+import { useSafeBack } from '@src/app/useSafeBack'
 import { SegmentedControl } from '@src/design-system/primitives/SegmentedControl'
 import { StableTabPanels } from '@src/design-system/primitives/StableTabPanels'
 import { MyDuesPanel } from '@src/features/ledger/tabs/MyDuesPanel'
@@ -12,7 +12,7 @@ type AccountsTab = 'dues' | 'finances' | 'docs'
 
 export default function ResidentAccountsPage() {
   const { t } = useTranslation()
-  const navigate = useNavigate()
+  const onBack = useSafeBack('/home')
   const [tab, setTab] = useState<AccountsTab>('dues')
 
   const options = useMemo(
@@ -28,7 +28,7 @@ export default function ResidentAccountsPage() {
     <AppShell
       title={t('accounts.title')}
       backLabel={t('accounts.back')}
-      onBack={() => navigate('/home')}
+      onBack={onBack}
       showVersion
     >
       <div className="flex flex-col gap-4">

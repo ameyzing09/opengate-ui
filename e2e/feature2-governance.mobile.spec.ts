@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { RESIDENT_EMAIL, stubApiProxy } from './feature3-helpers'
 import { assertMobileHygiene } from './mobile-hygiene'
+import { switchLanguageInAccount } from './account-language'
 
 const PASSWORD = 'Test@1234'
 const GUARD_EMAIL = 'guard@opengate.local'
@@ -94,7 +95,7 @@ test.describe('Phase 1 Feature 2 governance (mobile 390×844)', () => {
     await clearSession(page)
     await login(page, GUARD_EMAIL)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gate')
-    await page.getByRole('button', { name: 'मराठी' }).click()
+    await switchLanguageInAccount(page, 'मराठी')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('गेट')
     await assertMobileHygiene(page)
 
