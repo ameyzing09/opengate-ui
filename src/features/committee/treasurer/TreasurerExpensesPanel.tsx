@@ -15,22 +15,30 @@ export function TreasurerExpensesPanel({ active }: { active: boolean }) {
   const { ledger } = useAppServices()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [summaryReady, setSummaryReady] = useState(false)
   const [summary, setSummary] = useState({ expenses: 0, net: 0 })
   const [rows, setRows] = useState<SocietyExpense[]>([])
   const [logOpen, setLogOpen] = useState(false)
 
   const refresh = useCallback(async () => {
     if (!active) return
+    setSummaryReady(false)
     try {
-      const [sum, expenses] = await Promise.all([
-        ledger.getSummary(),
-        ledger.listExpenses(),
-      ])
-      setSummary({ expenses: sum.totalExpensesPaise, net: sum.netBalancePaise })
+      const expenses = await ledger.listExpenses()
       setRows(expenses)
       setError(null)
     } catch (err: unknown) {
       setError(getApiErrorMessage(err))
+    }
+    try {
+      const sum = await ledger.getSummary()
+      setSummary({
+        expenses: sum.totalExpensesPaise,
+        net: sum.netBalancePaise,
+      })
+      setSummaryReady(true)
+    } catch {
+      setSummaryReady(false)
     } finally {
       setLoading(false)
     }
@@ -40,17 +48,19 @@ export function TreasurerExpensesPanel({ active }: { active: boolean }) {
 
   return (
     <section className="flex flex-col gap-3">
-      <article className="rounded-2xl bg-[var(--bg-surface)] p-4">
-        <p className="text-sm text-[var(--text-muted)]">
-          {t('accounts.totalExpenses')}
-        </p>
-        <p className="text-lg font-semibold">
-          {formatInrFromPaise(summary.expenses)}
-        </p>
-        <p className="mt-2 text-sm text-[var(--text-muted)]">
-          {t('accounts.netBalance')}: {formatInrFromPaise(summary.net)}
-        </p>
-      </article>
+      {!loading && summaryReady ? (
+        <article className="rounded-2xl bg-[var(--bg-surface)] p-4">
+          <p className="text-sm text-[var(--text-muted)]">
+            {t('accounts.totalExpenses')}
+          </p>
+          <p className="text-lg font-semibold">
+            {formatInrFromPaise(summary.expenses)}
+          </p>
+          <p className="mt-2 text-sm text-[var(--text-muted)]">
+            {t('accounts.netBalance')}: {formatInrFromPaise(summary.net)}
+          </p>
+        </article>
+      ) : null}
       <TactileButton variant="primary" onClick={() => setLogOpen(true)}>
         {t('treasurer.logExpense')}
       </TactileButton>

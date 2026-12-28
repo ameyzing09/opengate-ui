@@ -1,7 +1,9 @@
 import {
   committeeHandoverSchema,
+  eligibleHandoverUserSchema,
   governanceDocumentSchema,
   type CommitteeHandover,
+  type EligibleHandoverUser,
   type GovernanceDocCategory,
   type GovernanceDocVisibility,
   type GovernanceDocument,
@@ -13,6 +15,7 @@ import type { components } from '@src/generated/api-types'
 
 const docListSchema = wrappedListSchema(governanceDocumentSchema)
 const transferListSchema = wrappedListSchema(committeeHandoverSchema)
+const eligibleListSchema = wrappedListSchema(eligibleHandoverUserSchema)
 
 type CreateCommitteeHandoverDto =
   components['schemas']['CreateCommitteeHandoverDto']
@@ -31,11 +34,14 @@ export type UploadHandoverDocInput = {
   documentDate?: string
 }
 
-export type DocumentBlobHandle = { url: string; revoke: () => void }
+export type DocumentBlobHandle = {
+  url: string
+  mimeType: string
+  revoke: () => void
+}
 
 export class HandoverService {
   private readonly compressor = new PhotoCompressionService()
-  private readonly blobUrls = new Map<string, string>()
 
   constructor(private readonly http: IHttpClient) {}
 
@@ -76,25 +82,16 @@ export class HandoverService {
   }
 
   async fetchDocumentBlob(id: string): Promise<DocumentBlobHandle> {
-    const cached = this.blobUrls.get(id)
-    if (cached) {
-      return { url: cached, revoke: () => this.revokeBlob(id) }
-    }
     const { data: blob } = await this.http.request<Blob>({
       path: `/api/v1/handover/documents/${id}/file`,
       method: 'GET',
       responseType: 'blob',
     })
     const url = URL.createObjectURL(blob)
-    this.blobUrls.set(id, url)
-    return { url, revoke: () => this.revokeBlob(id) }
-  }
-
-  revokeBlob(id: string): void {
-    const url = this.blobUrls.get(id)
-    if (url) {
-      URL.revokeObjectURL(url)
-      this.blobUrls.delete(id)
+    return {
+      url,
+      mimeType: blob.type,
+      revoke: () => URL.revokeObjectURL(url),
     }
   }
 
@@ -104,6 +101,14 @@ export class HandoverService {
       method: 'PATCH',
     })
     return governanceDocumentSchema.parse(data)
+  }
+
+  async listEligibleUsers(): Promise<EligibleHandoverUser[]> {
+    const { data } = await this.http.request<unknown>({
+      path: '/api/v1/handover/eligible-users',
+      method: 'GET',
+    })
+    return eligibleListSchema.parse(data).data
   }
 
   async listTransfers(): Promise<CommitteeHandover[]> {

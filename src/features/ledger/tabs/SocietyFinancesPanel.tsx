@@ -23,10 +23,11 @@ export function SocietyFinancesPanel({ active }: { active: boolean }) {
   const [rows, setRows] = useState<SocietyExpense[]>([])
   const [previewId, setPreviewId] = useState<string | null>(null)
 
-  const fetchReceipt = useMemo(
-    () => () => ledger.fetchReceiptBlob(previewId ?? ''),
+  const fetchReceipt = useCallback(
+    () => ledger.fetchReceiptBlob(previewId ?? ''),
     [ledger, previewId],
   )
+  const resourceKey = useMemo(() => previewId, [previewId])
 
   const refresh = useCallback(async () => {
     if (!active) return
@@ -102,6 +103,7 @@ export function SocietyFinancesPanel({ active }: { active: boolean }) {
       <AuthenticatedBlobSheet
         open={Boolean(previewId)}
         title={t('accounts.receiptTitle')}
+        resourceKey={resourceKey}
         onClose={() => setPreviewId(null)}
         fetchBlob={fetchReceipt}
       />

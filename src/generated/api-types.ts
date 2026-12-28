@@ -964,6 +964,22 @@ export interface paths {
         patch: operations["HandoverController_archiveDocument"];
         trace?: never;
     };
+    "/api/v1/handover/eligible-users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["HandoverController_listEligibleUsers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/handover/transfers": {
         parameters: {
             query?: never;
@@ -1450,6 +1466,20 @@ export interface components {
             /** @enum {string} */
             verificationStatus: "VERIFIED" | "REJECTED";
             reviewNote?: string;
+        };
+        EligibleHandoverUserDto: {
+            /** Format: uuid */
+            id: string;
+            displayName: string;
+            /** @enum {string} */
+            role: "CHAIRMAN" | "SECRETARY" | "TREASURER" | "RESIDENT";
+            /** @example B-304 */
+            flatLabel: string | null;
+        };
+        EligibleHandoverUserListDto: {
+            data: components["schemas"]["EligibleHandoverUserDto"][];
+            /** @description API release version */
+            version: string;
         };
         CreateCommitteeHandoverDto: {
             /** @enum {string} */
@@ -2979,6 +3009,25 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    HandoverController_listEligibleUsers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibleHandoverUserListDto"];
+                };
             };
         };
     };

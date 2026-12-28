@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { MaintenanceBill } from '@src/core/api/ledgerSchemas'
 import {
@@ -19,15 +19,55 @@ type Props = {
 
 export function BillPaymentSheet({ bill, onClose, onSaved }: Props) {
   const { t } = useTranslation()
+  const formId = useId()
+
+  return (
+    <BottomSheet
+      open={Boolean(bill)}
+      title={t('treasurer.paymentTitle')}
+      onClose={onClose}
+      footer={
+        bill ? (
+          <TactileButton variant="primary" type="submit" form={formId}>
+            {t('treasurer.paymentConfirm')}
+          </TactileButton>
+        ) : null
+      }
+    >
+      {bill ? (
+        <BillPaymentForm
+          key={bill.id}
+          bill={bill}
+          formId={formId}
+          onClose={onClose}
+          onSaved={onSaved}
+        />
+      ) : null}
+    </BottomSheet>
+  )
+}
+
+function BillPaymentForm({
+  bill,
+  formId,
+  onClose,
+  onSaved,
+}: {
+  bill: MaintenanceBill
+  formId: string
+  onClose: () => void
+  onSaved: () => void
+}) {
+  const { t } = useTranslation()
   const { ledger } = useAppServices()
-  const due = bill ? bill.amountPaise - bill.paidPaise : 0
+  const due = bill.amountPaise - bill.paidPaise
   const [amount, setAmount] = useState('')
   const [ref, setRef] = useState('')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const submit = async () => {
-    if (!bill) return
+  const onSubmit = async (event: FormEvent) => {
+    event.preventDefault()
     const paymentAmountPaise = parseRupeeInputToPaise(amount)
     if (paymentAmountPaise === null) {
       setError(t('treasurer.formInvalid'))
@@ -49,44 +89,42 @@ export function BillPaymentSheet({ bill, onClose, onSaved }: Props) {
   }
 
   return (
-    <BottomSheet
-      open={Boolean(bill)}
-      title={t('treasurer.paymentTitle')}
-      onClose={onClose}
-      footer={
-        <TactileButton
-          variant="primary"
-          disabled={pending}
-          onClick={() => void submit()}
-        >
-          {t('treasurer.paymentConfirm')}
-        </TactileButton>
-      }
+    <form
+      id={formId}
+      className="flex flex-col gap-3 pb-4"
+      onSubmit={(e) => void onSubmit(e)}
     >
-      <div className="flex flex-col gap-3 pb-4">
-        {bill ? (
-          <p className="text-sm text-[var(--text-muted)]">
-            {t('treasurer.paymentDue', { amount: formatInrFromPaise(due) })}
-          </p>
-        ) : null}
-        {error ? <InlineAlert message={error} /> : null}
-        <label className="flex flex-col gap-2 text-sm">
-          <span>{t('treasurer.paymentAmount')}</span>
-          <input
-            className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-          />
-        </label>
-        <label className="flex flex-col gap-2 text-sm">
-          <span>{t('treasurer.paymentRef')}</span>
-          <input
-            className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
-            value={ref}
-            onChange={(e) => setRef(e.target.value)}
-          />
-        </label>
-      </div>
-    </BottomSheet>
+      <p className="font-medium">
+        {t('treasurer.paymentFlat', {
+          wing: bill.wing,
+          flat: bill.flatNumber,
+        })}
+      </p>
+      <p className="text-sm text-[var(--text-muted)]">
+        {t('treasurer.paymentPeriod', { period: bill.billingPeriod })}
+      </p>
+      <p className="text-sm text-[var(--text-muted)]">
+        {t('treasurer.paymentDue', { amount: formatInrFromPaise(due) })}
+      </p>
+      {error ? <InlineAlert message={error} /> : null}
+      <label className="flex flex-col gap-2 text-sm">
+        <span>{t('treasurer.paymentAmount')}</span>
+        <input
+          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          value={amount}
+          disabled={pending}
+          onChange={(e) => setAmount(e.target.value)}
+        />
+      </label>
+      <label className="flex flex-col gap-2 text-sm">
+        <span>{t('treasurer.paymentRef')}</span>
+        <input
+          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          value={ref}
+          disabled={pending}
+          onChange={(e) => setRef(e.target.value)}
+        />
+      </label>
+    </form>
   )
 }

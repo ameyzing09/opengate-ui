@@ -1,6 +1,10 @@
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { MaintenanceBill } from '@src/core/api/ledgerSchemas'
+import {
+  maintenanceBillStatusSchema,
+  type MaintenanceBill,
+  type MaintenanceBillStatus,
+} from '@src/core/api/ledgerSchemas'
 import { formatInrFromPaise } from '@src/core/ledger/formatInrFromPaise'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
@@ -14,12 +18,18 @@ import { IssueNocSheet } from '@src/features/committee/treasurer/IssueNocSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
 import { LoadingLine } from '@src/features/shared/LoadingLine'
 
+const statuses = maintenanceBillStatusSchema.options
+
 export function TreasurerBillingPanel({ active }: { active: boolean }) {
   const { t } = useTranslation()
   const { ledger } = useAppServices()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [rows, setRows] = useState<MaintenanceBill[]>([])
+  const [billingPeriod, setBillingPeriod] = useState('')
+  const [statusFilter, setStatusFilter] = useState<MaintenanceBillStatus | ''>(
+    '',
+  )
   const [generateOpen, setGenerateOpen] = useState(false)
   const [payBill, setPayBill] = useState<MaintenanceBill | null>(null)
   const [nocBill, setNocBill] = useState<MaintenanceBill | null>(null)
@@ -27,22 +37,34 @@ export function TreasurerBillingPanel({ active }: { active: boolean }) {
   const refresh = useCallback(async () => {
     if (!active) return
     try {
-      setRows(await ledger.listBills())
+      setRows(
+        await ledger.listBills({
+          billingPeriod: billingPeriod || undefined,
+          status: statusFilter || undefined,
+        }),
+      )
       setError(null)
     } catch (err: unknown) {
       setError(getApiErrorMessage(err))
     } finally {
       setLoading(false)
     }
-  }, [active, ledger])
+  }, [active, ledger, billingPeriod, statusFilter])
 
-  useVisibilityPoll(active, 10_000, refresh)
+  useVisibilityPoll(active, 45_000, refresh)
 
   return (
     <section className="flex flex-col gap-3">
       <TactileButton variant="primary" onClick={() => setGenerateOpen(true)}>
         {t('treasurer.generateBills')}
       </TactileButton>
+      <BillingFilters
+        t={t}
+        billingPeriod={billingPeriod}
+        setBillingPeriod={setBillingPeriod}
+        statusFilter={statusFilter}
+        setStatusFilter={setStatusFilter}
+      />
       {loading ? <LoadingLine /> : null}
       {error ? (
         <InlineAlert
@@ -86,6 +108,45 @@ export function TreasurerBillingPanel({ active }: { active: boolean }) {
         onSaved={() => void refresh()}
       />
     </section>
+  )
+}
+
+function BillingFilters(props: {
+  t: (k: string) => string
+  billingPeriod: string
+  setBillingPeriod: (v: string) => void
+  statusFilter: MaintenanceBillStatus | ''
+  setStatusFilter: (v: MaintenanceBillStatus | '') => void
+}) {
+  return (
+    <div className="flex flex-col gap-3 sm:flex-row">
+      <label className="flex flex-1 flex-col gap-2 text-sm">
+        <span>{props.t('treasurer.filterBillingPeriod')}</span>
+        <input
+          type="month"
+          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          value={props.billingPeriod}
+          onChange={(e) => props.setBillingPeriod(e.target.value)}
+        />
+      </label>
+      <label className="flex flex-1 flex-col gap-2 text-sm">
+        <span>{props.t('treasurer.filterStatus')}</span>
+        <select
+          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          value={props.statusFilter}
+          onChange={(e) =>
+            props.setStatusFilter(e.target.value as MaintenanceBillStatus | '')
+          }
+        >
+          <option value="">{props.t('treasurer.filterStatusAll')}</option>
+          {statuses.map((s) => (
+            <option key={s} value={s}>
+              {props.t(`accounts.billStatus.${s}`)}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
   )
 }
 

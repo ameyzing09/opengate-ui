@@ -1,12 +1,12 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { MeResponse } from '@src/core/api/authSchemas'
 import type { GovernanceDocument } from '@src/core/api/handoverSchemas'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
 import { useAppServices } from '@src/app/services/useAppServices'
-import { Badge } from '@src/design-system/primitives/Badge'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
+import { CommitteeHandoverDocCard } from '@src/features/committee/operations/CommitteeHandoverDocCard'
 import { UploadGovDocSheet } from '@src/features/handover/UploadGovDocSheet'
 import { TransferRoleSheet } from '@src/features/handover/TransferRoleSheet'
 import { AuthenticatedBlobSheet } from '@src/features/shared/AuthenticatedBlobSheet'
@@ -27,7 +27,15 @@ export function CommitteeHandoverSection({
   const [rows, setRows] = useState<GovernanceDocument[]>([])
   const [uploadOpen, setUploadOpen] = useState(false)
   const [transferOpen, setTransferOpen] = useState(false)
-  const [preview, setPreview] = useState<GovernanceDocument | null>(null)
+  const [previewId, setPreviewId] = useState<string | null>(null)
+  const [archiveError, setArchiveError] = useState<string | null>(null)
+  const preview = rows.find((d) => d.id === previewId) ?? null
+
+  const fetchBlob = useCallback(
+    () => handover.fetchDocumentBlob(previewId ?? ''),
+    [handover, previewId],
+  )
+  const resourceKey = useMemo(() => previewId, [previewId])
 
   const refresh = useCallback(async () => {
     if (!active) return
@@ -52,7 +60,15 @@ export function CommitteeHandoverSection({
         {t('vault.uploadDoc')}
       </TactileButton>
       {role === 'CHAIRMAN' ? (
-        <ChairmanTransferBlock t={t} onOpen={() => setTransferOpen(true)} />
+        <article className="flex flex-col gap-3 rounded-2xl bg-[var(--bg-surface)] p-4">
+          <h3 className="font-semibold">{t('handover.transferSection')}</h3>
+          <p className="text-sm text-[var(--text-muted)]">
+            {t('handover.transferHint')}
+          </p>
+          <TactileButton variant="ghost" onClick={() => setTransferOpen(true)}>
+            {t('handover.transferCta')}
+          </TactileButton>
+        </article>
       ) : null}
       {loading ? <LoadingLine /> : null}
       {error ? (
@@ -64,19 +80,20 @@ export function CommitteeHandoverSection({
           }}
         />
       ) : null}
+      {archiveError ? <InlineAlert message={archiveError} /> : null}
       {!loading && !error && rows.length === 0 ? (
         <p className="text-sm text-[var(--text-muted)]">
           {t('vault.docsEmpty')}
         </p>
       ) : null}
       {rows.map((doc) => (
-        <DocCard
+        <CommitteeHandoverDocCard
           key={doc.id}
           doc={doc}
-          t={t}
           canArchive={canArchive}
-          onView={() => setPreview(doc)}
-          onArchive={() => void handover.archive(doc.id).then(() => refresh())}
+          onView={() => setPreviewId(doc.id)}
+          onArchived={() => void refresh()}
+          onArchiveError={setArchiveError}
         />
       ))}
       <UploadGovDocSheet
@@ -90,79 +107,13 @@ export function CommitteeHandoverSection({
         onSaved={() => void refresh()}
       />
       <AuthenticatedBlobSheet
-        open={Boolean(preview)}
+        open={Boolean(previewId)}
         title={preview?.title ?? t('vault.viewDoc')}
-        mimeType={preview?.mimeType}
-        onClose={() => setPreview(null)}
-        fetchBlob={() => handover.fetchDocumentBlob(preview?.id ?? '')}
+        resourceKey={resourceKey}
+        showAuditNotice={preview?.visibility === 'COMMITTEE_ONLY'}
+        onClose={() => setPreviewId(null)}
+        fetchBlob={fetchBlob}
       />
     </section>
-  )
-}
-
-function ChairmanTransferBlock({
-  t,
-  onOpen,
-}: {
-  t: (k: string) => string
-  onOpen: () => void
-}) {
-  return (
-    <article className="flex flex-col gap-3 rounded-2xl bg-[var(--bg-surface)] p-4">
-      <h3 className="font-semibold">{t('handover.transferSection')}</h3>
-      <p className="text-sm text-[var(--text-muted)]">
-        {t('handover.transferHint')}
-      </p>
-      <TactileButton variant="ghost" onClick={onOpen}>
-        {t('handover.transferCta')}
-      </TactileButton>
-    </article>
-  )
-}
-
-function DocCard({
-  doc,
-  t,
-  canArchive,
-  onView,
-  onArchive,
-}: {
-  doc: GovernanceDocument
-  t: (k: string) => string
-  canArchive: boolean
-  onView: () => void
-  onArchive: () => void
-}) {
-  return (
-    <article className="flex flex-col gap-3 rounded-2xl bg-[var(--bg-surface)] p-4">
-      <DocRowHeader doc={doc} t={t} />
-      <div className="flex flex-wrap gap-3">
-        <TactileButton variant="ghost" onClick={onView}>
-          {t('vault.viewDoc')}
-        </TactileButton>
-        {canArchive ? (
-          <TactileButton variant="ghost" onClick={onArchive}>
-            {t('vault.archive')}
-          </TactileButton>
-        ) : null}
-      </div>
-    </article>
-  )
-}
-
-function DocRowHeader({
-  doc,
-  t,
-}: {
-  doc: GovernanceDocument
-  t: (k: string) => string
-}) {
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <p className="flex-1 font-medium">{doc.title}</p>
-      <Badge tone={doc.visibility === 'PUBLIC' ? 'accent' : 'neutral'}>
-        {t(`vault.visibility.${doc.visibility}`)}
-      </Badge>
-    </div>
   )
 }

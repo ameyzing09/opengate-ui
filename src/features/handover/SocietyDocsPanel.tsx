@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { GovernanceDocument } from '@src/core/api/handoverSchemas'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
@@ -16,7 +16,16 @@ export function SocietyDocsPanel({ active }: { active: boolean }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [rows, setRows] = useState<GovernanceDocument[]>([])
-  const [preview, setPreview] = useState<GovernanceDocument | null>(null)
+  const [previewId, setPreviewId] = useState<string | null>(null)
+  const previewTitle =
+    rows.find((d) => d.id === previewId)?.title ?? t('vault.viewDoc')
+
+  const fetchBlob = useCallback(
+    () => handover.fetchDocumentBlob(previewId ?? ''),
+    [handover, previewId],
+  )
+
+  const resourceKey = useMemo(() => previewId, [previewId])
 
   const refresh = useCallback(async () => {
     if (!active) return
@@ -63,18 +72,18 @@ export function SocietyDocsPanel({ active }: { active: boolean }) {
                 {t(`vault.docCategory.${doc.category}`)}
               </Badge>
             </div>
-            <TactileButton variant="ghost" onClick={() => setPreview(doc)}>
+            <TactileButton variant="ghost" onClick={() => setPreviewId(doc.id)}>
               {t('vault.viewDoc')}
             </TactileButton>
           </article>
         ))
       )}
       <AuthenticatedBlobSheet
-        open={Boolean(preview)}
-        title={preview?.title ?? t('vault.viewDoc')}
-        mimeType={preview?.mimeType}
-        onClose={() => setPreview(null)}
-        fetchBlob={() => handover.fetchDocumentBlob(preview?.id ?? '')}
+        open={Boolean(previewId)}
+        title={previewTitle}
+        resourceKey={resourceKey}
+        onClose={() => setPreviewId(null)}
+        fetchBlob={fetchBlob}
       />
     </section>
   )

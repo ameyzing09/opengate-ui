@@ -41,11 +41,14 @@ export type ExpenseListQuery = {
   month?: string
 }
 
-export type ReceiptBlobHandle = { url: string; revoke: () => void }
+export type ReceiptBlobHandle = {
+  url: string
+  mimeType: string
+  revoke: () => void
+}
 
 export class LedgerService {
   private readonly compressor = new PhotoCompressionService()
-  private readonly receiptUrls = new Map<string, string>()
 
   constructor(private readonly http: IHttpClient) {}
 
@@ -183,25 +186,16 @@ export class LedgerService {
   }
 
   async fetchReceiptBlob(id: string): Promise<ReceiptBlobHandle> {
-    const cached = this.receiptUrls.get(id)
-    if (cached) {
-      return { url: cached, revoke: () => this.revokeReceipt(id) }
-    }
     const { data: blob } = await this.http.request<Blob>({
       path: `/api/v1/ledger/expenses/${id}/receipt`,
       method: 'GET',
       responseType: 'blob',
     })
     const url = URL.createObjectURL(blob)
-    this.receiptUrls.set(id, url)
-    return { url, revoke: () => this.revokeReceipt(id) }
-  }
-
-  revokeReceipt(id: string): void {
-    const url = this.receiptUrls.get(id)
-    if (url) {
-      URL.revokeObjectURL(url)
-      this.receiptUrls.delete(id)
+    return {
+      url,
+      mimeType: blob.type,
+      revoke: () => URL.revokeObjectURL(url),
     }
   }
 }

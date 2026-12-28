@@ -36,6 +36,13 @@ export const governanceDocumentSchema = z.object({
   createdAt: z.string(),
 })
 
+export const eligibleHandoverUserSchema = z.object({
+  id: z.string(),
+  displayName: z.string(),
+  role: z.enum(['CHAIRMAN', 'SECRETARY', 'TREASURER', 'RESIDENT']),
+  flatLabel: z.string().nullable(),
+})
+
 export const committeeHandoverSchema = z.object({
   id: z.string(),
   roleTransferred: committeeOfficeRoleSchema,
@@ -53,3 +60,4 @@ export type GovernanceDocVisibility = z.infer<
 export type GovernanceDocument = z.infer<typeof governanceDocumentSchema>
 export type CommitteeHandover = z.infer<typeof committeeHandoverSchema>
 export type CommitteeOfficeRole = z.infer<typeof committeeOfficeRoleSchema>
+export type EligibleHandoverUser = z.infer<typeof eligibleHandoverUserSchema>

@@ -1,16 +1,22 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AmcAlert } from '@src/core/api/vendorSchemas'
-import type { GovernanceDocument } from '@src/core/api/handoverSchemas'
+import type {
+  GovernanceDocCategory,
+  GovernanceDocument,
+} from '@src/core/api/handoverSchemas'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { Badge } from '@src/design-system/primitives/Badge'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
+import { UploadGovDocSheet } from '@src/features/handover/UploadGovDocSheet'
 import { AmcAlertsCard } from '@src/features/vendors/AmcAlertsCard'
 import { AuthenticatedBlobSheet } from '@src/features/shared/AuthenticatedBlobSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
 import { LoadingLine } from '@src/features/shared/LoadingLine'
+
+const treasurerCategories: GovernanceDocCategory[] = ['BANK_STATEMENT', 'OTHER']
 
 export function TreasurerVaultAmcPanel({ active }: { active: boolean }) {
   const { t } = useTranslation()
@@ -19,7 +25,15 @@ export function TreasurerVaultAmcPanel({ active }: { active: boolean }) {
   const [error, setError] = useState<string | null>(null)
   const [alerts, setAlerts] = useState<AmcAlert[]>([])
   const [docs, setDocs] = useState<GovernanceDocument[]>([])
-  const [preview, setPreview] = useState<GovernanceDocument | null>(null)
+  const [uploadOpen, setUploadOpen] = useState(false)
+  const [previewId, setPreviewId] = useState<string | null>(null)
+  const preview = docs.find((d) => d.id === previewId) ?? null
+
+  const fetchBlob = useCallback(
+    () => handover.fetchDocumentBlob(previewId ?? ''),
+    [handover, previewId],
+  )
+  const resourceKey = useMemo(() => previewId, [previewId])
 
   const refresh = useCallback(async () => {
     if (!active) return
@@ -55,14 +69,24 @@ export function TreasurerVaultAmcPanel({ active }: { active: boolean }) {
 
   return (
     <section className="flex flex-col gap-4">
+      <TactileButton variant="primary" onClick={() => setUploadOpen(true)}>
+        {t('vault.uploadDoc')}
+      </TactileButton>
       <AmcAlertsCard alerts={alerts} />
-      <VaultDocsList docs={docs} t={t} onPreview={setPreview} />
+      <VaultDocsList docs={docs} t={t} onPreview={setPreviewId} />
+      <UploadGovDocSheet
+        open={uploadOpen}
+        onClose={() => setUploadOpen(false)}
+        onSaved={() => void refresh()}
+        allowedCategories={treasurerCategories}
+      />
       <AuthenticatedBlobSheet
-        open={Boolean(preview)}
+        open={Boolean(previewId)}
         title={preview?.title ?? t('vault.viewDoc')}
-        mimeType={preview?.mimeType}
-        onClose={() => setPreview(null)}
-        fetchBlob={() => handover.fetchDocumentBlob(preview?.id ?? '')}
+        resourceKey={resourceKey}
+        showAuditNotice={preview?.visibility === 'COMMITTEE_ONLY'}
+        onClose={() => setPreviewId(null)}
+        fetchBlob={fetchBlob}
       />
     </section>
   )
@@ -75,7 +99,7 @@ function VaultDocsList({
 }: {
   docs: GovernanceDocument[]
   t: (k: string) => string
-  onPreview: (d: GovernanceDocument) => void
+  onPreview: (id: string) => void
 }) {
   return (
     <div className="flex flex-col gap-3">
@@ -91,7 +115,7 @@ function VaultDocsList({
             className="flex flex-col gap-3 rounded-2xl bg-[var(--bg-surface)] p-4"
           >
             <VaultDocRow doc={doc} t={t} />
-            <TactileButton variant="ghost" onClick={() => onPreview(doc)}>
+            <TactileButton variant="ghost" onClick={() => onPreview(doc.id)}>
               {t('vault.viewDoc')}
             </TactileButton>
           </article>

@@ -1,66 +1,94 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { BottomSheet } from '@src/design-system/primitives/BottomSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
 import { LoadingLine } from '@src/features/shared/LoadingLine'
 
+export type BlobPreviewHandle = {
+  url: string
+  mimeType: string
+  revoke: () => void
+}
+
+type BlobOutcome =
+  | { key: string; url: string; mimeType: string }
+  | { key: string; error: string }
+
 type Props = {
   open: boolean
   title: string
-  mimeType?: string
+  resourceKey: string | null
+  showAuditNotice?: boolean
   onClose: () => void
-  fetchBlob: () => Promise<{ url: string; revoke: () => void }>
+  fetchBlob: () => Promise<BlobPreviewHandle>
 }
 
 export function AuthenticatedBlobSheet({
   open,
   title,
-  mimeType,
+  resourceKey,
+  showAuditNotice = false,
   onClose,
   fetchBlob,
 }: Props) {
   const { t } = useTranslation()
-  const [url, setUrl] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const fetchRef = useRef(fetchBlob)
+  const [outcome, setOutcome] = useState<BlobOutcome | null>(null)
+  const [reloadTick, setReloadTick] = useState(0)
 
   useEffect(() => {
-    if (!open) return
+    fetchRef.current = fetchBlob
+  }, [fetchBlob])
+
+  useEffect(() => {
+    if (!open || !resourceKey) return
+    let cancelled = false
     let revoke: (() => void) | undefined
-    void fetchBlob()
+    void fetchRef
+      .current()
       .then((handle) => {
+        if (cancelled) {
+          handle.revoke()
+          return
+        }
         revoke = handle.revoke
-        setUrl(handle.url)
-        setError(null)
+        setOutcome({
+          key: resourceKey,
+          url: handle.url,
+          mimeType: handle.mimeType,
+        })
       })
       .catch((err: unknown) => {
-        setUrl(null)
-        setError(getApiErrorMessage(err))
+        if (cancelled) return
+        setOutcome({ key: resourceKey, error: getApiErrorMessage(err) })
       })
     return () => {
+      cancelled = true
       revoke?.()
-      setUrl(null)
-      setError(null)
     }
-  }, [open, fetchBlob])
+  }, [open, resourceKey, reloadTick])
 
-  const loading = Boolean(open && !url && !error)
+  const matched = outcome?.key === resourceKey ? outcome : null
+  const url = matched && 'url' in matched ? matched.url : null
+  const mimeType = matched && 'url' in matched ? matched.mimeType : null
+  const error = matched && 'error' in matched ? matched.error : null
+  const loading = Boolean(open && resourceKey && !matched)
   const isPdf = mimeType === 'application/pdf'
 
   return (
     <BottomSheet open={open} title={title} onClose={onClose}>
       <div className="flex flex-col gap-3 pb-4">
-        <p className="text-xs text-[var(--text-muted)]">
-          {t('vault.auditNotice')}
-        </p>
+        {showAuditNotice ? (
+          <p className="text-xs text-[var(--text-muted)]">
+            {t('vault.auditNotice')}
+          </p>
+        ) : null}
         {loading ? <LoadingLine /> : null}
         {error ? (
           <InlineAlert
             message={error}
-            onRetry={() => {
-              setError(null)
-              void fetchBlob().then((h) => setUrl(h.url))
-            }}
+            onRetry={() => setReloadTick((n) => n + 1)}
           />
         ) : null}
         {url && !loading && !error ? (

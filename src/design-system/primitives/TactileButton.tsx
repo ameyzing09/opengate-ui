@@ -11,6 +11,7 @@ type TactileButtonProps = {
   className?: string
   onClick?: () => void
   type?: 'button' | 'submit' | 'reset'
+  form?: string
 }
 
 export function TactileButton({
@@ -21,6 +22,7 @@ export function TactileButton({
   className = '',
   onClick,
   type = 'button',
+  form,
 }: TactileButtonProps) {
   const base =
     'inline-flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] flex-row items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold disabled:opacity-50'
@@ -32,6 +34,7 @@ export function TactileButton({
   return (
     <motion.button
       type={type}
+      form={form}
       whileTap={{ scale: disabled || loading ? 1 : 0.97 }}
       transition={snappy}
       className={`${base} ${tone} ${className}`}

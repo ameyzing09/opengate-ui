@@ -1,3 +1,5 @@
+const MAX_PAISE = 2_147_483_647
+
 /** Formats integer paise as INR with Indian grouping (e.g. ₹3,500). */
 export function formatInrFromPaise(paise: number): string {
   const sign = paise < 0 ? '-' : ''
@@ -10,11 +12,18 @@ export function formatInrFromPaise(paise: number): string {
   return `${sign}₹${grouped}.${frac}`
 }
 
-/** Parses a whole-rupee UI string into integer paise without floats. */
+/** Parses a rupee UI string into integer paise without float math. */
 export function parseRupeeInputToPaise(input: string): number | null {
   const trimmed = input.replace(/,/g, '').trim()
-  if (!/^\d+$/.test(trimmed)) return null
-  const rupees = Number(trimmed)
-  if (!Number.isSafeInteger(rupees) || rupees < 1) return null
-  return rupees * 100
+  const dot = trimmed.indexOf('.')
+  const intPart = dot === -1 ? trimmed : trimmed.slice(0, dot)
+  const fracPart = dot === -1 ? '' : trimmed.slice(dot + 1)
+  if (!/^\d*$/.test(intPart) || !/^\d*$/.test(fracPart)) return null
+  if (fracPart.length > 2) return null
+  if (!intPart && !fracPart) return null
+  const intRupees = BigInt(intPart || '0')
+  const fracPaise = BigInt(fracPart.padEnd(2, '0') || '0')
+  const total = intRupees * 100n + fracPaise
+  if (total < 1n || total > BigInt(MAX_PAISE)) return null
+  return Number(total)
 }
