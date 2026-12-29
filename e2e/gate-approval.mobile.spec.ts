@@ -166,7 +166,9 @@ test.describe('Phase 1 gate approval (mobile)', () => {
     await decision
 
     await expect(page.getByText(/decision saved|निर्णय जतन/i)).toBeVisible()
-    await expect(spotlight.getByText('Amazon')).not.toBeVisible({ timeout: 15_000 })
+    await expect(spotlight.getByText('Amazon')).not.toBeVisible({
+      timeout: 15_000,
+    })
     await assertMobileHygiene(page)
   })
 })
