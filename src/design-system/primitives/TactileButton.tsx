@@ -25,11 +25,11 @@ export function TactileButton({
   form,
 }: TactileButtonProps) {
   const base =
-    'inline-flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] flex-row items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold disabled:opacity-50'
+    'inline-flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] flex-row items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold disabled:opacity-50'
   const tone =
     variant === 'primary'
-      ? 'bg-[var(--accent)] text-[var(--bg-canvas)]'
-      : 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+      ? 'bg-[var(--accent)] text-[var(--text-on-accent)] [box-shadow:var(--shadow-accent)]'
+      : 'bg-[var(--bg-control)] text-[var(--text-primary)] [box-shadow:var(--shadow-control)]'
 
   return (
     <motion.button
@@ -41,7 +41,12 @@ export function TactileButton({
       disabled={disabled || loading}
       onClick={onClick}
     >
-      {loading ? <Loader2 className="size-5 animate-spin" aria-hidden /> : null}
+      {loading ? (
+        <Loader2
+          className="size-5 animate-spin motion-reduce:animate-none"
+          aria-hidden
+        />
+      ) : null}
       {children}
     </motion.button>
   )

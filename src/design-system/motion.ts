@@ -1,30 +1,43 @@
 import type { Transition, Variants } from 'motion/react'
 
+/* Springs are tuned near critical damping: quick settle, no visible bounce. */
 export const snappy: Transition = {
   type: 'spring',
-  stiffness: 520,
-  damping: 36,
+  stiffness: 600,
+  damping: 40,
   mass: 0.8,
 }
 
 export const sheet: Transition = {
   type: 'spring',
-  stiffness: 380,
-  damping: 42,
-  mass: 0.95,
+  stiffness: 440,
+  damping: 40,
+  mass: 0.9,
+}
+
+export const reveal: Transition = {
+  duration: 0.5,
+  ease: [0.22, 1, 0.36, 1],
+}
+
+export const checkDraw: Transition = {
+  type: 'spring',
+  stiffness: 260,
+  damping: 30,
+  mass: 0.8,
 }
 
 export const listStagger: Variants = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.06, delayChildren: 0.02 },
+    transition: { ...snappy, staggerChildren: 0.04, delayChildren: 0.01 },
   },
 }
 
 export const listStaggerItem: Variants = {
-  hidden: { opacity: 0, transform: 'translateY(8px)' },
-  show: { opacity: 1, transform: 'translateY(0px)' },
+  hidden: { opacity: 0, transform: 'translateY(6px)' },
+  show: { opacity: 1, transform: 'translateY(0px)', transition: snappy },
 }
 
 /** GPU-friendly motion props — only transform & opacity */

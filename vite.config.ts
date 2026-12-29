@@ -38,8 +38,8 @@ export default defineConfig({
         name: 'OpenGate',
         short_name: 'OpenGate',
         description: 'OpenGate resident and gate management',
-        theme_color: '#0f172a',
-        background_color: '#0f172a',
+        theme_color: '#f5f7f2',
+        background_color: '#f5f7f2',
         display: 'standalone',
         start_url: '/',
         icons: [

@@ -22,7 +22,7 @@ export function IconTapButton({
       transition={snappy}
       aria-label={ariaLabel}
       onClick={onClick}
-      className={`inline-flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)] ${className}`}
+      className={`inline-flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] shrink-0 items-center justify-center rounded-full bg-[var(--bg-control)] [box-shadow:var(--shadow-control)] text-[var(--text-primary)] ${className}`}
     >
       {children}
     </motion.button>

@@ -1,0 +1,13 @@
+---
+description: Aesthetic identity, surface depth, typography, and motion craft
+alwaysApply: false
+globs: ["src/design-system/**/*", "src/features/**/*.tsx"]
+---
+
+# Aesthetic & motion craft
+
+- **Identity**: Airy, calm, sunlit-readable mobile aesthetic. NEVER use generic dark-navy boilerplate, harsh grey box borders, or flat neon-blue buttons.
+- **Depth**: Soft mint-to-warm-peach ambient canvas (`--bg-canvas`, gradient in `--bg-canvas-ambient`) → translucent frosted-white borderless cards (`--bg-surface`, `20px–24px` corners, soft diffused shadow, ultra-subtle highlight edge) → frosted glass chrome (`--bg-glass` + `backdrop-blur-md`) → floating elevated sheets (`--bg-elevated`).
+- **Accent**: Eucalyptus teal (`--accent`) for primary CTAs and active states; warm coral-peach (`--accent-warm`) sparingly for secondary highlights/charts; `--success`, `--warning`, `--danger` for status only.
+- **Type**: Bundled local `Plus Jakarta Sans`; tight heading tracking; `tabular-nums` on all `₹` amounts, counts, dates, flat numbers, and 6-digit OTPs.
+- **Motion**: Crisp `motion/react` springs, `layoutId` shared-element tab/segment morphing, finger-tracked `BottomSheet` drag scrubbing, GPU shimmer `<Skeleton>` instead of bare loading text, subtle `whileTap` (`scale: 0.97`).

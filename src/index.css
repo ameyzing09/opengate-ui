@@ -1,6 +1,16 @@
 @import 'tailwindcss';
 @import '@src/design-system/tokens.css';
 
+@theme {
+  --radius-xl: 1rem;
+  --radius-2xl: 1.375rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-ui);
+  --shadow-sm: var(--shadow-card);
+}
+
 @layer base {
   *,
   *::before,
@@ -10,21 +20,38 @@
 
   html {
     -webkit-tap-highlight-color: transparent;
+    background-color: var(--bg-canvas);
   }
 
   body {
     margin: 0;
     min-height: 100dvh;
-    font-family:
-      system-ui,
-      -apple-system,
-      'Segoe UI',
-      Roboto,
-      'Helvetica Neue',
-      Arial,
-      sans-serif;
-    background: var(--bg-canvas);
+    font-family: var(--font-ui);
+    font-optical-sizing: auto;
+    font-kerning: normal;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background-color: var(--bg-canvas);
     color: var(--text-primary);
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Carry card depth to existing feature cards built on --bg-surface. */
+  main .rounded-2xl.bg-\[var\(--bg-surface\)\] {
+    box-shadow: var(--shadow-card);
   }
 
   #root {
@@ -38,5 +65,62 @@
 
   .scrollbar-none::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@layer components {
+  .ambient-canvas {
+    isolation: isolate;
+    background-color: var(--bg-canvas);
+  }
+
+  .ambient-canvas::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--bg-canvas-ambient);
+  }
+
+  .skeleton-shimmer {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--bg-skeleton);
+  }
+
+  .skeleton-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--bg-shimmer),
+      transparent
+    );
+    transform: translateX(-100%);
+    will-change: transform;
+    animation: skeleton-sweep 1.4s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    animation: none;
+    display: none;
+    will-change: auto;
   }
 }

@@ -1,14 +1,4 @@
 :root {
-  --bg-canvas: #0f172a;
-  --bg-surface: #1e293b;
-  --bg-elevated: #334155;
-  --text-primary: #f8fafc;
-  --text-muted: #94a3b8;
-  --accent: #38bdf8;
-  --success: #4ade80;
-  --warning: #fbbf24;
-  --danger: #f87171;
-  --border-subtle: color-mix(in oklab, var(--text-muted) 24%, transparent);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -16,38 +6,165 @@
   --shell-max: 28rem;
   --touch-target: 2.75rem;
   --sheet-max-h: calc(100dvh - env(safe-area-inset-top) - 1rem);
-  --badge-neutral-bg: color-mix(
-    in oklab,
-    var(--bg-elevated) 40%,
-    var(--bg-canvas)
-  );
+  --radius-card: 1.375rem;
+  --radius-control: 9999px;
+  --radius-sheet: 1.75rem;
+  --font-ui:
+    'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system,
+    'Segoe UI', Roboto, 'Nirmala UI', 'Noto Sans Devanagari',
+    'Kohinoor Devanagari', sans-serif;
+}
+
+/* Derived tokens follow whichever theme is active on the same element. */
+:root,
+[data-theme='light'],
+[data-theme='dark'] {
+  --bg-canvas-ambient:
+    radial-gradient(120% 70% at 0% 0%, var(--canvas-mint) 0%, transparent 65%),
+    radial-gradient(
+      110% 70% at 100% 100%,
+      var(--canvas-peach) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      160deg,
+      var(--canvas-mint) 0%,
+      var(--bg-canvas) 50%,
+      var(--canvas-peach) 100%
+    );
+  --bg-track: color-mix(in oklab, var(--text-primary) 7%, transparent);
+  --bg-handle: color-mix(in oklab, var(--text-primary) 20%, transparent);
+  --bg-skeleton: color-mix(in oklab, var(--text-primary) 8%, transparent);
+  --badge-neutral-bg: color-mix(in oklab, var(--text-primary) 7%, transparent);
   --badge-neutral-fg: var(--text-muted);
-  --badge-accent-bg: color-mix(in oklab, var(--accent) 18%, transparent);
-  --badge-accent-fg: var(--accent);
-  --badge-accent-border: color-mix(in oklab, var(--accent) 45%, transparent);
-  --badge-success-bg: color-mix(in oklab, var(--success) 18%, transparent);
-  --badge-success-fg: var(--success);
-  --badge-success-border: color-mix(in oklab, var(--success) 45%, transparent);
-  --badge-warning-bg: color-mix(in oklab, var(--warning) 18%, transparent);
-  --badge-warning-fg: var(--warning);
-  --badge-warning-border: color-mix(in oklab, var(--warning) 45%, transparent);
-  --badge-danger-bg: color-mix(in oklab, var(--danger) 18%, transparent);
-  --badge-danger-fg: var(--danger);
-  --badge-danger-border: color-mix(in oklab, var(--danger) 45%, transparent);
+  --badge-accent-bg: color-mix(in oklab, var(--accent) 13%, transparent);
+  --badge-accent-fg: var(--accent-ink);
+  --badge-accent-border: color-mix(in oklab, var(--accent) 16%, transparent);
+  --badge-success-bg: color-mix(in oklab, var(--success) 13%, transparent);
+  --badge-success-fg: color-mix(
+    in oklab,
+    var(--success) 85%,
+    var(--text-primary)
+  );
+  --badge-success-border: color-mix(in oklab, var(--success) 16%, transparent);
+  --badge-warning-bg: color-mix(in oklab, var(--warning) 13%, transparent);
+  --badge-warning-fg: color-mix(
+    in oklab,
+    var(--warning) 85%,
+    var(--text-primary)
+  );
+  --badge-warning-border: color-mix(in oklab, var(--warning) 16%, transparent);
+  --badge-danger-bg: color-mix(in oklab, var(--danger) 12%, transparent);
+  --badge-danger-fg: color-mix(
+    in oklab,
+    var(--danger) 85%,
+    var(--text-primary)
+  );
+  --badge-danger-border: color-mix(in oklab, var(--danger) 16%, transparent);
+  --accent-ink: color-mix(in oklab, var(--accent) 85%, var(--text-primary));
+  --shadow-accent:
+    0 0.5rem 1.25rem -0.5rem color-mix(in oklab, var(--accent) 45%, transparent),
+    0 0.125rem 0.375rem -0.125rem
+      color-mix(in oklab, var(--accent) 30%, transparent);
+  --shadow-fab:
+    0 0.625rem 1.75rem -0.25rem
+      color-mix(in oklab, var(--accent) 55%, transparent),
+    0 0 0 0.25rem var(--bg-surface-solid);
+}
+
+:root,
+[data-theme='light'] {
+  /* Solid color: existing screens use it for text and fills. */
+  --bg-canvas: #f5f7f2;
+  --canvas-mint: #e0f1eb;
+  --canvas-peach: #fce8db;
+  --bg-surface: rgba(255, 255, 255, 0.84);
+  --bg-surface-solid: #ffffff;
+  /* Legacy screens use --bg-elevated for inset fills and inputs. */
+  --bg-elevated: #edf3ef;
+  --bg-glass: rgba(255, 255, 255, 0.7);
+  --bg-control: rgba(255, 255, 255, 0.92);
+  --bg-pill: #ffffff;
+  --bg-shimmer: rgba(255, 255, 255, 0.75);
+  --text-primary: #26302f;
+  --text-muted: #5c5852;
+  --text-on-accent: #ffffff;
+  --accent: #1f7068;
+  --accent-warm: #e8876b;
+  --success: #226f3f;
+  --warning: #8f5200;
+  --danger: #b02a22;
+  --border-subtle: rgba(38, 48, 47, 0.1);
+  --edge-highlight: rgba(255, 255, 255, 0.65);
+  --shadow-card:
+    inset 0 1px 0 var(--edge-highlight), 0 1px 2px rgba(52, 72, 66, 0.04),
+    0 0.75rem 2rem -0.75rem rgba(52, 72, 66, 0.14);
+  --shadow-control:
+    inset 0 1px 0 var(--edge-highlight), 0 0 0 1px rgba(52, 72, 66, 0.07),
+    0 0.25rem 0.75rem -0.25rem rgba(52, 72, 66, 0.16);
+  --shadow-dock:
+    inset 0 1px 0 var(--edge-highlight),
+    0 0.75rem 2.25rem -0.5rem rgba(52, 72, 66, 0.22);
+  --shadow-sheet:
+    inset 0 1px 0 var(--edge-highlight),
+    0 -0.75rem 2.5rem -0.5rem rgba(38, 48, 47, 0.2);
+  --bg-sheet: #fafbf8;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg-canvas: #121213;
+  --canvas-mint: #151918;
+  --canvas-peach: #181615;
+  --bg-surface: rgba(36, 36, 39, 0.86);
+  --bg-surface-solid: #222225;
+  --bg-elevated: #2e2e32;
+  --bg-glass: rgba(28, 28, 31, 0.72);
+  --bg-control: rgba(48, 48, 52, 0.9);
+  --bg-pill: #3a3a3f;
+  --bg-shimmer: rgba(255, 255, 255, 0.08);
+  --text-primary: #f2f1ee;
+  --text-muted: #b3b1ac;
+  --text-on-accent: #0c1a18;
+  --accent: #5cc6b8;
+  --accent-warm: #f0a088;
+  --success: #6fcf97;
+  --warning: #f0b45a;
+  --danger: #f4958c;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --edge-highlight: rgba(255, 255, 255, 0.07);
+  --shadow-card:
+    inset 0 1px 0 var(--edge-highlight),
+    0 0.75rem 2rem -0.75rem rgba(0, 0, 0, 0.6);
+  --shadow-control:
+    inset 0 1px 0 var(--edge-highlight), 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0.25rem 0.75rem -0.25rem rgba(0, 0, 0, 0.5);
+  --shadow-dock:
+    inset 0 1px 0 var(--edge-highlight),
+    0 0.75rem 2.25rem -0.5rem rgba(0, 0, 0, 0.7);
+  --shadow-sheet:
+    inset 0 1px 0 var(--edge-highlight),
+    0 -0.75rem 2.5rem -0.5rem rgba(0, 0, 0, 0.6);
+  --bg-sheet: #1b1b1e;
   color-scheme: dark;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg-canvas: #f8fafc;
-    --bg-surface: #ffffff;
-    --bg-elevated: #f1f5f9;
-    --text-primary: #0f172a;
-    --text-muted: #64748b;
-    --accent: #0284c7;
-    --success: #16a34a;
-    --warning: #d97706;
-    --danger: #dc2626;
-    color-scheme: light;
-  }
+/*
+ * Sheets paint --bg-elevated. Legacy fills nested inside keep the inset tone
+ * so inputs and rows stay distinguishable from the sheet.
+ */
+:root,
+[data-theme] {
+  --bg-inset: var(--bg-elevated);
+}
+
+.sheet-shell {
+  --bg-elevated: var(--bg-sheet);
+  /* `rounded-t-2xl` stays on the element as a stable E2E hook. */
+  border-top-left-radius: var(--radius-sheet);
+  border-top-right-radius: var(--radius-sheet);
+}
+
+.sheet-shell > * {
+  --bg-elevated: var(--bg-inset);
 }
