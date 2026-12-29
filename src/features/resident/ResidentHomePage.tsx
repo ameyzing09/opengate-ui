@@ -16,6 +16,10 @@ export default function ResidentHomePage() {
   const [tab, setTab] = useState('home')
   const [badge, setBadge] = useState(0)
   const [toast, setToast] = useState(false)
+  const showToast = () => {
+    setToast(true)
+    window.setTimeout(() => setToast(false), 2000)
+  }
 
   const items = useMemo(
     () => [
@@ -46,16 +50,18 @@ export default function ResidentHomePage() {
         </p>
       ) : null}
       {tab === 'home' ? (
-        <ResidentOverview active={tab === 'home'} onNavigate={setTab} />
+        <ResidentOverview
+          active={tab === 'home'}
+          onNavigate={setTab}
+          onPendingCount={setBadge}
+          onToast={showToast}
+        />
       ) : null}
       {tab === 'alerts' ? (
         <GateAlertsTab
           active={tab === 'alerts'}
           onPendingCount={setBadge}
-          onToast={() => {
-            setToast(true)
-            window.setTimeout(() => setToast(false), 2000)
-          }}
+          onToast={showToast}
         />
       ) : null}
       {tab === 'passes' ? <PassesTab active={tab === 'passes'} /> : null}

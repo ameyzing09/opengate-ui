@@ -87,19 +87,19 @@ test.describe('Phase 1 gate approval (mobile)', () => {
     await assertMobileHygiene(page)
   })
 
-  test('mistap guards — deny arms and slide tap does not approve', async ({
+  test('mistap guards — spotlight on home, deny arms, slide tap does not approve', async ({
     page,
   }) => {
     await login(page, RESIDENT_EMAIL)
-    await page
-      .getByRole('navigation', { name: /primary navigation/i })
-      .getByRole('button', { name: /gate alerts|गेट सूचना/i })
-      .click()
+    await expect(page).toHaveURL(/\/home/)
+    const spotlight = page.getByRole('region', {
+      name: /action needed at gate|गेटवर कारवाई|गेट पर कार्रवाई/i,
+    })
+    await expect(spotlight).toBeVisible({ timeout: 15_000 })
+    await expect(spotlight.getByText('Amazon')).toBeVisible()
+    await assertMobileHygiene(page)
 
-    const amazonCards = page.getByRole('article').filter({ hasText: 'Amazon' })
-    await expect(amazonCards.first()).toBeVisible({ timeout: 15_000 })
-    const pendingCount = await amazonCards.count()
-    const card = amazonCards.first()
+    const card = spotlight
 
     await card.getByRole('button', { name: /^deny$/i }).click()
     await expect(
@@ -107,7 +107,7 @@ test.describe('Phase 1 gate approval (mobile)', () => {
         name: /tap again to deny|पुन्हा टॅप करा|फिर टैप करें/i,
       }),
     ).toBeVisible()
-    await expect(amazonCards).toHaveCount(pendingCount)
+    await expect(spotlight.getByText('Amazon')).toBeVisible()
 
     let patchSeen = false
     page.on('request', (req) => {
@@ -124,23 +124,33 @@ test.describe('Phase 1 gate approval (mobile)', () => {
       .click()
     await page.waitForTimeout(400)
     expect(patchSeen).toBe(false)
-    await expect(amazonCards).toHaveCount(pendingCount)
+    await expect(spotlight.getByText('Amazon')).toBeVisible()
     await assertMobileHygiene(page)
   })
 
-  test('Flow B — resident leaves delivery at gate', async ({ page }) => {
+  test('Flow B — resident leaves delivery at gate (two-tap guard)', async ({
+    page,
+  }) => {
     await login(page, RESIDENT_EMAIL)
     await expect(page).toHaveURL(/\/home/)
+    const spotlight = page.getByRole('region', {
+      name: /action needed at gate|गेटवर कारवाई|गेट पर कार्रवाई/i,
+    })
+    await expect(spotlight).toBeVisible({ timeout: 15_000 })
     await assertMobileHygiene(page)
 
-    await page
-      .getByRole('navigation', { name: /primary navigation/i })
-      .getByRole('button', { name: /gate alerts|गेट सूचना/i })
-      .click()
-    const amazonCards = page.getByRole('article').filter({ hasText: 'Amazon' })
-    await expect(amazonCards.first()).toBeVisible({ timeout: 15_000 })
-    const pendingCount = await amazonCards.count()
-    await assertMobileHygiene(page)
+    await expect(spotlight.getByText('Amazon')).toBeVisible()
+
+    const leaveBtn = spotlight.getByRole('button', {
+      name: /leave at gate|गेटवर ठेवा|गेट पर रखें/i,
+    })
+    await leaveBtn.click()
+    await expect(
+      spotlight.getByRole('button', {
+        name: /tap again to leave|पुन्हा टॅप|फिर टैप करें/i,
+      }),
+    ).toBeVisible()
+    await expect(spotlight.getByText('Amazon')).toBeVisible()
 
     const decision = page.waitForResponse(
       (response) =>
@@ -148,14 +158,17 @@ test.describe('Phase 1 gate approval (mobile)', () => {
         response.url().includes('/decision') &&
         response.ok(),
     )
-    await amazonCards
-      .first()
-      .getByRole('button', { name: /leave at gate|गेटवर ठेवा/i })
+    await spotlight
+      .getByRole('button', {
+        name: /tap again to leave|ठेवण्यासाठी|रखने के लिए/i,
+      })
       .click()
     await decision
 
-    await expect(amazonCards).toHaveCount(pendingCount - 1)
     await expect(page.getByText(/decision saved|निर्णय जतन/i)).toBeVisible()
+    await expect(spotlight.getByText('Amazon')).not.toBeVisible({
+      timeout: 15_000,
+    })
     await assertMobileHygiene(page)
   })
 })

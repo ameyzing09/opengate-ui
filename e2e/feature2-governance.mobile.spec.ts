@@ -226,7 +226,7 @@ test.describe('Phase 1 Feature 2 governance (mobile 390×844)', () => {
     })
     await page
       .locator('nav[aria-label="Primary navigation"]')
-      .getByRole('button', { name: /^Gate alerts$|^गेट सूचना$/i })
+      .getByRole('button', { name: /^gate alerts|^गेट सूचना/i })
       .click()
     await expect(page.getByRole('alert')).toBeVisible()
     await expect(page.getByRole('alert')).toContainText(/unavailable/i)

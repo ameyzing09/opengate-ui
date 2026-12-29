@@ -5,6 +5,25 @@ import { AnimatedCheck } from '@src/design-system/primitives/AnimatedCheck'
 import { SlideToSubmitChevronRow } from '@src/design-system/primitives/SlideToSubmitChevronRow'
 import { useSlideToSubmitButton } from '@src/design-system/primitives/useSlideToSubmitButton'
 
+type SlideTone = 'accent' | 'danger'
+
+const TONE_CLASS: Record<
+  SlideTone,
+  { track: string; label: string; puck: string }
+> = {
+  accent: {
+    track: 'bg-[var(--accent)] [box-shadow:var(--shadow-accent)]',
+    label: 'text-[var(--text-on-accent)]',
+    puck: 'text-[var(--accent-ink)]',
+  },
+  danger: {
+    track:
+      'bg-[var(--danger)] [box-shadow:0_0.5rem_1.25rem_-0.5rem_color-mix(in_oklab,var(--danger)_45%,transparent)]',
+    label: 'text-[var(--bg-canvas)]',
+    puck: 'text-[var(--badge-danger-fg)]',
+  },
+}
+
 type SlideToSubmitButtonProps = {
   label: string
   loading?: boolean
@@ -12,6 +31,7 @@ type SlideToSubmitButtonProps = {
   succeeded?: boolean
   resetKey?: number
   requireSlide?: boolean
+  tone?: SlideTone
   type?: 'submit' | 'button'
   className?: string
   onTrigger?: () => void
@@ -24,10 +44,12 @@ export function SlideToSubmitButton({
   succeeded = false,
   resetKey,
   requireSlide = false,
+  tone = 'accent',
   type = 'submit',
   className = '',
   onTrigger,
 }: SlideToSubmitButtonProps) {
+  const palette = TONE_CLASS[tone]
   const {
     trackRef,
     puckRef,
@@ -58,7 +80,7 @@ export function SlideToSubmitButton({
   return (
     <div
       ref={trackRef}
-      className={`relative min-h-14 w-full overflow-hidden rounded-full bg-[var(--accent)] select-none [box-shadow:var(--shadow-accent)] ${className}`}
+      className={`relative min-h-14 w-full overflow-hidden rounded-full select-none ${palette.track} ${className}`}
     >
       <motion.span
         aria-hidden
@@ -76,7 +98,7 @@ export function SlideToSubmitButton({
       <motion.span
         aria-hidden
         style={{ opacity: labelOpacity }}
-        className="pointer-events-none absolute inset-0 flex items-center justify-center px-[calc(var(--touch-target)+1.5rem)] text-base font-semibold text-[var(--text-on-accent)]"
+        className={`pointer-events-none absolute inset-0 flex items-center justify-center px-[calc(var(--touch-target)+1.5rem)] text-base font-semibold ${palette.label}`}
       >
         {label}
       </motion.span>
@@ -85,7 +107,7 @@ export function SlideToSubmitButton({
         ref={submitRef}
         type={type}
         disabled={locked}
-        className="absolute inset-0 z-10 rounded-full text-base font-semibold text-[var(--text-on-accent)] opacity-0"
+        className={`absolute inset-0 z-10 rounded-full text-base font-semibold opacity-0 ${palette.label}`}
         onClick={onSubmitClick}
         onKeyDown={onSubmitKeyDown}
       >
@@ -102,7 +124,7 @@ export function SlideToSubmitButton({
         onDragEnd={onDragEnd}
         whileDrag={{ scale: 1.06 }}
         transition={snappy}
-        className={`touch-none absolute top-1/2 z-20 flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] -translate-y-1/2 items-center justify-center rounded-full bg-[var(--bg-pill)] text-[var(--accent-ink)] [box-shadow:var(--shadow-control)]${dragging ? ' brightness-105' : ''}`}
+        className={`touch-none absolute top-1/2 z-20 flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] -translate-y-1/2 items-center justify-center rounded-full bg-[var(--bg-pill)] [box-shadow:var(--shadow-control)] ${palette.puck}${dragging ? ' brightness-105' : ''}`}
         style={{ x, marginLeft: insetPx, ...gpu.style }}
       >
         {loading ? (

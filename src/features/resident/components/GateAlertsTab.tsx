@@ -27,6 +27,7 @@ export function GateAlertsTab({
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [decisionError, setDecisionError] = useState<string | null>(null)
+  const [failedId, setFailedId] = useState<string | null>(null)
   const [deciding, setDeciding] = useState<{
     id: string
     status: 'APPROVED' | 'DENIED' | 'LEAVE_AT_GATE'
@@ -52,13 +53,18 @@ export function GateAlertsTab({
     status: 'APPROVED' | 'DENIED' | 'LEAVE_AT_GATE',
   ) => {
     setDecisionError(null)
+    setFailedId(null)
     setDeciding({ id, status })
     try {
       await gate.decide(id, { status })
-      setPending((prev) => prev.filter((e) => e.id !== id))
-      onPendingCount(Math.max(0, pending.length - 1))
+      setPending((prev) => {
+        const next = prev.filter((e) => e.id !== id)
+        onPendingCount(next.length)
+        return next
+      })
       onToast()
     } catch (err: unknown) {
+      setFailedId(id)
       setDecisionError(getApiErrorMessage(err))
     } finally {
       setDeciding(null)
@@ -76,7 +82,11 @@ export function GateAlertsTab({
       decisionError={decisionError}
       deciding={deciding}
       onDecision={(id, status) => void decide(id, status)}
-      onRetryDecision={() => setDecisionError(null)}
+      failedId={failedId}
+      onRetryDecision={() => {
+        setDecisionError(null)
+        setFailedId(null)
+      }}
     />
   )
 }
@@ -85,6 +95,7 @@ function AlertsList({
   pending,
   emptyLabel,
   decisionError,
+  failedId,
   deciding,
   onDecision,
   onRetryDecision,
@@ -92,6 +103,7 @@ function AlertsList({
   pending: GateEntry[]
   emptyLabel: string
   decisionError: string | null
+  failedId: string | null
   deciding: {
     id: string
     status: 'APPROVED' | 'DENIED' | 'LEAVE_AT_GATE'
@@ -104,9 +116,6 @@ function AlertsList({
 }) {
   return (
     <div className="flex flex-col gap-3">
-      {decisionError ? (
-        <InlineAlert message={decisionError} onRetry={onRetryDecision} />
-      ) : null}
       {pending.length === 0 ? (
         <p className="text-sm text-[var(--text-muted)]">{emptyLabel}</p>
       ) : (
@@ -136,6 +145,8 @@ function AlertsList({
                     deciding?.id === entry.id &&
                     deciding.status === 'LEAVE_AT_GATE'
                   }
+                  decisionError={failedId === entry.id ? decisionError : null}
+                  onClearError={onRetryDecision}
                   onDecision={(status) => onDecision(entry.id, status)}
                 />
               </motion.li>
