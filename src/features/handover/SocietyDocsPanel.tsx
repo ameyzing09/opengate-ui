@@ -8,7 +8,7 @@ import { Badge } from '@src/design-system/primitives/Badge'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
 import { AuthenticatedBlobSheet } from '@src/features/shared/AuthenticatedBlobSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 export function SocietyDocsPanel({ active }: { active: boolean }) {
   const { t } = useTranslation()
@@ -41,7 +41,7 @@ export function SocietyDocsPanel({ active }: { active: boolean }) {
 
   useVisibilityPoll(active, 20_000, refresh)
 
-  if (loading) return <LoadingLine />
+  if (loading) return <SkeletonList variant="row" />
   if (error) {
     return (
       <InlineAlert

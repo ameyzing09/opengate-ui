@@ -13,7 +13,7 @@ import {
   formatSlotTime,
 } from '@src/features/amenities/amenitySlotUtils'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type Props = {
   amenity: Amenity | null
@@ -62,7 +62,7 @@ export function CommitteeAmenityBookingsSheet({ amenity, onClose }: Props) {
         maxAdvanceDays={amenity.maxAdvanceDays}
         onPick={setDateKey}
       />
-      {loading ? <LoadingLine /> : null}
+      {loading ? <SkeletonList variant="card" /> : null}
       {error ? (
         <InlineAlert message={error} onRetry={() => void loadDay(dateKey)} />
       ) : null}

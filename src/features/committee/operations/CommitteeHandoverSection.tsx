@@ -11,7 +11,7 @@ import { UploadGovDocSheet } from '@src/features/handover/UploadGovDocSheet'
 import { TransferRoleSheet } from '@src/features/handover/TransferRoleSheet'
 import { AuthenticatedBlobSheet } from '@src/features/shared/AuthenticatedBlobSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 export function CommitteeHandoverSection({
   active,
@@ -70,7 +70,7 @@ export function CommitteeHandoverSection({
           </TactileButton>
         </article>
       ) : null}
-      {loading ? <LoadingLine /> : null}
+      {loading ? <SkeletonList variant="card" /> : null}
       {error ? (
         <InlineAlert
           message={error}

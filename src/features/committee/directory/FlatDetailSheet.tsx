@@ -5,7 +5,7 @@ import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { BottomSheet } from '@src/design-system/primitives/BottomSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type Props = {
   open: boolean
@@ -43,7 +43,7 @@ export function FlatDetailSheet({ open, flatId, label, onClose }: Props) {
   return (
     <BottomSheet open={open} title={label} onClose={onClose}>
       <div className="flex flex-col gap-4 pb-4">
-        {loading ? <LoadingLine /> : null}
+        {loading ? <SkeletonList count={2} variant="row" /> : null}
         {error ? <InlineAlert message={error} /> : null}
         {detail && !loading && !error ? (
           <>

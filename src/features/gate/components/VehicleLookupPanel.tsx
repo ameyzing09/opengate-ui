@@ -7,7 +7,7 @@ import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { formatFlatLabel } from '@src/features/shared/formatFlatLabel'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type VehicleLookupPanelProps = { active: boolean }
 
@@ -61,7 +61,7 @@ export function VehicleLookupPanel({ active }: VehicleLookupPanelProps) {
           placeholder={t('vehicles.searchPlaceholder')}
         />
       </label>
-      {loading ? <LoadingLine /> : null}
+      {loading ? <SkeletonList count={1} variant="row" /> : null}
       {error ? (
         <InlineAlert message={error} onRetry={() => void search(query)} />
       ) : null}

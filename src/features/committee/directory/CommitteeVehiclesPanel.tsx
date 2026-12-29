@@ -6,7 +6,7 @@ import { useAppServices } from '@src/app/services/useAppServices'
 import { FlatPicker } from '@src/features/gate/components/FlatPicker'
 import { formatFlatLabel } from '@src/features/shared/formatFlatLabel'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
 
 type CommitteeVehiclesPanelProps = { active: boolean }
@@ -108,7 +108,7 @@ export function CommitteeVehiclesPanel({
           onSubmit={() => void register()}
         />
       ) : null}
-      {loading ? <LoadingLine /> : null}
+      {loading ? <SkeletonList variant="row" /> : null}
       {error ? (
         <InlineAlert message={error} onRetry={() => void search(query)} />
       ) : null}

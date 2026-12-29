@@ -8,7 +8,7 @@ import { useAppServices } from '@src/app/services/useAppServices'
 import { CreateGuestPassSheet } from '@src/features/resident/passes/CreateGuestPassSheet'
 import { GuestPassCard } from '@src/features/resident/passes/GuestPassCard'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 export function PassesTab({ active }: { active: boolean }) {
   const { t } = useTranslation()
@@ -77,7 +77,7 @@ function PassesBody({
   onRevoke: (id: string) => Promise<void>
 }) {
   const { t } = useTranslation()
-  if (loading) return <LoadingLine />
+  if (loading) return <SkeletonList variant="card" />
   if (error) return <InlineAlert message={error} onRetry={onRetry} />
   if (items.length === 0) {
     return (

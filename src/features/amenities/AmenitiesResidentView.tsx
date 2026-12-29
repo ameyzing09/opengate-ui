@@ -15,7 +15,7 @@ import {
 import { BookSlotSheet } from '@src/features/amenities/BookSlotSheet'
 import { MyUpcomingBookings } from '@src/features/amenities/MyUpcomingBookings'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type Props = { active: boolean }
 
@@ -88,7 +88,7 @@ export function AmenitiesResidentView({ active }: Props) {
 
   return (
     <section className="flex flex-col gap-3">
-      {loading ? <LoadingLine /> : null}
+      {loading ? <SkeletonList variant="card" /> : null}
       {error ? (
         <InlineAlert
           message={error}

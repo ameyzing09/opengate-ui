@@ -11,7 +11,7 @@ import { FlatPicker } from '@src/features/gate/components/FlatPicker'
 import { GateEntryCard } from '@src/features/shared/GateEntryCard'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 export function VerifyOtpPanel() {
   const { t } = useTranslation()
@@ -38,7 +38,7 @@ export function VerifyOtpPanel() {
     }
   }
 
-  if (flatsBoot.loading) return <LoadingLine />
+  if (flatsBoot.loading) return <SkeletonList variant="row" />
 
   return (
     <VerifyOtpForm

@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAppServices } from '@src/app/services/useAppServices'
+import { AppLoadingScreen } from '@src/design-system/primitives/AppLoadingScreen'
 import type { MeResponse } from '@src/core/api/authSchemas'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 
@@ -9,11 +10,14 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   const { t } = useTranslation()
   const { auth } = useAppServices()
   const location = useLocation()
-  const [profile, setProfile] = useState<MeResponse | null>(null)
-  const [checking, setChecking] = useState(true)
+  const [profile, setProfile] = useState<MeResponse | null>(() =>
+    auth.getProfile(),
+  )
+  const [checking, setChecking] = useState(() => auth.getProfile() === null)
   const [sessionError, setSessionError] = useState<string | null>(null)
 
   useEffect(() => {
+    if (auth.getProfile()) return
     let active = true
     void auth
       .ensureProfile()
@@ -34,13 +38,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
     }
   }, [auth])
 
-  if (checking) {
-    return (
-      <main className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-[var(--bg-canvas)] px-6 text-center text-[var(--text-muted)]">
-        <p>{t('auth.checkingSession')}</p>
-      </main>
-    )
-  }
+  if (checking) return <AppLoadingScreen />
 
   if (sessionError) {
     return (

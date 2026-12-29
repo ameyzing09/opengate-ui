@@ -6,7 +6,7 @@ import type { MeResponse } from '@src/core/api/authSchemas'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
 
 type AuditLogTabProps = { active: boolean }
@@ -68,7 +68,7 @@ export function AuditLogTab({ active }: AuditLogTabProps) {
         onAction={setAction}
         onRole={setActorRole}
       />
-      {loading && items.length === 0 ? <LoadingLine /> : null}
+      {loading && items.length === 0 ? <SkeletonList variant="card" /> : null}
       {error ? (
         <InlineAlert message={error} onRetry={() => void load(1, true)} />
       ) : null}

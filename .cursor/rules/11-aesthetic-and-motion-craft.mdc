@@ -11,3 +11,4 @@ globs: ["src/design-system/**/*", "src/features/**/*.tsx"]
 - **Accent**: Eucalyptus teal (`--accent`) for primary CTAs and active states; warm coral-peach (`--accent-warm`) sparingly for secondary highlights/charts; `--success`, `--warning`, `--danger` for status only.
 - **Type**: Bundled local `Plus Jakarta Sans`; tight heading tracking; `tabular-nums` on all `₹` amounts, counts, dates, flat numbers, and 6-digit OTPs.
 - **Motion**: Crisp `motion/react` springs, `layoutId` shared-element tab/segment morphing, finger-tracked `BottomSheet` drag scrubbing, GPU shimmer `<Skeleton>` instead of bare loading text, subtle `whileTap` (`scale: 0.97`).
+- **Loading UI**: Never render bare visible **Loading…** copy for page or list loading — use **`<AppLoadingScreen />`** for full-screen route/session boot and **`<SkeletonList />`** / **`<SkeletonCard />`** / **`<SkeletonRow />`** for tab and feed placeholders (`sr-only` + `role="status"` for screen readers).

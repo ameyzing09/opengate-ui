@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { BottomSheet } from '@src/design-system/primitives/BottomSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 export type BlobPreviewHandle = {
   url: string
@@ -84,7 +84,7 @@ export function AuthenticatedBlobSheet({
             {t('vault.auditNotice')}
           </p>
         ) : null}
-        {loading ? <LoadingLine /> : null}
+        {loading ? <SkeletonList count={1} variant="card" /> : null}
         {error ? (
           <InlineAlert
             message={error}

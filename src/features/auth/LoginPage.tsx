@@ -2,6 +2,10 @@ import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { AppShell } from '@src/design-system/primitives/AppShell'
+import {
+  prefetchAllRoleHomeChunks,
+  prefetchRoleHomeChunk,
+} from '@src/app/auth/prefetchRoleHome'
 import { roleHomePath } from '@src/app/auth/roleHomePath'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
@@ -41,12 +45,13 @@ export default function LoginPage() {
     setNoticeMessage(null)
     setFormError(null)
     clearRouteFlash()
+    prefetchAllRoleHomeChunks()
     try {
       const profile = await auth.login({ identifier, secret })
+      prefetchRoleHomeChunk(profile.role)
       navigate(roleHomePath(profile.role), { replace: true })
     } catch (error: unknown) {
       setFormError(getApiErrorMessage(error) || t('auth.error'))
-    } finally {
       setLoading(false)
     }
   }

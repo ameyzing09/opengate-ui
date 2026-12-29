@@ -14,7 +14,7 @@ import { LeaseAlertBadge } from '@src/features/kyc/LeaseAlertBadge'
 import { KycDocumentPreviewSheet } from '@src/features/kyc/KycDocumentPreviewSheet'
 import { KycVerificationBadge } from '@src/features/kyc/KycVerificationBadge'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type Props = { active: boolean }
 type ReviewTarget = Parameters<typeof KycReviewSheet>[0]['target']
@@ -52,7 +52,7 @@ export function CommitteeKycPanel({ active }: Props) {
 
   useVisibilityPoll(active, 15_000, refresh)
 
-  if (loading) return <LoadingLine />
+  if (loading) return <SkeletonList variant="row" />
   if (error) {
     return (
       <InlineAlert

@@ -9,7 +9,7 @@ import { FlatPicker } from '@src/features/gate/components/FlatPicker'
 import { WingChips } from '@src/features/gate/components/WingChips'
 import { formatFlatLabel } from '@src/features/shared/formatFlatLabel'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
 
 type DailyHelpDirectoryPanelProps = { active: boolean }
@@ -54,7 +54,7 @@ export function DailyHelpDirectoryPanel({
     }
   }
 
-  if (loading) return <LoadingLine />
+  if (loading) return <SkeletonList variant="row" />
   if (error) {
     return (
       <InlineAlert

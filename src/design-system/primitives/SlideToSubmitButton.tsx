@@ -98,7 +98,7 @@ export function SlideToSubmitButton({
       <motion.span
         aria-hidden
         style={{ opacity: labelOpacity }}
-        className={`pointer-events-none absolute inset-0 flex items-center justify-center px-[calc(var(--touch-target)+1.5rem)] text-base font-semibold ${palette.label}`}
+        className={`pointer-events-none absolute inset-0 flex items-center justify-center pl-[calc(var(--touch-target)+2.25rem)] pr-6 text-base font-semibold max-[390px]:pl-16 max-[390px]:pr-5 ${palette.label}`}
       >
         {label}
       </motion.span>

@@ -9,7 +9,7 @@ import { CommitteeAmenityBookingsSheet } from '@src/features/committee/operation
 import { CommitteeAmenityRow } from '@src/features/committee/operations/CommitteeAmenityRow'
 import { CreateAmenitySheet } from '@src/features/committee/operations/CreateAmenitySheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type Props = { active: boolean }
 
@@ -51,7 +51,7 @@ export function CommitteeAmenitiesSection({ active }: Props) {
       <TactileButton onClick={() => setAddOpen(true)}>
         {t('amenities.addCta')}
       </TactileButton>
-      {loading ? <LoadingLine /> : null}
+      {loading ? <SkeletonList variant="card" /> : null}
       {error ? (
         <InlineAlert
           message={error}

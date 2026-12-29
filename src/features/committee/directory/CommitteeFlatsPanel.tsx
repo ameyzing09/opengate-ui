@@ -9,7 +9,7 @@ import { useAppServices } from '@src/app/services/useAppServices'
 import { FlatDetailSheet } from '@src/features/committee/directory/FlatDetailSheet'
 import { OccupancyBadge } from '@src/features/committee/directory/OccupancyBadge'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type Props = { active: boolean }
 
@@ -76,7 +76,7 @@ export function CommitteeFlatsPanel({ active }: Props) {
         value={q}
         onChange={(e) => setQ(e.target.value)}
       />
-      {loading ? <LoadingLine /> : null}
+      {loading ? <SkeletonList variant="row" /> : null}
       {error ? (
         <InlineAlert
           message={error}

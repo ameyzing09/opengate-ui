@@ -4,7 +4,7 @@ import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { BottomSheet } from '@src/design-system/primitives/BottomSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type Props = {
   open: boolean
@@ -54,7 +54,7 @@ export function KycDocumentPreviewSheet({
         <p className="text-xs text-[var(--text-muted)]">
           {t('kyc.auditNotice')}
         </p>
-        {loading ? <LoadingLine /> : null}
+        {loading ? <SkeletonList count={1} variant="card" /> : null}
         {error ? (
           <InlineAlert
             message={error}

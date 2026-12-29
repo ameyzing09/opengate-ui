@@ -13,7 +13,7 @@ import { AmcAlertsCard } from '@src/features/vendors/AmcAlertsCard'
 import { AddVendorSheet } from '@src/features/vendors/AddVendorSheet'
 import { VendorDetailSheet } from '@src/features/vendors/VendorDetailSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 const categories: (VendorServiceCategory | 'ALL')[] = [
   'ALL',
@@ -60,7 +60,7 @@ export function CommitteeVendorsSection({ active }: { active: boolean }) {
         {t('vendors.addVendor')}
       </TactileButton>
       <VendorCategoryChips filter={filter} onPick={setFilter} t={t} />
-      {loading ? <LoadingLine /> : null}
+      {loading ? <SkeletonList variant="card" /> : null}
       {error ? (
         <InlineAlert
           message={error}

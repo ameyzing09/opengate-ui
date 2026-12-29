@@ -12,7 +12,7 @@ import { TactileButton } from '@src/design-system/primitives/TactileButton'
 import { ContractMiniSheet } from '@src/features/vendors/ContractMiniSheet'
 import { LogMiniSheet } from '@src/features/vendors/LogMiniSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type Props = {
   vendorId: string | null
@@ -108,7 +108,7 @@ function VendorDetailLoader({
     }
   }, [vendorId, vendors, retryKey])
 
-  if (loading) return <LoadingLine />
+  if (loading) return <SkeletonList variant="card" />
   if (error)
     return (
       <InlineAlert

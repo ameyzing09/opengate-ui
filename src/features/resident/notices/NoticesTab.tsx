@@ -12,7 +12,7 @@ import { NoticeCard } from '@src/features/resident/notices/NoticeCard'
 import { NoticeReaderSheet } from '@src/features/resident/notices/NoticeReaderSheet'
 import { PollCard } from '@src/features/resident/notices/PollCard'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 export function NoticesTab({ active }: { active: boolean }) {
   const { t } = useTranslation()
@@ -43,7 +43,7 @@ export function NoticesTab({ active }: { active: boolean }) {
   return (
     <div className="flex flex-col gap-4">
       <NoticePollSegment value={section} onChange={setSection} />
-      {loading ? <LoadingLine /> : null}
+      {loading ? <SkeletonList variant="card" /> : null}
       {error ? (
         <InlineAlert message={error} onRetry={() => void refresh()} />
       ) : null}

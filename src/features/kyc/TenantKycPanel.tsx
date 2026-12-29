@@ -9,7 +9,7 @@ import { AddTenantKycSheet } from '@src/features/kyc/AddTenantKycSheet'
 import { KycDocumentPreviewSheet } from '@src/features/kyc/KycDocumentPreviewSheet'
 import { KycVerificationBadge } from '@src/features/kyc/KycVerificationBadge'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type Props = { active: boolean }
 
@@ -46,7 +46,7 @@ export function TenantKycPanel({ active }: Props) {
 
   useVisibilityPoll(active, 12_000, refresh)
 
-  if (loading) return <LoadingLine />
+  if (loading) return <SkeletonList variant="row" />
   if (error) {
     return (
       <InlineAlert

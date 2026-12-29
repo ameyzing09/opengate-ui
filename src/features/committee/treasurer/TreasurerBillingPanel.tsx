@@ -16,7 +16,7 @@ import { BillPaymentSheet } from '@src/features/committee/treasurer/BillPaymentS
 import { GenerateBillsSheet } from '@src/features/committee/treasurer/GenerateBillsSheet'
 import { IssueNocSheet } from '@src/features/committee/treasurer/IssueNocSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 const statuses = maintenanceBillStatusSchema.options
 
@@ -65,7 +65,7 @@ export function TreasurerBillingPanel({ active }: { active: boolean }) {
         statusFilter={statusFilter}
         setStatusFilter={setStatusFilter}
       />
-      {loading ? <LoadingLine /> : null}
+      {loading ? <SkeletonList variant="card" /> : null}
       {error ? (
         <InlineAlert
           message={error}
