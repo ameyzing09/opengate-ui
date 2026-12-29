@@ -1,6 +1,6 @@
 import { act, render, waitFor } from '@testing-library/react'
 import { motion } from 'motion/react'
-import { useEffect, useLayoutEffect } from 'react'
+import { useEffect } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useSlideToSubmitButton } from '@src/design-system/primitives/useSlideToSubmitButton'
 
