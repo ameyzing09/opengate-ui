@@ -40,21 +40,27 @@ function SlideHookProbe({
   onReady,
 }: {
   onTrigger: () => void
-  onReady: (api: ReturnType<typeof useSlideToSubmitButton>) => void
+  onReady: (api: {
+    x: ReturnType<typeof useSlideToSubmitButton>['x']
+    maxX: number
+    onDrag: ReturnType<typeof useSlideToSubmitButton>['onDrag']
+    onDragEnd: ReturnType<typeof useSlideToSubmitButton>['onDragEnd']
+  }) => void
 }) {
-  const api = useSlideToSubmitButton({
-    loading: false,
-    disabled: false,
-    requireSlide: true,
-    onTrigger,
-  })
+  const { trackRef, puckRef, x, maxX, onDrag, onDragEnd } =
+    useSlideToSubmitButton({
+      loading: false,
+      disabled: false,
+      requireSlide: true,
+      onTrigger,
+    })
   useEffect(() => {
-    onReady(api)
-  }, [api, onReady])
+    onReady({ x, maxX, onDrag, onDragEnd })
+  }, [maxX, onDrag, onDragEnd, onReady, x])
 
   return (
-    <div ref={api.trackRef} className="relative w-80">
-      <motion.div ref={api.puckRef} className="touch-none absolute size-11" />
+    <div ref={trackRef} className="relative w-80">
+      <motion.div ref={puckRef} className="touch-none absolute size-11" />
     </div>
   )
 }
