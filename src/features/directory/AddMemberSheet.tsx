@@ -83,7 +83,7 @@ export function AddMemberSheet({ open, flatId, onClose, onSaved }: Props) {
             {t('flatKyc.memberRelation')}
           </span>
           <select
-            className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
+            className="og-input text-sm"
             value={relation}
             onChange={(e) => setRelation(e.target.value as MemberRelation)}
           >

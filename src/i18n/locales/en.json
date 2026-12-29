@@ -30,6 +30,9 @@
     "languageEn": "English",
     "languageMr": "मराठी",
     "languageHi": "हिंदी",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
     "offlineWarning": "{{count}} offline entries on this device are not synced yet.",
     "signOut": "Sign out",
     "signingOut": "Signing out…",
@@ -42,14 +45,15 @@
     }
   },
   "auth": {
-    "loginTitle": "Sign in to OpenGate",
+    "loginTitle": "Welcome to OpenGate",
     "identifier": "Email or ID",
     "secret": "Password or gate PIN",
     "submit": "Sign in",
     "deviceLabel": "Device name",
     "error": "Sign-in failed. Check your credentials.",
     "checkingSession": "Checking your session…",
-    "sessionExpired": "Your session ended. Sign in again."
+    "sessionExpired": "Your session ended. Sign in again.",
+    "loginSubtitle": "Your community, gate and home in one place."
   },
   "lang": {
     "en": "EN",
@@ -276,7 +280,10 @@
   "home": {
     "cardAlerts": "Pending gate alerts",
     "cardPasses": "Active guest passes",
-    "cardNotices": "Unread notices"
+    "cardNotices": "Unread notices",
+    "allClear": "All clear",
+    "toReview": "{{open}} to review",
+    "statusRing": "Share of gate alerts and notices handled"
   },
   "services": {
     "title": "Society services",
@@ -413,7 +420,10 @@
       "MAINTENANCE": "Maintenance",
       "EMERGENCY": "Emergency",
       "EVENT": "Event"
-    }
+    },
+    "pollVotes": "Votes: {{votes}}",
+    "pollLead": "Top choice",
+    "pollLeadRing": "Share of votes for the top choice"
   },
   "resident": {
     "homeWelcome": "Welcome home",
@@ -428,7 +438,11 @@
     "dailyHelpToday": "Daily help today",
     "dailyHelpEmpty": "No arrivals or departures linked to your flat today.",
     "dailyHelpEntered": "{{name}} ({{role}}) — Entered at {{time}}",
-    "dailyHelpLeft": "{{name}} ({{role}}) — Left at {{time}}"
+    "dailyHelpLeft": "{{name}} ({{role}}) — Left at {{time}}",
+    "dailyHelpIn": "Arrived",
+    "dailyHelpOut": "Left",
+    "dailyHelpInside": "Inside the society now",
+    "dailyHelpOutside": "Outside the society now"
   },
   "committee": {
     "title": "Committee dashboard",
@@ -517,7 +531,11 @@
       "REPAIRS": "Repairs",
       "ADMIN": "Administration",
       "OTHER": "Other"
-    }
+    },
+    "duesClear": "All dues cleared",
+    "duesProgress": "{{paid}} of {{billed}} settled",
+    "nocIssued": "Issued",
+    "gaugeRing": "{{metric}} gauge"
   },
   "treasurer": {
     "title": "Treasurer console",
@@ -684,5 +702,12 @@
     "language": "Language",
     "loadingDemo": "Tap feedback demo",
     "activeTab": "Active tab: {{tab}}"
+  },
+  "entryStatus": {
+    "PENDING": "Pending",
+    "APPROVED": "Approved",
+    "DENIED": "Denied",
+    "LEAVE_AT_GATE": "Left at gate",
+    "EXPIRED": "Expired"
   }
 }

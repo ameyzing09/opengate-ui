@@ -30,7 +30,7 @@ function StatusPill({
       role="status"
       className="flex items-center justify-center px-4 pb-2 pt-3"
     >
-      <span className="inline-flex items-center gap-2 rounded-full bg-[var(--bg-elevated)] px-3 py-1 text-xs text-[var(--text-muted)]">
+      <span className="inline-flex items-center gap-2 rounded-full bg-[var(--bg-control)] px-3 py-1.5 text-xs font-medium [box-shadow:var(--shadow-control)] text-[var(--text-muted)]">
         <Icon className="size-3.5 shrink-0" aria-hidden />
         {label}
       </span>

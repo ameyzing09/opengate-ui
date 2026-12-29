@@ -118,7 +118,7 @@ function OtpField({
           : { transform: 'translateX(0)' }
       }
       transition={snappy}
-      className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-center text-2xl tracking-widest"
+      className="og-input min-h-14 text-center text-2xl tracking-widest tabular-nums"
       inputMode="numeric"
       pattern="[0-9]*"
       maxLength={6}

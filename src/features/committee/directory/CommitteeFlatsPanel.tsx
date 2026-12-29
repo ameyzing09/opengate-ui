@@ -1,3 +1,5 @@
+import { Search } from 'lucide-react'
+import { PillInput } from '@src/design-system/primitives/PillInput'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { FlatDirectoryListItem } from '@src/core/api/directorySchemas'
@@ -67,8 +69,9 @@ export function CommitteeFlatsPanel({ active }: Props) {
           />
         ))}
       </div>
-      <input
-        className="min-h-[var(--touch-target)] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
+      <PillInput
+        icon={Search}
+        className="text-sm"
         placeholder={t('committee.flats.search')}
         value={q}
         onChange={(e) => setQ(e.target.value)}
@@ -135,7 +138,7 @@ function WingChip({
   return (
     <button
       type="button"
-      className={`min-h-[var(--touch-target)] rounded-full px-3 text-sm font-medium ${
+      className={`min-h-[var(--touch-target)] min-w-[var(--touch-target)] rounded-full px-3 text-sm font-medium ${
         active
           ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
           : 'bg-[var(--bg-surface)] text-[var(--text-muted)]'

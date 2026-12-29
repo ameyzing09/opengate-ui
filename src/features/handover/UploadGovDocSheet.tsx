@@ -131,7 +131,7 @@ function UploadGovDocForm({
       <label className="flex flex-col gap-2 text-sm">
         <span>{t('vault.docTitle')}</span>
         <input
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          className="og-input"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
@@ -139,7 +139,7 @@ function UploadGovDocForm({
       <label className="flex flex-col gap-2 text-sm">
         <span>{t('vault.docCategoryLabel')}</span>
         <select
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          className="og-input"
           value={categories.includes(category) ? category : categories[0]}
           onChange={(e) => setCategory(e.target.value as GovernanceDocCategory)}
         >
@@ -153,7 +153,7 @@ function UploadGovDocForm({
       <label className="flex flex-col gap-2 text-sm">
         <span>{t('vault.visibilityLabel')}</span>
         <select
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          className="og-input"
           value={visibility}
           onChange={(e) =>
             setVisibility(e.target.value as GovernanceDocVisibility)

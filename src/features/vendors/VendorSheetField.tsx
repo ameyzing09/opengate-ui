@@ -18,7 +18,7 @@ export function VendorSheetField({
       <span>{label}</span>
       <input
         type={type}
-        className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+        className="og-input"
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value)}

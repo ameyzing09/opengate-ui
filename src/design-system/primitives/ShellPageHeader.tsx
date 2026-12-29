@@ -5,21 +5,10 @@ type Props = {
   title: ReactNode
   backAriaLabel: string
   onBack: () => void
-  showVersion?: boolean
 }
 
-export function ShellPageHeader({
-  title,
-  backAriaLabel,
-  onBack,
-  showVersion = false,
-}: Props) {
+export function ShellPageHeader({ title, backAriaLabel, onBack }: Props) {
   return (
-    <AppShellTitleRow
-      title={title}
-      backLabel={backAriaLabel}
-      onBack={onBack}
-      showVersion={showVersion}
-    />
+    <AppShellTitleRow title={title} backLabel={backAriaLabel} onBack={onBack} />
   )
 }

@@ -69,20 +69,20 @@ export function CreatePollSheet({
           <InlineAlert message={error} onRetry={() => void submit()} />
         ) : null}
         <input
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
+          className="og-input"
           placeholder={t('committee.pollQuestion')}
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
         />
         <textarea
-          className="min-h-24 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2"
+          className="og-input min-h-24"
           placeholder={t('committee.pollOptions')}
           value={options}
           onChange={(e) => setOptions(e.target.value)}
         />
         <input
           type="datetime-local"
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
+          className="og-input"
           value={closesAt}
           onChange={(e) => setClosesAt(e.target.value)}
         />

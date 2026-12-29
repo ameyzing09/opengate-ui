@@ -35,7 +35,7 @@ export function AppShellAccountControl() {
         data-testid="app-shell-account"
         aria-label={t('account.openMenu')}
         onClick={() => setOpen(true)}
-        className="inline-flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] shrink-0 items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 text-[var(--text-primary)] sm:min-w-0 sm:px-3"
+        className="inline-flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--bg-control)] [box-shadow:var(--shadow-control)] px-2 text-[var(--text-primary)] sm:min-w-0 sm:px-3"
       >
         <User className="size-5 shrink-0" aria-hidden />
         <AccountNameWideOnly name={profile.displayName} />

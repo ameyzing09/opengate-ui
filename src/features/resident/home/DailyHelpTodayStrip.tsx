@@ -1,27 +1,21 @@
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type {
-  AttendanceDirection,
-  DailyHelpStaff,
-} from '@src/core/api/dailyHelpSchemas'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
 import { LoadingLine } from '@src/features/shared/LoadingLine'
+import {
+  DailyHelpActivityRow,
+  type DailyHelpActivity,
+} from '@src/features/resident/home/DailyHelpActivityRow'
 
 type DailyHelpTodayStripProps = { active: boolean }
 
 export function DailyHelpTodayStrip({ active }: DailyHelpTodayStripProps) {
   const { t } = useTranslation()
   const { dailyHelp } = useAppServices()
-  const [rows, setRows] = useState<
-    {
-      staff: DailyHelpStaff
-      direction: AttendanceDirection
-      recordedAt: string
-    }[]
-  >([])
+  const [rows, setRows] = useState<DailyHelpActivity[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -53,7 +47,7 @@ export function DailyHelpTodayStrip({ active }: DailyHelpTodayStripProps) {
 
   return (
     <section className="rounded-2xl bg-[var(--bg-surface)] p-4">
-      <h3 className="mb-3 text-sm font-semibold">
+      <h3 className="mb-3 text-base font-bold tracking-tight">
         {t('resident.dailyHelpToday')}
       </h3>
       {loading ? <LoadingLine /> : null}
@@ -72,43 +66,15 @@ export function DailyHelpTodayStrip({ active }: DailyHelpTodayStripProps) {
         </p>
       ) : null}
       {!loading && !error && rows.length > 0 ? (
-        <ul className="flex flex-col gap-2">
+        <ul className="flex flex-col gap-3">
           {rows.slice(0, 6).map((row) => (
-            <li key={`${row.staff.id}-${row.recordedAt}`} className="text-sm">
-              <LogLine row={row} />
-            </li>
+            <DailyHelpActivityRow
+              key={`${row.staff.id}-${row.recordedAt}`}
+              row={row}
+            />
           ))}
         </ul>
       ) : null}
     </section>
-  )
-}
-
-function LogLine({
-  row,
-}: {
-  row: {
-    staff: DailyHelpStaff
-    direction: AttendanceDirection
-    recordedAt: string
-  }
-}) {
-  const { t } = useTranslation()
-  const time = new Date(row.recordedAt).toLocaleTimeString(undefined, {
-    hour: 'numeric',
-    minute: '2-digit',
-  })
-  const key =
-    row.direction === 'IN'
-      ? 'resident.dailyHelpEntered'
-      : 'resident.dailyHelpLeft'
-  return (
-    <span>
-      {t(key, {
-        name: row.staff.fullName,
-        role: t(`dailyHelp.role.${row.staff.role}`),
-        time,
-      })}
-    </span>
   )
 }

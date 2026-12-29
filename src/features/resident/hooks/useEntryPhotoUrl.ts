@@ -24,6 +24,7 @@ export function useEntryPhotoUrl(
           return
         }
         revoke = handle.revoke
+        setError(null)
         setUrl(handle.url)
       } catch (err: unknown) {
         if (live) setError(getApiErrorMessage(err))

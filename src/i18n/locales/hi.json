@@ -30,6 +30,9 @@
     "languageEn": "English",
     "languageMr": "मराठी",
     "languageHi": "हिंदी",
+    "theme": "थीम",
+    "themeLight": "लाइट",
+    "themeDark": "डार्क",
     "offlineWarning": "इस डिवाइस पर {{count}} ऑफ़लाइन प्रविष्टियाँ अभी सिंक नहीं हुई हैं।",
     "signOut": "साइन आउट",
     "signingOut": "साइन आउट हो रहा है…",
@@ -42,14 +45,15 @@
     }
   },
   "auth": {
-    "loginTitle": "OpenGate में साइन इन करें",
+    "loginTitle": "OpenGate में आपका स्वागत है",
     "identifier": "ईमेल या ID",
     "secret": "पासवर्ड या गेट PIN",
     "submit": "साइन इन",
     "deviceLabel": "डिवाइस नाम",
     "error": "साइन-इन विफल। विवरण जाँचें।",
     "checkingSession": "आपका सत्र जाँचा जा रहा है…",
-    "sessionExpired": "आपका सत्र समाप्त हो गया। फिर से साइन इन करें।"
+    "sessionExpired": "आपका सत्र समाप्त हो गया। फिर से साइन इन करें।",
+    "loginSubtitle": "आपकी सोसायटी, गेट और घर एक ही जगह।"
   },
   "lang": {
     "en": "EN",
@@ -371,7 +375,10 @@
   "home": {
     "cardAlerts": "लंबित गेट अलर्ट",
     "cardPasses": "सक्रिय अतिथि पास",
-    "cardNotices": "अपठित सूचनाएँ"
+    "cardNotices": "अपठित सूचनाएँ",
+    "allClear": "सब ठीक",
+    "toReview": "{{open}} बाकी",
+    "statusRing": "निपटाए गए गेट अलर्ट और सूचनाओं का हिस्सा"
   },
   "passes": {
     "empty": "अभी कोई अतिथि पास नहीं। मेहमान के लिए एक बनाएँ।",
@@ -413,7 +420,10 @@
       "MAINTENANCE": "रखरखाव",
       "EMERGENCY": "आपातकाल",
       "EVENT": "कार्यक्रम"
-    }
+    },
+    "pollVotes": "मत: {{votes}}",
+    "pollLead": "शीर्ष विकल्प",
+    "pollLeadRing": "शीर्ष विकल्प को मिले मतों का हिस्सा"
   },
   "resident": {
     "homeWelcome": "घर पर स्वागत है",
@@ -428,7 +438,11 @@
     "dailyHelpToday": "आज की दैनिक सहायता",
     "dailyHelpEmpty": "आज आपके फ़्लैट से जुड़ा कोई आगमन या प्रस्थान नहीं है।",
     "dailyHelpEntered": "{{name}} ({{role}}) — {{time}} पर अंदर आए",
-    "dailyHelpLeft": "{{name}} ({{role}}) — {{time}} पर बाहर गए"
+    "dailyHelpLeft": "{{name}} ({{role}}) — {{time}} पर बाहर गए",
+    "dailyHelpIn": "अंदर आए",
+    "dailyHelpOut": "बाहर गए",
+    "dailyHelpInside": "अभी सोसायटी के अंदर हैं",
+    "dailyHelpOutside": "अभी सोसायटी के बाहर हैं"
   },
   "committee": {
     "title": "समिति डैशबोर्ड",
@@ -517,7 +531,11 @@
       "REPAIRS": "मरम्मत",
       "ADMIN": "प्रशासन",
       "OTHER": "अन्य"
-    }
+    },
+    "duesClear": "सभी बकाया चुकता हैं",
+    "duesProgress": "{{billed}} में से {{paid}} चुकाए गए",
+    "nocIssued": "जारी",
+    "gaugeRing": "{{metric}} संकेतक"
   },
   "treasurer": {
     "title": "कोषाध्यक्ष कंसोल",
@@ -684,5 +702,12 @@
     "language": "भाषा",
     "loadingDemo": "टैप फ़ीडबैक",
     "activeTab": "सक्रिय टैब: {{tab}}"
+  },
+  "entryStatus": {
+    "PENDING": "लंबित",
+    "APPROVED": "स्वीकृत",
+    "DENIED": "अस्वीकृत",
+    "LEAVE_AT_GATE": "गेट पर रखा",
+    "EXPIRED": "समाप्त"
   }
 }

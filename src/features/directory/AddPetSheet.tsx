@@ -73,7 +73,7 @@ export function AddPetSheet({ open, flatId, onClose, onSaved }: Props) {
             {t('flatKyc.petSpecies')}
           </span>
           <select
-            className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
+            className="og-input text-sm"
             value={species}
             onChange={(e) => setSpecies(e.target.value as PetSpecies)}
           >
