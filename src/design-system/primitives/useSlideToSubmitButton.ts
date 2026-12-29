@@ -11,8 +11,10 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type KeyboardEvent,
 } from 'react'
 import { snappy } from '@src/design-system/motion'
+import { playSlidePuckNudge } from '@src/design-system/primitives/slideToSubmitNudge'
 
 const INSET_PX = 4
 const THRESHOLD = 0.7
@@ -22,6 +24,7 @@ type UseSlideToSubmitButtonArgs = {
   loading: boolean
   disabled: boolean
   resetKey?: number
+  requireSlide?: boolean
   onTrigger?: () => void
 }
 
@@ -29,6 +32,7 @@ export function useSlideToSubmitButton({
   loading,
   disabled,
   resetKey,
+  requireSlide = false,
   onTrigger,
 }: UseSlideToSubmitButtonArgs) {
   const reduceMotion = useReducedMotion()
@@ -37,8 +41,10 @@ export function useSlideToSubmitButton({
   const submitRef = useRef<HTMLButtonElement>(null)
   const triggeredRef = useRef(false)
   const dragMovedRef = useRef(false)
+  const keyboardSubmitRef = useRef(false)
   const [maxX, setMaxX] = useState(0)
   const [dragging, setDragging] = useState(false)
+  const [nudgeKey, setNudgeKey] = useState(0)
   const x = useMotionValue(0)
   const travel = maxX > 0 ? maxX : 1
   const labelOpacity = useTransform(x, [0, travel * 0.35], [1, 0])
@@ -59,13 +65,18 @@ export function useSlideToSubmitButton({
     [reduceMotion, x],
   )
 
-  const fireSubmit = () => {
+  const nudge = useCallback(() => {
+    playSlidePuckNudge(x, reduceMotion)
+    setNudgeKey((k) => k + 1)
+  }, [reduceMotion, x])
+
+  const fireSubmit = useCallback(() => {
     if (locked || triggeredRef.current) return
     triggeredRef.current = true
     onTrigger?.()
     dragMovedRef.current = false
-    submitRef.current?.click()
-  }
+    if (!requireSlide) submitRef.current?.click()
+  }, [locked, onTrigger, requireSlide])
 
   useLayoutEffect(() => {
     const track = trackRef.current
@@ -88,6 +99,7 @@ export function useSlideToSubmitButton({
     if (!loading) {
       triggeredRef.current = false
       dragMovedRef.current = false
+      keyboardSubmitRef.current = false
       snap(0)
     }
   }, [loading, resetKey, snap])
@@ -95,7 +107,19 @@ export function useSlideToSubmitButton({
   const onDragEnd = (_: unknown, info: PanInfo) => {
     setDragging(false)
     if (locked) return
-    if (Math.abs(info.offset.x) < TAP_SLOP) {
+    const slidEnough = Math.abs(info.offset.x) >= TAP_SLOP
+    if (requireSlide) {
+      if (!slidEnough) {
+        nudge()
+        return
+      }
+      if (x.get() >= maxX * THRESHOLD) {
+        navigator.vibrate?.(15)
+        snap(maxX, fireSubmit)
+      } else snap(0)
+      return
+    }
+    if (!slidEnough) {
       snap(maxX, fireSubmit)
       return
     }
@@ -111,7 +135,25 @@ export function useSlideToSubmitButton({
       dragMovedRef.current = false
       return
     }
+    if (requireSlide) {
+      event.preventDefault()
+      if (keyboardSubmitRef.current) {
+        keyboardSubmitRef.current = false
+        snap(maxX, fireSubmit)
+        return
+      }
+      nudge()
+      return
+    }
     if (maxX > 0) snap(maxX)
+  }
+
+  const onSubmitKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    if (!requireSlide) return
+    event.preventDefault()
+    keyboardSubmitRef.current = true
+    submitRef.current?.click()
   }
 
   return {
@@ -126,9 +168,11 @@ export function useSlideToSubmitButton({
     labelOpacity,
     chevronFade,
     trailScale,
+    nudgeKey,
     insetPx: INSET_PX,
     onDragEnd,
     onSubmitClick,
+    onSubmitKeyDown,
     onDragStart: () => {
       setDragging(true)
       dragMovedRef.current = false

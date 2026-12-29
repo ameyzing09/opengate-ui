@@ -117,4 +117,45 @@ test.describe('Phase 1 gate approval (mobile)', () => {
     await expect(page.getByText(/decision saved|निर्णय जतन/i)).toBeVisible()
     await assertMobileHygiene(page)
   })
+
+  test('mistap guards — deny arms and slide tap does not approve', async ({
+    page,
+  }) => {
+    await login(page, RESIDENT_EMAIL)
+    await page
+      .getByRole('navigation', { name: /primary navigation/i })
+      .getByRole('button', { name: /gate alerts|गेट सूचना/i })
+      .click()
+
+    const amazonCards = page.getByRole('article').filter({ hasText: 'Amazon' })
+    await expect(amazonCards.first()).toBeVisible({ timeout: 15_000 })
+    const pendingCount = await amazonCards.count()
+    const card = amazonCards.first()
+
+    await card.getByRole('button', { name: /^deny$/i }).click()
+    await expect(
+      card.getByRole('button', {
+        name: /tap again to deny|पुन्हा टॅप करा|फिर टैप करें/i,
+      }),
+    ).toBeVisible()
+    await expect(amazonCards).toHaveCount(pendingCount)
+
+    let patchSeen = false
+    page.on('request', (req) => {
+      if (
+        req.method() === 'PATCH' &&
+        req.url().includes('/decision') &&
+        !patchSeen
+      ) {
+        patchSeen = true
+      }
+    })
+    await card
+      .getByRole('button', { name: /slide to approve|स्लाइड करा/i })
+      .click()
+    await page.waitForTimeout(400)
+    expect(patchSeen).toBe(false)
+    await expect(amazonCards).toHaveCount(pendingCount)
+    await assertMobileHygiene(page)
+  })
 })

@@ -3,10 +3,12 @@ import { ChevronRight } from 'lucide-react'
 
 type SlideToSubmitChevronRowProps = {
   fade: MotionValue<number>
+  nudgeKey?: number
 }
 
 export function SlideToSubmitChevronRow({
   fade,
+  nudgeKey = 0,
 }: SlideToSubmitChevronRowProps) {
   const reduceMotion = useReducedMotion()
   const wave = reduceMotion ? { opacity: 0.55 } : { opacity: [0.2, 0.95, 0.2] }
@@ -19,7 +21,7 @@ export function SlideToSubmitChevronRow({
     >
       {[0, 0.18, 0.36].map((delay) => (
         <motion.span
-          key={delay}
+          key={`${nudgeKey}-${delay}`}
           animate={wave}
           transition={{ ...waveT, delay }}
         >

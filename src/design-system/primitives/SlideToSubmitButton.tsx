@@ -11,6 +11,7 @@ type SlideToSubmitButtonProps = {
   disabled?: boolean
   succeeded?: boolean
   resetKey?: number
+  requireSlide?: boolean
   type?: 'submit' | 'button'
   className?: string
   onTrigger?: () => void
@@ -22,6 +23,7 @@ export function SlideToSubmitButton({
   disabled = false,
   succeeded = false,
   resetKey,
+  requireSlide = false,
   type = 'submit',
   className = '',
   onTrigger,
@@ -38,15 +40,18 @@ export function SlideToSubmitButton({
     labelOpacity,
     chevronFade,
     trailScale,
+    nudgeKey,
     insetPx,
     onDragEnd,
     onSubmitClick,
+    onSubmitKeyDown,
     onDragStart,
     onDrag,
   } = useSlideToSubmitButton({
     loading,
     disabled,
     resetKey,
+    requireSlide,
     onTrigger,
   })
 
@@ -75,13 +80,14 @@ export function SlideToSubmitButton({
       >
         {label}
       </motion.span>
-      <SlideToSubmitChevronRow fade={chevronFade} />
+      <SlideToSubmitChevronRow fade={chevronFade} nudgeKey={nudgeKey} />
       <button
         ref={submitRef}
         type={type}
         disabled={locked}
         className="absolute inset-0 z-10 rounded-full text-base font-semibold text-[var(--text-on-accent)] opacity-0"
         onClick={onSubmitClick}
+        onKeyDown={onSubmitKeyDown}
       >
         {label}
       </button>
