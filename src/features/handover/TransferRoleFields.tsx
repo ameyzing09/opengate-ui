@@ -29,7 +29,7 @@ export function TransferRoleFields(props: {
       <label className="flex flex-col gap-2 text-sm">
         <span>{props.t('handover.roleLabel')}</span>
         <select
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          className="og-input"
           value={props.roleTransferred}
           onChange={(e) =>
             props.setRoleTransferred(e.target.value as CommitteeOfficeRole)
@@ -59,7 +59,7 @@ export function TransferRoleFields(props: {
       <label className="flex flex-col gap-2 text-sm">
         <span>{props.t('handover.note')}</span>
         <input
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          className="og-input"
           value={props.note}
           onChange={(e) => props.setNote(e.target.value)}
         />
@@ -85,7 +85,7 @@ function MemberSelect({
     <label className="flex flex-col gap-2 text-sm">
       <span>{label}</span>
       <select
-        className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+        className="og-input"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >

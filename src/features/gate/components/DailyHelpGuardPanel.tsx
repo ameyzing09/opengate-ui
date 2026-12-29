@@ -84,7 +84,7 @@ export function DailyHelpGuardPanel({ active }: DailyHelpGuardPanelProps) {
           {t('dailyHelp.qrFallback')}
         </span>
         <input
-          className="min-h-[var(--touch-target)] rounded-xl bg-[var(--bg-elevated)] px-3"
+          className="og-input"
           value={qrToken}
           onChange={(e) => setQrToken(e.target.value)}
           placeholder={t('dailyHelp.qrPlaceholder')}
@@ -110,7 +110,7 @@ function PinField({ pin, onPin }: { pin: string; onPin: (v: string) => void }) {
         inputMode="numeric"
         pattern="[0-9]*"
         maxLength={6}
-        className="min-h-14 rounded-xl bg-[var(--bg-elevated)] px-4 text-center text-2xl tracking-[0.3em]"
+        className="og-input min-h-14 text-center text-2xl tracking-[0.3em] tabular-nums"
         value={pin}
         onChange={(e) => onPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
         aria-label={t('dailyHelp.pinLabel')}

@@ -126,7 +126,7 @@ function AddVendorForm({
       <label className="flex flex-col gap-2 text-sm">
         <span>{t('vendors.categoryLabel')}</span>
         <select
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          className="og-input"
           value={category}
           disabled={pending}
           onChange={(e) => setCategory(e.target.value as VendorServiceCategory)}

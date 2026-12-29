@@ -1,19 +1,14 @@
 import { ArrowLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
-import {
-  formatDeploymentLabel,
-  getBuildMetadata,
-} from '@src/core/build/buildMetadata'
 import { AppShellAccountControl } from '@src/features/auth/AppShellAccountControl'
 
-const SHELL_TRACK = 'mx-auto w-full max-w-[var(--shell-max)] sm:max-w-3xl'
+const SHELL_TRACK = 'mx-auto w-full max-w-[var(--shell-max)] sm:max-w-lg'
 
 type AppShellProps = {
   header?: ReactNode
   title?: string
   onBack?: () => void
   backLabel?: string
-  showVersion?: boolean
   showAccountControl?: boolean
   headerAction?: ReactNode
   footer?: ReactNode
@@ -26,7 +21,6 @@ export function AppShell({
   title,
   onBack,
   backLabel,
-  showVersion = false,
   showAccountControl = true,
   headerAction,
   footer,
@@ -35,12 +29,7 @@ export function AppShell({
 }: AppShellProps) {
   const builtInHeader =
     header === undefined && title && onBack && backLabel ? (
-      <AppShellTitleRow
-        title={title}
-        backLabel={backLabel}
-        onBack={onBack}
-        showVersion={showVersion}
-      />
+      <AppShellTitleRow title={title} backLabel={backLabel} onBack={onBack} />
     ) : null
   const headerNode = header ?? builtInHeader
   const account = showAccountControl ? <AppShellAccountControl /> : null
@@ -72,7 +61,11 @@ export function AppShell({
             {account}
           </header>
         ) : null}
-        <main className="flex flex-1 flex-col gap-4 px-4 pt-4 pb-28">
+        <main
+          className={`flex flex-1 flex-col gap-4 px-4 pt-4 ${
+            footer ? 'pb-[var(--dock-clearance)]' : 'pb-8'
+          }`}
+        >
           {children}
         </main>
         {footer}
@@ -103,14 +96,11 @@ export function AppShellTitleRow({
   title,
   backLabel,
   onBack,
-  showVersion = false,
 }: {
   title: ReactNode
   backLabel: string
   onBack: () => void
-  showVersion?: boolean
 }) {
-  const versionLabel = formatDeploymentLabel(getBuildMetadata())
   return (
     <div className="flex items-center gap-2.5">
       <button
@@ -124,14 +114,6 @@ export function AppShellTitleRow({
       <h1 className="min-w-0 flex-1 text-lg leading-tight font-bold tracking-tight sm:text-xl">
         {title}
       </h1>
-      {showVersion ? (
-        <span
-          className="shrink-0 font-mono text-[10px] text-[var(--text-muted)]"
-          data-testid="header-app-version"
-        >
-          {versionLabel}
-        </span>
-      ) : null}
     </div>
   )
 }

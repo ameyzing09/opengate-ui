@@ -110,7 +110,7 @@ function BillPaymentForm({
       <label className="flex flex-col gap-2 text-sm">
         <span>{t('treasurer.paymentAmount')}</span>
         <input
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          className="og-input"
           value={amount}
           disabled={pending}
           onChange={(e) => setAmount(e.target.value)}
@@ -119,7 +119,7 @@ function BillPaymentForm({
       <label className="flex flex-col gap-2 text-sm">
         <span>{t('treasurer.paymentRef')}</span>
         <input
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          className="og-input"
           value={ref}
           disabled={pending}
           onChange={(e) => setRef(e.target.value)}

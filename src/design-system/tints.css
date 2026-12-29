@@ -1,0 +1,74 @@
+/* Pastel icon tints, chart tones, and the shared pill input. */
+:root,
+[data-theme='light'] {
+  --tint-teal-bg: #dcefe9;
+  --tint-teal-fg: #1b665e;
+  --tint-peach-bg: #fde6dc;
+  --tint-peach-fg: #a84a2e;
+  --tint-sky-bg: #dfeef7;
+  --tint-sky-fg: #23648c;
+  --tint-amber-bg: #fbefd6;
+  --tint-amber-fg: #8a5600;
+  --tint-rose-bg: #fae3e6;
+  --tint-rose-fg: #a3344a;
+  --chart-sky: #4f9cc8;
+  --bg-input: #ffffff;
+  --art-wall: #fbf5ea;
+  --art-wall-shade: #ecdfcb;
+  --art-leaf: #9cc9b4;
+}
+
+[data-theme='dark'] {
+  --tint-teal-bg: #1f3532;
+  --tint-teal-fg: #7fd6ca;
+  --tint-peach-bg: #3b2a25;
+  --tint-peach-fg: #f4ae98;
+  --tint-sky-bg: #22303a;
+  --tint-sky-fg: #8cc6e8;
+  --tint-amber-bg: #382f20;
+  --tint-amber-fg: #f0c27a;
+  --tint-rose-bg: #3a2529;
+  --tint-rose-fg: #f2a0ad;
+  --chart-sky: #7dbde3;
+  --bg-input: #2c2c30;
+  --art-wall: #4a4640;
+  --art-wall-shade: #383530;
+  --art-leaf: #3f7a6c;
+}
+
+@layer components {
+  .og-input {
+    min-width: 0;
+    min-height: var(--touch-target);
+    padding-inline: 1.125rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-control);
+  }
+
+  textarea.og-input {
+    padding-block: 0.75rem;
+    border-radius: var(--radius-card);
+  }
+
+  .og-input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+  }
+
+  .og-input:focus-visible {
+    border-color: var(--accent);
+    outline: 3px solid color-mix(in oklab, var(--accent) 28%, transparent);
+    outline-offset: 0;
+  }
+
+  .og-input[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+
+  .og-input:disabled {
+    opacity: 0.6;
+  }
+}

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { HelpdeskPhotoKind } from '@src/core/api/helpdeskSchemas'
 import { BottomSheet } from '@src/design-system/primitives/BottomSheet'
 import { useTicketPhotoUrl } from '@src/features/helpdesk/hooks/useTicketPhotoUrl'
-import { InlineAlert } from '@src/features/shared/InlineAlert'
+import { PhotoFallback } from '@src/features/shared/PhotoFallback'
 import { LoadingLine } from '@src/features/shared/LoadingLine'
 
 type Props = {
@@ -25,7 +25,11 @@ export function TicketPhotoThumb({ ticketId, kind, caption }: Props) {
   if (loading) return <LoadingLine />
   if (error) {
     return (
-      <InlineAlert message={error} onRetry={() => setAttempt((n) => n + 1)} />
+      <PhotoFallback
+        message={error}
+        caption={caption}
+        onRetry={() => setAttempt((n) => n + 1)}
+      />
     )
   }
   if (!url) return null

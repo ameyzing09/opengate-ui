@@ -73,7 +73,7 @@ export function CreateGuestPassSheet({
           <InlineAlert message={error} onRetry={() => void submit()} />
         ) : null}
         <input
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
+          className="og-input text-sm"
           placeholder={t('passes.guestName')}
           value={guestName}
           onChange={(e) => setGuestName(e.target.value)}
@@ -82,7 +82,7 @@ export function CreateGuestPassSheet({
         {preset === 'CUSTOM' ? (
           <input
             type="datetime-local"
-            className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
+            className="og-input text-sm"
             value={customUntil}
             onChange={(e) => setCustomUntil(e.target.value)}
           />

@@ -147,7 +147,7 @@ function ContractForm({
       <label className="flex flex-col gap-2 text-sm">
         <span>{t('vendors.serviceFrequencyLabel')}</span>
         <select
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          className="og-input"
           value={serviceFrequency}
           disabled={pending}
           onChange={(e) =>

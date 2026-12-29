@@ -21,17 +21,16 @@ export function HelpdeskFilterPills({
 }) {
   const { t } = useTranslation()
   return (
-    <div className="scrollbar-none flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1">
+    <div className="flex flex-wrap gap-3">
       {FILTERS.map((f) => (
-        <div key={f} className="snap-start shrink-0">
-          <TactileButton
-            variant={value === f ? 'primary' : 'ghost'}
-            className="min-h-[var(--touch-target)] px-3"
-            onClick={() => onPick(f)}
-          >
-            {t(`helpdesk.filter.${f}`)}
-          </TactileButton>
-        </div>
+        <TactileButton
+          key={f}
+          variant={value === f ? 'primary' : 'ghost'}
+          className="min-h-[var(--touch-target)] px-3"
+          onClick={() => onPick(f)}
+        >
+          {t(`helpdesk.filter.${f}`)}
+        </TactileButton>
       ))}
     </div>
   )

@@ -20,7 +20,6 @@ export default function ResidentServicesPage() {
       title={t('services.title')}
       backLabel={t('services.backHome')}
       onBack={onBack}
-      showVersion
     >
       <div className="flex flex-col gap-4">
         <TactileButton

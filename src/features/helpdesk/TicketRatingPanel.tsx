@@ -46,7 +46,7 @@ export function TicketRatingPanel({ ticket, onRated }: Props) {
       <p className="text-sm font-medium">{t('helpdesk.ratePrompt')}</p>
       <TicketStarRow value={rating} onPick={setRating} />
       <textarea
-        className="min-h-20 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm"
+        className="og-input min-h-20 text-sm"
         placeholder={t('helpdesk.rateComment')}
         value={comment}
         onChange={(e) => setComment(e.target.value)}

@@ -1,3 +1,5 @@
+import { User } from 'lucide-react'
+import { PillInput } from '@src/design-system/primitives/PillInput'
 import { useTranslation } from 'react-i18next'
 
 export function DailyHelpQuickField({
@@ -10,8 +12,9 @@ export function DailyHelpQuickField({
   const { t } = useTranslation()
   return (
     <div className="flex flex-col gap-2">
-      <input
-        className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
+      <PillInput
+        icon={User}
+        className="og-input text-sm"
         placeholder={t('gate.dailyHelpStaffName')}
         value={value}
         onChange={(e) => onChange(e.target.value)}

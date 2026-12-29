@@ -2,12 +2,12 @@ import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { AppShell } from '@src/design-system/primitives/AppShell'
-import { TactileButton } from '@src/design-system/primitives/TactileButton'
 import { roleHomePath } from '@src/app/auth/roleHomePath'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { LanguagePills } from '@src/features/auth/components/LanguagePills'
-import { AuthFeedbackBanner } from '@src/features/auth/components/AuthFeedbackBanner'
+import { LoginForm } from '@src/features/auth/components/LoginForm'
+import { LoginGateGraphic } from '@src/features/auth/components/LoginGateGraphic'
 
 type LoginLocationState = {
   authError?: string
@@ -52,86 +52,42 @@ export default function LoginPage() {
   }
 
   return (
-    <AppShell
-      showAccountControl={false}
-      header={
-        <div className="flex items-start justify-between gap-3">
-          <h1 className="text-lg font-semibold">{t('auth.loginTitle')}</h1>
+    <AppShell showAccountControl={false}>
+      <div className="mx-auto flex w-full max-w-sm flex-1 flex-col gap-4 pt-3">
+        <div className="flex justify-end">
           <LanguagePills />
         </div>
-      }
-    >
-      <LoginForm
-        identifier={identifier}
-        secret={secret}
-        loading={loading}
-        errorMessage={errorMessage}
-        noticeMessage={displayNotice}
-        onIdentifier={setIdentifier}
-        onSecret={setSecret}
-        onSubmit={(event) => void onSubmit(event)}
-      />
+        <div className="my-auto flex flex-col gap-6">
+          <LoginHero />
+          <LoginForm
+            identifier={identifier}
+            secret={secret}
+            loading={loading}
+            errorMessage={errorMessage}
+            noticeMessage={displayNotice}
+            onIdentifier={setIdentifier}
+            onSecret={setSecret}
+            onSubmit={(event) => void onSubmit(event)}
+          />
+        </div>
+      </div>
     </AppShell>
   )
 }
 
-function LoginForm({
-  identifier,
-  secret,
-  loading,
-  errorMessage,
-  noticeMessage,
-  onIdentifier,
-  onSecret,
-  onSubmit,
-}: {
-  identifier: string
-  secret: string
-  loading: boolean
-  errorMessage: string | null
-  noticeMessage: string | null
-  onIdentifier: (v: string) => void
-  onSecret: (v: string) => void
-  onSubmit: (event: FormEvent<HTMLFormElement>) => void
-}) {
+function LoginHero() {
   const { t } = useTranslation()
   return (
-    <form
-      className="mx-auto flex w-full max-w-sm flex-col gap-4 rounded-2xl bg-[var(--bg-surface)] p-4 shadow-sm"
-      onSubmit={onSubmit}
-      noValidate
-    >
-      {errorMessage ? <AuthFeedbackBanner message={errorMessage} /> : null}
-      {noticeMessage ? (
-        <p
-          role="status"
-          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-muted)]"
-        >
-          {noticeMessage}
+    <div className="flex flex-col gap-4 px-2">
+      <div className="flex flex-col gap-2">
+        <h1 className="text-3xl leading-tight font-extrabold tracking-tight">
+          {t('auth.loginTitle')}
+        </h1>
+        <p className="text-sm text-[var(--text-muted)]">
+          {t('auth.loginSubtitle')}
         </p>
-      ) : null}
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="text-[var(--text-muted)]">{t('auth.identifier')}</span>
-        <input
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
-          value={identifier}
-          onChange={(e) => onIdentifier(e.target.value)}
-          autoComplete="username"
-        />
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="text-[var(--text-muted)]">{t('auth.secret')}</span>
-        <input
-          type="password"
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
-          value={secret}
-          onChange={(e) => onSecret(e.target.value)}
-          autoComplete="current-password"
-        />
-      </label>
-      <TactileButton type="submit" loading={loading} disabled={loading}>
-        {t('auth.submit')}
-      </TactileButton>
-    </form>
+      </div>
+      <LoginGateGraphic />
+    </div>
   )
 }

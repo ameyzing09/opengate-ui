@@ -29,7 +29,6 @@ export default function ResidentAccountsPage() {
       title={t('accounts.title')}
       backLabel={t('accounts.back')}
       onBack={onBack}
-      showVersion
     >
       <div className="flex flex-col gap-4">
         <SegmentedControl

@@ -77,7 +77,7 @@ function SheetOverlay({
         />
       </motion.div>
       <motion.div
-        className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-w-[var(--shell-max)] flex-col sm:max-w-3xl"
+        className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-w-[var(--shell-max)] flex-col sm:max-w-lg"
         initial={{ opacity: 0, y: '100%' }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: '100%' }}

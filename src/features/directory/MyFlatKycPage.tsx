@@ -26,7 +26,6 @@ export default function MyFlatKycPage() {
       title={t('flatKyc.title')}
       backLabel={t('flatKyc.back')}
       onBack={onBack}
-      showVersion
     >
       <div className="flex flex-col gap-4">
         <SegmentedControl

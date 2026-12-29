@@ -1,3 +1,5 @@
+import { Search } from 'lucide-react'
+import { PillInput } from '@src/design-system/primitives/PillInput'
 import { useCallback, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Vehicle } from '@src/core/api/vehicleSchemas'
@@ -51,8 +53,9 @@ export function VehicleLookupPanel({ active }: VehicleLookupPanelProps) {
         <span className="text-[var(--text-muted)]">
           {t('vehicles.searchLabel')}
         </span>
-        <input
-          className="min-h-[var(--touch-target)] rounded-xl bg-[var(--bg-elevated)] px-3 uppercase"
+        <PillInput
+          icon={Search}
+          className="og-input uppercase"
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder={t('vehicles.searchPlaceholder')}
