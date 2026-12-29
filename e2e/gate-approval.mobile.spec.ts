@@ -87,37 +87,6 @@ test.describe('Phase 1 gate approval (mobile)', () => {
     await assertMobileHygiene(page)
   })
 
-  test('Flow B — resident leaves delivery at gate', async ({ page }) => {
-    await login(page, RESIDENT_EMAIL)
-    await expect(page).toHaveURL(/\/home/)
-    await assertMobileHygiene(page)
-
-    await page
-      .getByRole('navigation', { name: /primary navigation/i })
-      .getByRole('button', { name: /gate alerts|गेट सूचना/i })
-      .click()
-    const amazonCards = page.getByRole('article').filter({ hasText: 'Amazon' })
-    await expect(amazonCards.first()).toBeVisible({ timeout: 15_000 })
-    const pendingCount = await amazonCards.count()
-    await assertMobileHygiene(page)
-
-    const decision = page.waitForResponse(
-      (response) =>
-        response.request().method() === 'PATCH' &&
-        response.url().includes('/decision') &&
-        response.ok(),
-    )
-    await amazonCards
-      .first()
-      .getByRole('button', { name: /leave at gate|गेटवर ठेवा/i })
-      .click()
-    await decision
-
-    await expect(amazonCards).toHaveCount(pendingCount - 1)
-    await expect(page.getByText(/decision saved|निर्णय जतन/i)).toBeVisible()
-    await assertMobileHygiene(page)
-  })
-
   test('mistap guards — deny arms and slide tap does not approve', async ({
     page,
   }) => {
@@ -156,6 +125,37 @@ test.describe('Phase 1 gate approval (mobile)', () => {
     await page.waitForTimeout(400)
     expect(patchSeen).toBe(false)
     await expect(amazonCards).toHaveCount(pendingCount)
+    await assertMobileHygiene(page)
+  })
+
+  test('Flow B — resident leaves delivery at gate', async ({ page }) => {
+    await login(page, RESIDENT_EMAIL)
+    await expect(page).toHaveURL(/\/home/)
+    await assertMobileHygiene(page)
+
+    await page
+      .getByRole('navigation', { name: /primary navigation/i })
+      .getByRole('button', { name: /gate alerts|गेट सूचना/i })
+      .click()
+    const amazonCards = page.getByRole('article').filter({ hasText: 'Amazon' })
+    await expect(amazonCards.first()).toBeVisible({ timeout: 15_000 })
+    const pendingCount = await amazonCards.count()
+    await assertMobileHygiene(page)
+
+    const decision = page.waitForResponse(
+      (response) =>
+        response.request().method() === 'PATCH' &&
+        response.url().includes('/decision') &&
+        response.ok(),
+    )
+    await amazonCards
+      .first()
+      .getByRole('button', { name: /leave at gate|गेटवर ठेवा/i })
+      .click()
+    await decision
+
+    await expect(amazonCards).toHaveCount(pendingCount - 1)
+    await expect(page.getByText(/decision saved|निर्णय जतन/i)).toBeVisible()
     await assertMobileHygiene(page)
   })
 })
