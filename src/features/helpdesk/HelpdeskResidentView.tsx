@@ -10,7 +10,7 @@ import { TactileButton } from '@src/design-system/primitives/TactileButton'
 import { RaiseComplaintSheet } from '@src/features/helpdesk/RaiseComplaintSheet'
 import { ResidentTicketCard } from '@src/features/helpdesk/ResidentTicketCard'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type Props = { active: boolean }
 
@@ -41,7 +41,7 @@ export function HelpdeskResidentView({ active }: Props) {
       <TactileButton onClick={() => setSheetOpen(true)}>
         {t('helpdesk.raiseCta')}
       </TactileButton>
-      {loading ? <LoadingLine /> : null}
+      {loading ? <SkeletonList variant="card" /> : null}
       {error ? (
         <InlineAlert
           message={error}

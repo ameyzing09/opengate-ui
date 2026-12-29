@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
 import type { Vehicle, VehicleType } from '@src/core/api/vehicleSchemas'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type BodyProps = {
   loading: boolean
@@ -22,7 +22,7 @@ type BodyProps = {
 
 export function ResidentVehiclesSheetBody(props: BodyProps) {
   const { t } = useTranslation()
-  if (props.loading) return <LoadingLine />
+  if (props.loading) return <SkeletonList variant="row" />
   if (props.error) {
     return <InlineAlert message={props.error} onRetry={props.onRetry} />
   }

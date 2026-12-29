@@ -10,6 +10,7 @@ globs:
 # UX states & errors
 
 - Every async screen/route MUST render **Loading** (accessible, never blank), **Error** (`role="alert"` + human message + retry), **Empty**, and **Success**.
+- Loading states use **`AppLoadingScreen`** (full-screen) or **`SkeletonList` / `SkeletonCard` / `SkeletonRow`** (in-content) — not visible **Loading…** paragraphs; announce via `role="status"` and `sr-only` `t('app.loading')`.
 - No silent `catch {}`; rejected API/network calls surface inline alert/toast or rethrow to a caller that does.
 - **401** on non-auth routes = session expired; network/5xx stay visible without wiping form input.
 - Exclude `/auth/login` and `/auth/refresh` from automatic 401 refresh/redirect interceptors.

@@ -11,7 +11,7 @@ import {
 } from '@src/features/committee/operations/HelpdeskFilterPills'
 import { ManageTicketSheet } from '@src/features/committee/operations/ManageTicketSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type Props = { active: boolean }
 
@@ -63,7 +63,7 @@ export function CommitteeHelpdeskSection({ active }: Props) {
           void load(f)
         }}
       />
-      {loading ? <LoadingLine /> : null}
+      {loading ? <SkeletonList variant="card" /> : null}
       {error ? (
         <InlineAlert
           message={error}

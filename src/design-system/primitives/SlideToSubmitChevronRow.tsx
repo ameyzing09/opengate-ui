@@ -17,7 +17,7 @@ export function SlideToSubmitChevronRow({
     <motion.span
       aria-hidden
       style={{ opacity: fade }}
-      className="pointer-events-none absolute top-1/2 left-[calc(var(--touch-target)+0.35rem)] flex -translate-y-1/2 gap-0.5 text-[var(--text-on-accent)]"
+      className="pointer-events-none absolute top-1/2 left-[calc(var(--touch-target)+0.2rem)] flex -translate-y-1/2 gap-px max-[390px]:gap-0 text-[var(--text-on-accent)]"
     >
       {[0, 0.18, 0.36].map((delay) => (
         <motion.span

@@ -7,7 +7,7 @@ import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { Badge } from '@src/design-system/primitives/Badge'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 export function TreasurerDefaultersPanel({ active }: { active: boolean }) {
   const { t } = useTranslation()
@@ -30,7 +30,7 @@ export function TreasurerDefaultersPanel({ active }: { active: boolean }) {
 
   useVisibilityPoll(active, 15_000, refresh)
 
-  if (loading) return <LoadingLine />
+  if (loading) return <SkeletonList variant="row" />
   if (error) {
     return (
       <InlineAlert

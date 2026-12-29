@@ -2,7 +2,6 @@ import { motion, useReducedMotion } from 'motion/react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { TactileButton } from '@src/design-system/primitives/TactileButton'
 
 type SpotlightHeaderProps = {
   urgent: boolean
@@ -24,43 +23,43 @@ export function PendingGateSpotlightHeader({
   const { t } = useTranslation()
   const reduceMotion = useReducedMotion()
   return (
-    <div className="relative flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-      <span className="inline-flex items-center gap-2 text-sm font-semibold">
+    <div className="relative flex min-w-0 items-center gap-2">
+      <span className="inline-flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold">
         <LiveDot urgent={urgent} pulse={!reduceMotion} />
-        {urgent
-          ? t('resident.childSecurityAlert')
-          : t('resident.actionNeededAtGate')}
+        <span className="truncate">
+          {urgent
+            ? t('resident.childSecurityAlert')
+            : t('resident.actionNeededAtGate')}
+        </span>
       </span>
-      <div className="flex flex-1 flex-wrap items-center justify-end gap-2">
-        {total > 1 ? (
-          <div className="flex items-center gap-1 tabular-nums">
-            <PagerBtn
-              label={t('resident.spotlightPrev')}
-              onClick={onPrev}
-              disabled={index === 0}
-            >
-              <ChevronLeft className="size-5" aria-hidden />
-            </PagerBtn>
-            <span className="min-w-[3.5rem] text-center text-xs font-semibold">
-              {index + 1} / {total}
-            </span>
-            <PagerBtn
-              label={t('resident.spotlightNext')}
-              onClick={onNext}
-              disabled={index >= total - 1}
-            >
-              <ChevronRight className="size-5" aria-hidden />
-            </PagerBtn>
-          </div>
-        ) : null}
-        <TactileButton
-          variant="ghost"
-          className="min-h-[var(--touch-target)] shrink-0 text-sm"
-          onClick={onViewAll}
-        >
-          {t('resident.viewAllAlerts')}
-        </TactileButton>
-      </div>
+      {total > 1 ? (
+        <div className="flex shrink-0 items-center gap-0.5 tabular-nums">
+          <PagerBtn
+            label={t('resident.spotlightPrev')}
+            onClick={onPrev}
+            disabled={index === 0}
+          >
+            <ChevronLeft className="size-5" aria-hidden />
+          </PagerBtn>
+          <span className="min-w-[2.75rem] text-center text-xs font-semibold">
+            {index + 1} / {total}
+          </span>
+          <PagerBtn
+            label={t('resident.spotlightNext')}
+            onClick={onNext}
+            disabled={index >= total - 1}
+          >
+            <ChevronRight className="size-5" aria-hidden />
+          </PagerBtn>
+        </div>
+      ) : null}
+      <button
+        type="button"
+        className="min-h-[var(--touch-target)] shrink-0 px-1 text-sm font-semibold text-[var(--accent)]"
+        onClick={onViewAll}
+      >
+        {t('resident.viewAllAlerts')}
+      </button>
     </div>
   )
 }
@@ -68,12 +67,14 @@ export function PendingGateSpotlightHeader({
 function LiveDot({ urgent, pulse }: { urgent: boolean; pulse: boolean }) {
   const tone = urgent ? 'bg-[var(--danger)]' : 'bg-[var(--accent)]'
   if (!pulse) {
-    return <span aria-hidden className={`size-2 rounded-full ${tone}`} />
+    return (
+      <span aria-hidden className={`size-2 shrink-0 rounded-full ${tone}`} />
+    )
   }
   return (
     <motion.span
       aria-hidden
-      className={`size-2 rounded-full ${tone}`}
+      className={`size-2 shrink-0 rounded-full ${tone}`}
       animate={{ opacity: [1, 0.35, 1] }}
       transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
     />

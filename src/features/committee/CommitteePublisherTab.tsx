@@ -8,7 +8,7 @@ import { useAppServices } from '@src/app/services/useAppServices'
 import { CreateNoticeSheet } from '@src/features/committee/CreateNoticeSheet'
 import { CreatePollSheet } from '@src/features/committee/CreatePollSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
 
 type CommitteePublisherTabProps = {
@@ -45,7 +45,7 @@ export function CommitteePublisherTab({
 
   useVisibilityPoll(active, 5000, refresh)
 
-  if (loading) return <LoadingLine />
+  if (loading) return <SkeletonList variant="card" />
   if (error)
     return <InlineAlert message={error} onRetry={() => void refresh()} />
 

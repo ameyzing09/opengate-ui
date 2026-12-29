@@ -8,7 +8,7 @@ import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { PendingAlertCard } from '@src/features/resident/components/PendingAlertCard'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type GateAlertsTabProps = {
   active: boolean
@@ -71,7 +71,7 @@ export function GateAlertsTab({
     }
   }
 
-  if (loading) return <LoadingLine />
+  if (loading) return <SkeletonList variant="card" />
   if (error)
     return <InlineAlert message={error} onRetry={() => void refresh()} />
 

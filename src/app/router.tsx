@@ -1,27 +1,30 @@
-/* eslint-disable react-refresh/only-export-components -- route table */
-import { lazy } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { RequireAuth } from '@src/app/auth/RequireAuth'
 import { RequireRole } from '@src/app/auth/RequireRole'
+import { lazyScreen } from '@src/app/routes/lazyScreen'
 
-const LoginPage = lazy(() => import('@src/features/auth/LoginPage'))
-const GateConsolePage = lazy(() => import('@src/features/gate/GateConsolePage'))
-const ResidentHomePage = lazy(
+const LoginPage = lazyScreen(() => import('@src/features/auth/LoginPage'))
+const GateConsolePage = lazyScreen(
+  () => import('@src/features/gate/GateConsolePage'),
+)
+const ResidentHomePage = lazyScreen(
   () => import('@src/features/resident/ResidentHomePage'),
 )
-const ResidentServicesPage = lazy(
+const ResidentServicesPage = lazyScreen(
   () => import('@src/features/resident/ResidentServicesPage'),
 )
-const MyFlatKycPage = lazy(
+const MyFlatKycPage = lazyScreen(
   () => import('@src/features/directory/MyFlatKycPage'),
 )
-const ResidentAccountsPage = lazy(
+const ResidentAccountsPage = lazyScreen(
   () => import('@src/features/ledger/ResidentAccountsPage'),
 )
-const CommitteePage = lazy(
+const CommitteePage = lazyScreen(
   () => import('@src/features/committee/CommitteePage'),
 )
-const PlaygroundPage = lazy(() => import('@src/app/routes/PlaygroundPage'))
+const PlaygroundPage = lazyScreen(
+  () => import('@src/app/routes/PlaygroundPage'),
+)
 
 const prodRoutes = [
   { path: '/login', element: <LoginPage /> },

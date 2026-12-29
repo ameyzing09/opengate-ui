@@ -12,7 +12,7 @@ import { BottomSheet } from '@src/design-system/primitives/BottomSheet'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
 import { TransferRoleFields } from '@src/features/handover/TransferRoleFields'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type Props = { open: boolean; onClose: () => void; onSaved: () => void }
 
@@ -138,7 +138,7 @@ function TransferRoleForm({
       <p className="text-sm text-[var(--danger)]" role="alert">
         {t('handover.transferWarning')}
       </p>
-      {loading ? <LoadingLine /> : null}
+      {loading ? <SkeletonList count={2} variant="row" /> : null}
       {error ? <InlineAlert message={error} /> : null}
       {history && history.length > 0 ? (
         <ul className="text-sm text-[var(--text-muted)]">

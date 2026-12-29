@@ -8,7 +8,7 @@ import { useFlatOutstandingPaise } from '@src/features/committee/treasurer/useFl
 import { BottomSheet } from '@src/design-system/primitives/BottomSheet'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type Props = {
   bill: MaintenanceBill | null
@@ -100,7 +100,7 @@ function IssueNocForm({
       <p className="font-medium">
         {t('treasurer.nocFlat', { wing: bill.wing, flat: bill.flatNumber })}
       </p>
-      {dues.loading ? <LoadingLine /> : null}
+      {dues.loading ? <SkeletonList count={2} variant="row" /> : null}
       {dues.paise > 0 ? (
         <p className="text-sm text-[var(--danger)]" role="status">
           {t('treasurer.nocPendingDuesAmount', {

@@ -14,7 +14,7 @@ import { UploadGovDocSheet } from '@src/features/handover/UploadGovDocSheet'
 import { AmcAlertsCard } from '@src/features/vendors/AmcAlertsCard'
 import { AuthenticatedBlobSheet } from '@src/features/shared/AuthenticatedBlobSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 const treasurerCategories: GovernanceDocCategory[] = ['BANK_STATEMENT', 'OTHER']
 
@@ -54,7 +54,7 @@ export function TreasurerVaultAmcPanel({ active }: { active: boolean }) {
 
   useVisibilityPoll(active, 20_000, refresh)
 
-  if (loading) return <LoadingLine />
+  if (loading) return <SkeletonList variant="card" />
   if (error) {
     return (
       <InlineAlert

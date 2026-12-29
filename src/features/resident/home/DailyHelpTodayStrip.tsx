@@ -4,7 +4,7 @@ import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 import {
   DailyHelpActivityRow,
   type DailyHelpActivity,
@@ -50,7 +50,7 @@ export function DailyHelpTodayStrip({ active }: DailyHelpTodayStripProps) {
       <h3 className="mb-3 text-base font-bold tracking-tight">
         {t('resident.dailyHelpToday')}
       </h3>
-      {loading ? <LoadingLine /> : null}
+      {loading ? <SkeletonList count={1} variant="row" /> : null}
       {error ? (
         <InlineAlert
           message={error}

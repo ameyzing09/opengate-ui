@@ -14,7 +14,7 @@ import { VerifyOtpPanel } from '@src/features/gate/components/VerifyOtpPanel'
 import { useGateFeed } from '@src/features/gate/hooks/useGateFeed'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 export default function GateConsolePage() {
   const { t } = useTranslation()
@@ -96,7 +96,7 @@ function GateFeedTab({
   entries: Parameters<typeof GateFeedList>[0]['entries']
   onRetry: () => void
 }) {
-  if (loading) return <LoadingLine />
+  if (loading) return <SkeletonList variant="card" />
   if (error) return <InlineAlert message={error} onRetry={onRetry} />
   return <GateFeedList entries={entries} />
 }

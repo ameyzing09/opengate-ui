@@ -10,7 +10,7 @@ import { AddPetSheet } from '@src/features/directory/AddPetSheet'
 import { DeleteConfirmRow } from '@src/features/directory/DeleteConfirmRow'
 import { DirectorySection } from '@src/features/directory/DirectorySection'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 type Props = { active: boolean }
 type SheetKind = 'member' | 'pet' | 'contact' | null
@@ -37,7 +37,7 @@ export function FamilyFlatPanel({ active }: Props) {
 
   useVisibilityPoll(active, 12_000, refresh)
 
-  if (loading) return <LoadingLine />
+  if (loading) return <SkeletonList variant="row" />
   if (error) {
     return (
       <InlineAlert

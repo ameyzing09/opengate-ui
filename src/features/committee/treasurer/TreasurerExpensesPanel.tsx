@@ -10,7 +10,7 @@ import { LogExpenseSheet } from '@src/features/committee/treasurer/LogExpenseShe
 import { TreasurerExpenseCard } from '@src/features/committee/treasurer/TreasurerExpenseCard'
 import { AuthenticatedBlobSheet } from '@src/features/shared/AuthenticatedBlobSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 
 export function TreasurerExpensesPanel({ active }: { active: boolean }) {
   const { t } = useTranslation()
@@ -75,7 +75,7 @@ export function TreasurerExpensesPanel({ active }: { active: boolean }) {
       <TactileButton variant="primary" onClick={() => setLogOpen(true)}>
         {t('treasurer.logExpense')}
       </TactileButton>
-      {loading ? <LoadingLine /> : null}
+      {loading ? <SkeletonList variant="card" /> : null}
       {error ? (
         <InlineAlert
           message={error}

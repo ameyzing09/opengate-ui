@@ -11,7 +11,7 @@ import { useAppServices } from '@src/app/services/useAppServices'
 import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
 import { formatFlatLabel } from '@src/features/shared/formatFlatLabel'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { SkeletonList } from '@src/design-system/primitives/Skeleton'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
 
 type DailyHelpGuardPanelProps = { active: boolean }
@@ -66,7 +66,7 @@ export function DailyHelpGuardPanel({ active }: DailyHelpGuardPanelProps) {
     }
   }
 
-  if (loading) return <LoadingLine />
+  if (loading) return <SkeletonList variant="row" />
   if (error && !lastResult) {
     return <InlineAlert message={error} onRetry={() => void refresh()} />
   }

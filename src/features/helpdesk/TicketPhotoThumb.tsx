@@ -4,7 +4,7 @@ import type { HelpdeskPhotoKind } from '@src/core/api/helpdeskSchemas'
 import { BottomSheet } from '@src/design-system/primitives/BottomSheet'
 import { useTicketPhotoUrl } from '@src/features/helpdesk/hooks/useTicketPhotoUrl'
 import { PhotoFallback } from '@src/features/shared/PhotoFallback'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { Skeleton } from '@src/design-system/primitives/Skeleton'
 
 type Props = {
   ticketId: string
@@ -22,7 +22,14 @@ export function TicketPhotoThumb({ ticketId, kind, caption }: Props) {
     true,
     attempt,
   )
-  if (loading) return <LoadingLine />
+  if (loading) {
+    return (
+      <div role="status" className="aspect-square w-20">
+        <span className="sr-only">{t('app.loading')}</span>
+        <Skeleton className="size-full rounded-[var(--radius-card)]" />
+      </div>
+    )
+  }
   if (error) {
     return (
       <PhotoFallback
