@@ -35,17 +35,19 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+type SlideHookDragApi = {
+  x: ReturnType<typeof useSlideToSubmitButton>['x']
+  maxX: number
+  onDrag: ReturnType<typeof useSlideToSubmitButton>['onDrag']
+  onDragEnd: ReturnType<typeof useSlideToSubmitButton>['onDragEnd']
+}
+
 function SlideHookProbe({
   onTrigger,
   onReady,
 }: {
   onTrigger: () => void
-  onReady: (api: {
-    x: ReturnType<typeof useSlideToSubmitButton>['x']
-    maxX: number
-    onDrag: ReturnType<typeof useSlideToSubmitButton>['onDrag']
-    onDragEnd: ReturnType<typeof useSlideToSubmitButton>['onDragEnd']
-  }) => void
+  onReady: (api: SlideHookDragApi) => void
 }) {
   const { trackRef, puckRef, x, maxX, onDrag, onDragEnd } =
     useSlideToSubmitButton({
@@ -68,7 +70,7 @@ function SlideHookProbe({
 describe('useSlideToSubmitButton requireSlide', () => {
   it('invokes onTrigger after drag passes threshold', async () => {
     const onTrigger = vi.fn()
-    let api!: ReturnType<typeof useSlideToSubmitButton>
+    let api!: SlideHookDragApi
     render(
       <SlideHookProbe
         onTrigger={onTrigger}
