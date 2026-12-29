@@ -1,8 +1,8 @@
-import { ArrowRight, Lock, Mail, type LucideIcon } from 'lucide-react'
+import { Lock, Mail, type LucideIcon } from 'lucide-react'
 import type { ComponentProps, FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PillInput } from '@src/design-system/primitives/PillInput'
-import { TactileButton } from '@src/design-system/primitives/TactileButton'
+import { SlideToSubmitButton } from '@src/design-system/primitives/SlideToSubmitButton'
 import { AuthFeedbackBanner } from '@src/features/auth/components/AuthFeedbackBanner'
 
 type LoginFormProps = {
@@ -46,20 +46,13 @@ export function LoginForm(props: LoginFormProps) {
         onChange={(e) => props.onSecret(e.target.value)}
         autoComplete="current-password"
       />
-      <TactileButton
+      <SlideToSubmitButton
         type="submit"
+        label={t('auth.submit')}
         loading={props.loading}
         disabled={props.loading}
-        className="relative mt-2 min-h-14! w-full px-14! text-base!"
-      >
-        {t('auth.submit')}
-        <span
-          aria-hidden
-          className="absolute right-2 flex size-10 items-center justify-center rounded-full bg-[var(--bg-pill)] text-[var(--accent-ink)]"
-        >
-          <ArrowRight className="size-5" />
-        </span>
-      </TactileButton>
+        className="mt-2"
+      />
     </form>
   )
 }

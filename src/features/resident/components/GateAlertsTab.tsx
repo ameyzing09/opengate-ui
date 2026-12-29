@@ -27,6 +27,10 @@ export function GateAlertsTab({
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [decisionError, setDecisionError] = useState<string | null>(null)
+  const [deciding, setDeciding] = useState<{
+    id: string
+    status: 'APPROVED' | 'DENIED' | 'LEAVE_AT_GATE'
+  } | null>(null)
 
   const refresh = useCallback(async () => {
     try {
@@ -48,6 +52,7 @@ export function GateAlertsTab({
     status: 'APPROVED' | 'DENIED' | 'LEAVE_AT_GATE',
   ) => {
     setDecisionError(null)
+    setDeciding({ id, status })
     try {
       await gate.decide(id, { status })
       setPending((prev) => prev.filter((e) => e.id !== id))
@@ -55,6 +60,8 @@ export function GateAlertsTab({
       onToast()
     } catch (err: unknown) {
       setDecisionError(getApiErrorMessage(err))
+    } finally {
+      setDeciding(null)
     }
   }
 
@@ -67,6 +74,7 @@ export function GateAlertsTab({
       pending={pending}
       emptyLabel={t('resident.alertsEmpty')}
       decisionError={decisionError}
+      deciding={deciding}
       onDecision={(id, status) => void decide(id, status)}
       onRetryDecision={() => setDecisionError(null)}
     />
@@ -77,12 +85,17 @@ function AlertsList({
   pending,
   emptyLabel,
   decisionError,
+  deciding,
   onDecision,
   onRetryDecision,
 }: {
   pending: GateEntry[]
   emptyLabel: string
   decisionError: string | null
+  deciding: {
+    id: string
+    status: 'APPROVED' | 'DENIED' | 'LEAVE_AT_GATE'
+  } | null
   onDecision: (
     id: string,
     status: 'APPROVED' | 'DENIED' | 'LEAVE_AT_GATE',
@@ -112,6 +125,17 @@ function AlertsList({
               >
                 <PendingAlertCard
                   entry={entry}
+                  busy={deciding?.id === entry.id}
+                  approveLoading={
+                    deciding?.id === entry.id && deciding.status === 'APPROVED'
+                  }
+                  denyLoading={
+                    deciding?.id === entry.id && deciding.status === 'DENIED'
+                  }
+                  leaveLoading={
+                    deciding?.id === entry.id &&
+                    deciding.status === 'LEAVE_AT_GATE'
+                  }
                   onDecision={(status) => onDecision(entry.id, status)}
                 />
               </motion.li>
