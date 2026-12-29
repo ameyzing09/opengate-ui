@@ -4,6 +4,7 @@ import { ApiError } from '@src/core/http/ApiClient'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { PollOptionBar } from '@src/features/resident/notices/PollOptionBar'
+import { PollSummary } from '@src/features/resident/notices/PollSummary'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
 import { useState } from 'react'
 
@@ -34,11 +35,8 @@ export function PollCard({ poll, onUpdated }: PollCardProps) {
   }
 
   return (
-    <article className="flex flex-col gap-3 rounded-2xl bg-[var(--bg-surface)] p-4">
-      <h3 className="text-base font-semibold">{poll.question}</h3>
-      <p className="text-xs text-[var(--text-muted)]">
-        {t('notices.pollCloses', { time: formatCountdown(poll.closesAt) })}
-      </p>
+    <article className="flex flex-col gap-4 rounded-2xl bg-[var(--bg-surface)] p-4">
+      <PollSummary poll={poll} countdown={formatCountdown(poll.closesAt)} />
       {error ? (
         <InlineAlert message={error} onRetry={() => setError(null)} />
       ) : null}
@@ -64,14 +62,15 @@ function PollOptions({
   onVote: (id: string) => void
 }) {
   return (
-    <div className="flex flex-col gap-2">
-      {poll.options.map((opt) => {
+    <div className="flex flex-col gap-3">
+      {poll.options.map((opt, index) => {
         const pct = Math.round((opt.voteCount / total) * 100)
         return (
           <PollOptionBar
             key={opt.id}
             label={opt.label}
             pct={pct}
+            index={index}
             selected={poll.myFlatVotedOptionId === opt.id}
             disabled={voted}
             onVote={() => onVote(opt.id)}

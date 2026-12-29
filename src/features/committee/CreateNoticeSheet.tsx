@@ -75,13 +75,13 @@ export function CreateNoticeSheet({
           <InlineAlert message={error} onRetry={() => void submit()} />
         ) : null}
         <input
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
+          className="og-input"
           placeholder={t('committee.noticeTitle')}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
         <textarea
-          className="min-h-28 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2"
+          className="og-input min-h-28"
           placeholder={t('committee.noticeBody')}
           value={body}
           onChange={(e) => setBody(e.target.value)}
@@ -89,7 +89,7 @@ export function CreateNoticeSheet({
         <label className="flex flex-col gap-1">
           <span>{t('committee.noticeCategory')}</span>
           <select
-            className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
+            className="og-input"
             value={category}
             onChange={(e) => setCategory(e.target.value as Category)}
           >

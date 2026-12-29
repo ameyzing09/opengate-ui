@@ -1,14 +1,14 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { SocietyExpense } from '@src/core/api/ledgerSchemas'
-import { formatInrFromPaise } from '@src/core/ledger/formatInrFromPaise'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
 import { useAppServices } from '@src/app/services/useAppServices'
-import { TactileButton } from '@src/design-system/primitives/TactileButton'
+import { SkeletonCard } from '@src/design-system/primitives/Skeleton'
+import { ExpenseRow } from '@src/features/ledger/tabs/ExpenseRow'
+import { FinanceSummaryStrip } from '@src/features/ledger/tabs/FinanceSummaryStrip'
 import { AuthenticatedBlobSheet } from '@src/features/shared/AuthenticatedBlobSheet'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
 
 export function SocietyFinancesPanel({ active }: { active: boolean }) {
   const { t } = useTranslation()
@@ -52,7 +52,7 @@ export function SocietyFinancesPanel({ active }: { active: boolean }) {
 
   useVisibilityPoll(active, 15_000, refresh)
 
-  if (loading) return <LoadingLine />
+  if (loading) return <SkeletonCard />
   if (error) {
     return (
       <InlineAlert
@@ -67,7 +67,7 @@ export function SocietyFinancesPanel({ active }: { active: boolean }) {
 
   return (
     <section className="flex flex-col gap-4">
-      <SummaryCard t={t} summary={summary} />
+      <FinanceSummaryStrip summary={summary} />
       <div className="flex flex-col gap-3">
         <h2 className="text-base font-semibold">
           {t('accounts.expensesTitle')}
@@ -78,25 +78,11 @@ export function SocietyFinancesPanel({ active }: { active: boolean }) {
           </p>
         ) : (
           rows.map((row) => (
-            <article
+            <ExpenseRow
               key={row.id}
-              className="flex flex-col gap-3 rounded-2xl bg-[var(--bg-surface)] p-4"
-            >
-              <div className="flex justify-between gap-3">
-                <ExpenseTitle row={row} />
-                <p className="font-semibold">
-                  {formatInrFromPaise(row.amountPaise)}
-                </p>
-              </div>
-              {row.hasReceipt ? (
-                <TactileButton
-                  variant="ghost"
-                  onClick={() => setPreviewId(row.id)}
-                >
-                  {t('accounts.viewReceipt')}
-                </TactileButton>
-              ) : null}
-            </article>
+              row={row}
+              onReceipt={() => setPreviewId(row.id)}
+            />
           ))
         )}
       </div>
@@ -108,43 +94,5 @@ export function SocietyFinancesPanel({ active }: { active: boolean }) {
         fetchBlob={fetchReceipt}
       />
     </section>
-  )
-}
-
-function SummaryCard({
-  t,
-  summary,
-}: {
-  t: (k: string) => string
-  summary: { collected: number; expenses: number; net: number }
-}) {
-  const items = [
-    { label: t('accounts.totalCollected'), value: summary.collected },
-    { label: t('accounts.totalExpenses'), value: summary.expenses },
-    { label: t('accounts.netBalance'), value: summary.net },
-  ]
-  return (
-    <article className="grid gap-3 rounded-2xl bg-[var(--bg-surface)] p-4 sm:grid-cols-3">
-      {items.map((item) => (
-        <div key={item.label}>
-          <p className="text-sm text-[var(--text-muted)]">{item.label}</p>
-          <p className="text-lg font-semibold">
-            {formatInrFromPaise(item.value)}
-          </p>
-        </div>
-      ))}
-    </article>
-  )
-}
-
-function ExpenseTitle({ row }: { row: SocietyExpense }) {
-  const { t } = useTranslation()
-  return (
-    <div>
-      <p className="font-medium">{row.title}</p>
-      <p className="text-sm text-[var(--text-muted)]">
-        {t(`accounts.expenseCategory.${row.category}`)} · {row.expenseDate}
-      </p>
-    </div>
   )
 }

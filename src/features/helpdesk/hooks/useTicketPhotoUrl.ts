@@ -22,7 +22,10 @@ export function useTicketPhotoUrl(
       try {
         const photo = await helpdesk.getTicketPhotoUrl(ticketId, kind)
         revoke = photo.revoke
-        if (active) setUrl(photo.url)
+        if (active) {
+          setError(null)
+          setUrl(photo.url)
+        }
       } catch (err: unknown) {
         if (active) setError(getApiErrorMessage(err))
       }

@@ -132,7 +132,7 @@ function Field({
       <input
         type={type}
         disabled={disabled}
-        className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
+        className="og-input"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />

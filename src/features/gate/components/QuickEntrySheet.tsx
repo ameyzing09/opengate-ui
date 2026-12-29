@@ -5,11 +5,9 @@ import { StableTabPanels } from '@src/design-system/primitives/StableTabPanels'
 import { TactileButton } from '@src/design-system/primitives/TactileButton'
 import type { GateEntry } from '@src/core/api/gateSchemas'
 import type { components } from '@src/generated/api-types'
-import { ChildExitQuickField } from '@src/features/gate/components/ChildExitQuickField'
-import { DailyHelpQuickField } from '@src/features/gate/components/DailyHelpQuickField'
-import { DeliveryChips } from '@src/features/gate/components/DeliveryChips'
 import { EntryTypeSegment } from '@src/features/gate/components/EntryTypeSegment'
 import { FlatPicker } from '@src/features/gate/components/FlatPicker'
+import { QuickFields } from '@src/features/gate/components/QuickEntryFields'
 import { QuickEntryPhotoBlock } from '@src/features/gate/components/QuickEntryPhotoBlock'
 import { WingChips } from '@src/features/gate/components/WingChips'
 import { useQuickEntrySheet } from '@src/features/gate/components/useQuickEntrySheet'
@@ -67,7 +65,6 @@ function QuickEntrySheetBody({
 }: {
   sheet: ReturnType<typeof useQuickEntrySheet>
 }) {
-  const { t } = useTranslation()
   const photoProps = {
     photoError: sheet.photoError,
     photoPreview: sheet.photoPreview,
@@ -109,8 +106,6 @@ function QuickEntrySheetBody({
               onVisitor={sheet.setVisitorName}
               onVehicle={sheet.setVehicle}
               photoProps={photoProps}
-              visitorPlaceholder={t('gate.visitorName')}
-              vehiclePlaceholder={t('gate.vehicle')}
             />
           ),
         }))}
@@ -129,8 +124,6 @@ function EntryTypePanel({
   onVisitor,
   onVehicle,
   photoProps,
-  visitorPlaceholder,
-  vehiclePlaceholder,
 }: {
   active: boolean
   type: EntryType
@@ -141,37 +134,19 @@ function EntryTypePanel({
   onVisitor: (v: string) => void
   onVehicle: (v: string) => void
   photoProps: ComponentProps<typeof QuickEntryPhotoBlock>
-  visitorPlaceholder: string
-  vehiclePlaceholder: string
 }) {
   const showPhoto = type === 'VISITOR' || type === 'DELIVERY'
   return (
     <div className="flex flex-col gap-4">
-      {type === 'DELIVERY' ? (
-        <DeliveryChips value={partner} onPick={onPartner} />
-      ) : null}
-      {type === 'DAILY_HELP' ? (
-        <DailyHelpQuickField value={visitorName} onChange={onVisitor} />
-      ) : null}
-      {type === 'CHILD_EXIT' ? (
-        <ChildExitQuickField value={visitorName} onChange={onVisitor} />
-      ) : null}
-      {type === 'VISITOR' ? (
-        <>
-          <input
-            className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
-            placeholder={visitorPlaceholder}
-            value={visitorName}
-            onChange={(e) => onVisitor(e.target.value)}
-          />
-          <input
-            className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
-            placeholder={vehiclePlaceholder}
-            value={vehicle}
-            onChange={(e) => onVehicle(e.target.value)}
-          />
-        </>
-      ) : null}
+      <QuickFields
+        entryType={type}
+        partner={partner}
+        visitorName={visitorName}
+        vehicle={vehicle}
+        onPartner={onPartner}
+        onVisitor={onVisitor}
+        onVehicle={onVehicle}
+      />
       {showPhoto ? (
         active ? (
           <QuickEntryPhotoBlock {...photoProps} />

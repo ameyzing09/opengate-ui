@@ -59,7 +59,7 @@ export function DocumentFields(props: {
           {t('kyc.docTypeField')}
         </span>
         <select
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
+          className="og-input text-sm"
           value={props.docType}
           onChange={(e) => props.onDocType(e.target.value as KycDocType)}
         >

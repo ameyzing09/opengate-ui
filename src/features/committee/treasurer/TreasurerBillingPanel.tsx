@@ -124,7 +124,7 @@ function BillingFilters(props: {
         <span>{props.t('treasurer.filterBillingPeriod')}</span>
         <input
           type="month"
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          className="og-input"
           value={props.billingPeriod}
           onChange={(e) => props.setBillingPeriod(e.target.value)}
         />
@@ -132,7 +132,7 @@ function BillingFilters(props: {
       <label className="flex flex-1 flex-col gap-2 text-sm">
         <span>{props.t('treasurer.filterStatus')}</span>
         <select
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          className="og-input"
           value={props.statusFilter}
           onChange={(e) =>
             props.setStatusFilter(e.target.value as MaintenanceBillStatus | '')

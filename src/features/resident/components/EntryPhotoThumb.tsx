@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BottomSheet } from '@src/design-system/primitives/BottomSheet'
 import { useEntryPhotoUrl } from '@src/features/resident/hooks/useEntryPhotoUrl'
-import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
+import { Skeleton } from '@src/design-system/primitives/Skeleton'
+import { PhotoFallback } from '@src/features/shared/PhotoFallback'
 
 type EntryPhotoThumbProps = { entryId: string }
 
@@ -14,9 +14,16 @@ export function EntryPhotoThumb({ entryId }: EntryPhotoThumbProps) {
   const { url, loading, error } = useEntryPhotoUrl(entryId, true, attempt)
   const retry = () => setAttempt((n) => n + 1)
 
-  if (loading) return <LoadingLine />
+  if (loading) {
+    return (
+      <span role="status" className="shrink-0">
+        <span className="sr-only">{t('app.loading')}</span>
+        <Skeleton className="size-16 rounded-xl" />
+      </span>
+    )
+  }
   if (error) {
-    return <InlineAlert message={error} onRetry={retry} />
+    return <PhotoFallback message={error} onRetry={retry} />
   }
   if (!url) return null
 
@@ -24,11 +31,16 @@ export function EntryPhotoThumb({ entryId }: EntryPhotoThumbProps) {
     <>
       <button
         type="button"
-        className="min-h-[var(--touch-target)] min-w-[var(--touch-target)] overflow-hidden rounded-xl"
+        className="aspect-square size-16 shrink-0 overflow-hidden rounded-xl border border-[var(--border-subtle)]"
         onClick={() => setOpen(true)}
         aria-label={t('resident.viewPhoto')}
       >
-        <img src={url} alt="" className="size-16 object-cover" loading="lazy" />
+        <img
+          src={url}
+          alt=""
+          className="size-full object-cover"
+          loading="lazy"
+        />
       </button>
       <BottomSheet
         open={open}

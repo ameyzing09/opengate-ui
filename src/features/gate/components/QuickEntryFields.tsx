@@ -1,3 +1,5 @@
+import { Car, User } from 'lucide-react'
+import { PillInput } from '@src/design-system/primitives/PillInput'
 import { useTranslation } from 'react-i18next'
 import { ChildExitQuickField } from '@src/features/gate/components/ChildExitQuickField'
 import { DailyHelpQuickField } from '@src/features/gate/components/DailyHelpQuickField'
@@ -40,14 +42,16 @@ export function QuickFields(props: QuickFieldsProps) {
   }
   return (
     <>
-      <input
-        className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
+      <PillInput
+        icon={User}
+        className="og-input text-sm"
         placeholder={t('gate.visitorName')}
         value={props.visitorName}
         onChange={(e) => props.onVisitor(e.target.value)}
       />
-      <input
-        className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm"
+      <PillInput
+        icon={Car}
+        className="og-input text-sm"
         placeholder={t('gate.vehicle')}
         value={props.vehicle}
         onChange={(e) => props.onVehicle(e.target.value)}

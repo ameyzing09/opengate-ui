@@ -1,15 +1,17 @@
 import { useCallback, useState } from 'react'
-import { Car, Home, IndianRupee, Wrench } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
 import { getApiErrorMessage } from '@src/core/http/apiErrorMessage'
 import { useVisibilityPoll } from '@src/app/hooks/useVisibilityPoll'
 import { useAppServices } from '@src/app/services/useAppServices'
 import { InlineAlert } from '@src/features/shared/InlineAlert'
-import { LoadingLine } from '@src/features/shared/LoadingLine'
 import { DailyHelpTodayStrip } from '@src/features/resident/home/DailyHelpTodayStrip'
+import { HomeQuickActionsGrid } from '@src/features/resident/home/HomeQuickActionsGrid'
+import {
+  HomeStatusCard,
+  type HomeCounts,
+} from '@src/features/resident/home/HomeStatusCard'
 import { ResidentVehiclesSheet } from '@src/features/resident/vehicles/ResidentVehiclesSheet'
-import { TactileButton } from '@src/design-system/primitives/TactileButton'
+import { SkeletonCard } from '@src/design-system/primitives/Skeleton'
 
 type ResidentOverviewProps = {
   active: boolean
@@ -21,11 +23,15 @@ export function ResidentOverview({
   onNavigate,
 }: ResidentOverviewProps) {
   const { t } = useTranslation()
-  const navigate = useNavigate()
   const { gate, passes, notices } = useAppServices()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [counts, setCounts] = useState({ alerts: 0, passes: 0, unread: 0 })
+  const [counts, setCounts] = useState<HomeCounts>({
+    alerts: 0,
+    passes: 0,
+    unread: 0,
+    read: 0,
+  })
   const [vehiclesOpen, setVehiclesOpen] = useState(false)
   const refresh = useCallback(async () => {
     if (!active) return
@@ -38,10 +44,12 @@ export function ResidentOverview({
       const activePasses = passList.filter((p) =>
         ['ACTIVE', 'UPCOMING'].includes(p.status),
       ).length
+      const unread = noticePage.items.filter((n) => !n.hasRead).length
       setCounts({
         alerts: pending.length,
         passes: activePasses,
-        unread: noticePage.items.filter((n) => !n.hasRead).length,
+        unread,
+        read: noticePage.items.length - unread,
       })
       setError(null)
     } catch (err: unknown) {
@@ -53,7 +61,7 @@ export function ResidentOverview({
 
   useVisibilityPoll(active, 8000, refresh)
 
-  if (loading) return <LoadingLine />
+  if (loading) return <SkeletonCard />
   if (error) {
     return (
       <InlineAlert
@@ -66,45 +74,14 @@ export function ResidentOverview({
     )
   }
 
-  const cards = [
-    { id: 'alerts', label: t('home.cardAlerts'), count: counts.alerts },
-    { id: 'passes', label: t('home.cardPasses'), count: counts.passes },
-    { id: 'notices', label: t('home.cardNotices'), count: counts.unread },
-  ]
-
   return (
-    <section className="flex flex-col gap-3">
-      <h2 className="text-base font-semibold">{t('resident.homeWelcome')}</h2>
-      <div className="grid gap-3 sm:grid-cols-3">
-        {cards.map((card) => (
-          <button
-            key={card.id}
-            type="button"
-            className="rounded-2xl bg-[var(--bg-surface)] p-4 text-left"
-            onClick={() => onNavigate(card.id)}
-          >
-            <p className="text-2xl font-bold">{card.count}</p>
-            <p className="text-sm text-[var(--text-muted)]">{card.label}</p>
-          </button>
-        ))}
-      </div>
+    <section className="flex flex-col gap-4">
+      <h2 className="text-xl font-bold tracking-tight">
+        {t('resident.homeWelcome')}
+      </h2>
+      <HomeStatusCard counts={counts} onNavigate={onNavigate} />
       <DailyHelpTodayStrip active={active} />
-      <TactileButton variant="ghost" onClick={() => navigate('/home/my-flat')}>
-        <Home className="size-4" aria-hidden />
-        {t('flatKyc.title')}
-      </TactileButton>
-      <TactileButton variant="ghost" onClick={() => navigate('/home/services')}>
-        <Wrench className="size-4" aria-hidden />
-        {t('services.title')}
-      </TactileButton>
-      <TactileButton variant="ghost" onClick={() => navigate('/home/accounts')}>
-        <IndianRupee className="size-4" aria-hidden />
-        {t('accounts.title')}
-      </TactileButton>
-      <TactileButton variant="ghost" onClick={() => setVehiclesOpen(true)}>
-        <Car className="size-4" aria-hidden />
-        {t('vehicles.myFlatCta')}
-      </TactileButton>
+      <HomeQuickActionsGrid onVehicles={() => setVehiclesOpen(true)} />
       <ResidentVehiclesSheet
         open={vehiclesOpen}
         onClose={() => setVehiclesOpen(false)}

@@ -108,7 +108,7 @@ export function LogExpenseForm({
         <span>{t('treasurer.expenseDate')}</span>
         <input
           type="date"
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          className="og-input"
           value={expenseDate}
           disabled={pending}
           onChange={(e) => setExpenseDate(e.target.value)}
@@ -117,7 +117,7 @@ export function LogExpenseForm({
       <label className="flex flex-col gap-2 text-sm">
         <span>{t('treasurer.expenseCategory')}</span>
         <select
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          className="og-input"
           value={category}
           disabled={pending}
           onChange={(e) =>
@@ -134,7 +134,7 @@ export function LogExpenseForm({
       <label className="flex flex-col gap-2 text-sm">
         <span>{t('treasurer.paymentModeLabel')}</span>
         <select
-          className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] px-3"
+          className="og-input"
           value={paymentMode}
           disabled={pending}
           onChange={(e) => setPaymentMode(e.target.value as ExpensePaymentMode)}
@@ -153,7 +153,7 @@ export function LogExpenseForm({
           type="file"
           accept={RECEIPT_ACCEPT}
           disabled={pending}
-          className="min-h-[var(--touch-target)] w-full rounded-xl border border-[var(--border-subtle)] px-3 py-2 text-sm"
+          className="og-input w-full py-2 text-sm"
         />
       </label>
     </form>

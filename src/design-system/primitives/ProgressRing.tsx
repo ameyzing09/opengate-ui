@@ -2,10 +2,12 @@ import { motion, useReducedMotion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { reveal } from '@src/design-system/motion'
 
-type RingTone = 'accent' | 'warm' | 'success' | 'warning' | 'danger'
+export type RingTone =
+  'accent' | 'warm' | 'sky' | 'success' | 'warning' | 'danger'
 
 const toneClass: Record<RingTone, string> = {
   accent: 'stroke-[var(--accent)]',
+  sky: 'stroke-[var(--chart-sky)]',
   warm: 'stroke-[var(--accent-warm)]',
   success: 'stroke-[var(--success)]',
   warning: 'stroke-[var(--warning)]',

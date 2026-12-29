@@ -81,7 +81,7 @@ export function BookSlotSheet({
             {t('amenities.purpose')}
           </span>
           <input
-            className="min-h-[var(--touch-target)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3"
+            className="og-input"
             value={purpose}
             onChange={(e) => setPurpose(e.target.value)}
           />

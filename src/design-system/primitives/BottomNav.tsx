@@ -52,7 +52,7 @@ export function BottomNav({
       aria-label={t('a11y.primaryNav')}
     >
       <div
-        className={`pointer-events-auto mx-auto grid max-w-[var(--shell-max)] ${cols} items-stretch gap-0.5 rounded-[1.75rem] bg-[var(--bg-glass)] p-1.5 [box-shadow:var(--shadow-dock)] backdrop-blur-md sm:max-w-3xl`}
+        className={`pointer-events-auto mx-auto grid max-w-[var(--shell-max)] ${cols} items-stretch gap-0.5 rounded-[1.75rem] bg-[var(--bg-glass)] p-1.5 [box-shadow:var(--shadow-dock)] backdrop-blur-md sm:max-w-lg`}
       >
         {showFab ? (
           <>

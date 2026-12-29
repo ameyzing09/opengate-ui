@@ -96,13 +96,13 @@ function StaffForm(props: {
   return (
     <div className="flex flex-col gap-3">
       <input
-        className="min-h-[var(--touch-target)] rounded-xl bg-[var(--bg-elevated)] px-3"
+        className="og-input"
         value={props.fullName}
         onChange={(e) => props.onName(e.target.value)}
         placeholder={t('directory.staffName')}
       />
       <select
-        className="min-h-[var(--touch-target)] rounded-xl bg-[var(--bg-elevated)] px-3"
+        className="og-input"
         value={props.role}
         onChange={(e) => props.onRole(e.target.value as DailyHelpStaff['role'])}
       >
