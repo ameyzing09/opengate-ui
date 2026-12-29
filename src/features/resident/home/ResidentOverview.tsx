@@ -12,15 +12,20 @@ import {
 } from '@src/features/resident/home/HomeStatusCard'
 import { ResidentVehiclesSheet } from '@src/features/resident/vehicles/ResidentVehiclesSheet'
 import { SkeletonCard } from '@src/design-system/primitives/Skeleton'
+import { PendingGateSpotlight } from '@src/features/resident/PendingGateSpotlight'
 
 type ResidentOverviewProps = {
   active: boolean
   onNavigate: (tab: string) => void
+  onPendingCount: (n: number) => void
+  onToast: () => void
 }
 
 export function ResidentOverview({
   active,
   onNavigate,
+  onPendingCount,
+  onToast,
 }: ResidentOverviewProps) {
   const { t } = useTranslation()
   const { gate, passes, notices } = useAppServices()
@@ -79,6 +84,13 @@ export function ResidentOverview({
       <h2 className="text-xl font-bold tracking-tight">
         {t('resident.homeWelcome')}
       </h2>
+      <PendingGateSpotlight
+        active={active}
+        onPendingCount={onPendingCount}
+        onToast={onToast}
+        onCountsRefresh={() => void refresh()}
+        onViewAll={() => onNavigate('alerts')}
+      />
       <HomeStatusCard counts={counts} onNavigate={onNavigate} />
       <DailyHelpTodayStrip active={active} />
       <HomeQuickActionsGrid onVehicles={() => setVehiclesOpen(true)} />
