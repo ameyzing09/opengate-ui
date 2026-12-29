@@ -88,6 +88,11 @@ function NavTab({
       }`}
       onClick={() => onSelect(item.id)}
       aria-current={active ? 'page' : undefined}
+      aria-label={
+        item.badge && item.badge > 0
+          ? `${item.label} (${item.badge > 9 ? '9+' : item.badge})`
+          : item.label
+      }
     >
       {active ? (
         <motion.span
@@ -105,6 +110,7 @@ function NavTab({
         <Icon className="size-5" strokeWidth={active ? 2.4 : 2} aria-hidden />
         {item.badge && item.badge > 0 ? (
           <motion.span
+            aria-hidden
             initial={{ opacity: 0, scale: 0.6 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={snappy}
@@ -114,7 +120,9 @@ function NavTab({
           </motion.span>
         ) : null}
       </motion.span>
-      <span className="relative z-10">{item.label}</span>
+      <span className="relative z-10" aria-hidden>
+        {item.label}
+      </span>
     </button>
   )
 }
