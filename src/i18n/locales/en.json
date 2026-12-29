@@ -22,6 +22,25 @@
     "dailyHelp": "Daily help",
     "vehicles": "Vehicles"
   },
+  "account": {
+    "openMenu": "Open account menu",
+    "title": "Account",
+    "signedInAs": "Signed in as",
+    "language": "Language",
+    "languageEn": "English",
+    "languageMr": "मराठी",
+    "languageHi": "हिंदी",
+    "offlineWarning": "{{count}} offline entries on this device are not synced yet.",
+    "signOut": "Sign out",
+    "signingOut": "Signing out…",
+    "role": {
+      "CHAIRMAN": "Chairman",
+      "SECRETARY": "Secretary",
+      "TREASURER": "Treasurer",
+      "GUARD": "Guard",
+      "RESIDENT": "Resident"
+    }
+  },
   "auth": {
     "loginTitle": "Sign in to OpenGate",
     "identifier": "Email or ID",

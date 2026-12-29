@@ -4,6 +4,9 @@ import {
   formatDeploymentLabel,
   getBuildMetadata,
 } from '@src/core/build/buildMetadata'
+import { AppShellAccountControl } from '@src/features/auth/AppShellAccountControl'
+
+const SHELL_TRACK = 'mx-auto w-full max-w-[var(--shell-max)] sm:max-w-3xl'
 
 type AppShellProps = {
   header?: ReactNode
@@ -11,6 +14,8 @@ type AppShellProps = {
   onBack?: () => void
   backLabel?: string
   showVersion?: boolean
+  showAccountControl?: boolean
+  headerAction?: ReactNode
   footer?: ReactNode
   banner?: ReactNode
   children: ReactNode
@@ -22,6 +27,8 @@ export function AppShell({
   onBack,
   backLabel,
   showVersion = false,
+  showAccountControl = true,
+  headerAction,
   footer,
   banner,
   children,
@@ -36,11 +43,12 @@ export function AppShell({
       />
     ) : null
   const headerNode = header ?? builtInHeader
+  const account = showAccountControl ? <AppShellAccountControl /> : null
 
   return (
     <div className="min-h-dvh bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <div
-        className="mx-auto flex min-h-dvh w-full max-w-[var(--shell-max)] flex-col overscroll-y-contain scroll-smooth sm:max-w-3xl"
+        className={`${SHELL_TRACK} flex min-h-dvh flex-col overscroll-y-contain scroll-smooth`}
         style={{
           padding:
             'var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)',
@@ -48,13 +56,45 @@ export function AppShell({
       >
         {banner}
         {headerNode ? (
-          <header className="shrink-0 px-4 pt-4 pb-1">{headerNode}</header>
+          <header
+            data-testid="app-shell-header"
+            className="shrink-0 px-4 pt-4 pb-1"
+          >
+            <ShellHeaderRow action={headerAction} account={account}>
+              {headerNode}
+            </ShellHeaderRow>
+          </header>
+        ) : account ? (
+          <header
+            data-testid="app-shell-header"
+            className="flex shrink-0 justify-end px-4 pt-4 pb-1"
+          >
+            {account}
+          </header>
         ) : null}
         <main className="flex flex-1 flex-col gap-4 px-4 py-3 pb-28">
           {children}
         </main>
         {footer}
       </div>
+    </div>
+  )
+}
+
+function ShellHeaderRow({
+  children,
+  action,
+  account,
+}: {
+  children: ReactNode
+  action?: ReactNode
+  account?: ReactNode
+}) {
+  return (
+    <div className="flex items-start gap-2">
+      <div className="min-w-0 flex-1">{children}</div>
+      {action ? <div className="shrink-0">{action}</div> : null}
+      {account}
     </div>
   )
 }

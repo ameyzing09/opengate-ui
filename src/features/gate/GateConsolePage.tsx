@@ -1,12 +1,11 @@
 import { Plus, Shield, ListOrdered, KeyRound, Wrench } from 'lucide-react'
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AppShell } from '@src/design-system/primitives/AppShell'
 import { BottomNav } from '@src/design-system/primitives/BottomNav'
 import { OfflineBanner } from '@src/design-system/primitives/OfflineBanner'
 import { useOnline } from '@src/app/hooks/useOnline'
 import { useQueueDepth } from '@src/app/hooks/useQueueDepth'
-import { LanguagePills } from '@src/features/auth/components/LanguagePills'
 import { GateFeedList } from '@src/features/gate/components/GateFeedList'
 import { OfflineQueuePanel } from '@src/features/gate/components/OfflineQueuePanel'
 import { QuickEntrySheet } from '@src/features/gate/components/QuickEntrySheet'
@@ -47,9 +46,7 @@ export default function GateConsolePage() {
     <>
       <AppShell
         banner={<OfflineBanner offline={!online} />}
-        header={
-          <GateConsoleHeader title={t('nav.gate')} pills={<LanguagePills />} />
-        }
+        header={<h1 className="text-lg font-semibold">{t('nav.gate')}</h1>}
         footer={
           <BottomNav
             items={nav}
@@ -85,21 +82,6 @@ export default function GateConsolePage() {
         }}
       />
     </>
-  )
-}
-
-function GateConsoleHeader({
-  title,
-  pills,
-}: {
-  title: string
-  pills: ReactNode
-}) {
-  return (
-    <div className="flex items-start justify-between gap-2">
-      <h1 className="text-lg font-semibold">{title}</h1>
-      {pills}
-    </div>
   )
 }
 

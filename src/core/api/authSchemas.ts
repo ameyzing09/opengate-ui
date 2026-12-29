@@ -10,6 +10,7 @@ export const meResponseSchema = z.object({
   displayName: z.string(),
   role: z.enum(['CHAIRMAN', 'SECRETARY', 'TREASURER', 'GUARD', 'RESIDENT']),
   flatId: z.string().nullable(),
+  flatLabel: z.string().nullable().optional(),
   preferredLocale: z.string(),
 })
 

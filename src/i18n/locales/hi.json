@@ -22,6 +22,25 @@
     "dailyHelp": "दैनिक सहायता",
     "vehicles": "वाहन"
   },
+  "account": {
+    "openMenu": "खाता मेनू खोलें",
+    "title": "खाता",
+    "signedInAs": "साइन इन किया गया",
+    "language": "भाषा",
+    "languageEn": "English",
+    "languageMr": "मराठी",
+    "languageHi": "हिंदी",
+    "offlineWarning": "इस डिवाइस पर {{count}} ऑफ़लाइन प्रविष्टियाँ अभी सिंक नहीं हुई हैं।",
+    "signOut": "साइन आउट",
+    "signingOut": "साइन आउट हो रहा है…",
+    "role": {
+      "CHAIRMAN": "अध्यक्ष",
+      "SECRETARY": "सचिव",
+      "TREASURER": "कोषाध्यक्ष",
+      "GUARD": "गार्ड",
+      "RESIDENT": "निवासी"
+    }
+  },
   "auth": {
     "loginTitle": "OpenGate में साइन इन करें",
     "identifier": "ईमेल या ID",
