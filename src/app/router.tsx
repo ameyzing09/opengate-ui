@@ -1,9 +1,13 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { RequireAuth } from '@src/app/auth/RequireAuth'
 import { RequireRole } from '@src/app/auth/RequireRole'
+import { SocietyBootstrapOutlet } from '@src/app/auth/SocietyBootstrapOutlet'
 import { lazyScreen } from '@src/app/routes/lazyScreen'
 
 const LoginPage = lazyScreen(() => import('@src/features/auth/LoginPage'))
+const SetupWizardPage = lazyScreen(
+  () => import('@src/features/onboarding/SetupWizardPage'),
+)
 const GateConsolePage = lazyScreen(
   () => import('@src/features/gate/GateConsolePage'),
 )
@@ -19,15 +23,31 @@ const MyFlatKycPage = lazyScreen(
 const ResidentAccountsPage = lazyScreen(
   () => import('@src/features/ledger/ResidentAccountsPage'),
 )
+const CommitteeLayout = lazyScreen(
+  () => import('@src/features/committee/CommitteeLayout'),
+)
 const CommitteePage = lazyScreen(
   () => import('@src/features/committee/CommitteePage'),
+)
+const CommitteeOnboardingPage = lazyScreen(
+  () => import('@src/features/onboarding/committee/CommitteeOnboardingPage'),
 )
 const PlaygroundPage = lazyScreen(
   () => import('@src/app/routes/PlaygroundPage'),
 )
 
-const prodRoutes = [
+const bootstrapRoutes = [
+  { path: '/setup', element: <SetupWizardPage /> },
   { path: '/login', element: <LoginPage /> },
+  { path: '/', element: <Navigate to="/login" replace /> },
+  { path: '*', element: <Navigate to="/login" replace /> },
+]
+
+const prodRoutes = [
+  {
+    element: <SocietyBootstrapOutlet />,
+    children: bootstrapRoutes,
+  },
   {
     path: '/gate',
     element: (
@@ -83,13 +103,22 @@ const prodRoutes = [
     element: (
       <RequireAuth>
         <RequireRole allow={['CHAIRMAN', 'SECRETARY', 'TREASURER']}>
-          <CommitteePage />
+          <CommitteeLayout />
         </RequireRole>
       </RequireAuth>
     ),
+    children: [
+      { index: true, element: <CommitteePage /> },
+      {
+        path: 'onboarding',
+        element: (
+          <RequireRole allow={['CHAIRMAN', 'SECRETARY']}>
+            <CommitteeOnboardingPage />
+          </RequireRole>
+        ),
+      },
+    ],
   },
-  { path: '/', element: <Navigate to="/login" replace /> },
-  { path: '*', element: <Navigate to="/login" replace /> },
 ]
 
 const devExtra = [{ path: '/playground', element: <PlaygroundPage /> }]

@@ -16,6 +16,7 @@ import { KycService } from '@src/core/kyc/KycService'
 import { HandoverService } from '@src/core/handover/HandoverService'
 import { LedgerService } from '@src/core/ledger/LedgerService'
 import { VendorService } from '@src/core/vendors/VendorService'
+import { OnboardingService } from '@src/core/onboarding/OnboardingService'
 
 const baseUrl = import.meta.env.VITE_API_BASE_URL ?? ''
 
@@ -36,6 +37,7 @@ export type AppServices = {
   ledger: LedgerService
   handover: HandoverService
   vendors: VendorService
+  onboarding: OnboardingService
   queue: IndexedDbOfflineQueue
 }
 
@@ -66,6 +68,7 @@ export function createAppServices(): AppServices {
   const ledger = new LedgerService(api)
   const handover = new HandoverService(api)
   const vendors = new VendorService(api)
+  const onboarding = new OnboardingService(api)
   return {
     auth,
     flats,
@@ -83,6 +86,7 @@ export function createAppServices(): AppServices {
     ledger,
     handover,
     vendors,
+    onboarding,
     queue,
   }
 }

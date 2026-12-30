@@ -124,3 +124,22 @@
     will-change: auto;
   }
 }
+
+@media print {
+  .ambient-canvas > div > header,
+  .ambient-canvas > div > footer,
+  [data-deployment-version],
+  nav[aria-label] {
+    display: none !important;
+  }
+
+  .lobby-poster {
+    border: none;
+    box-shadow: none;
+    page-break-inside: avoid;
+  }
+
+  .import-slip-grid {
+    display: grid;
+  }
+}
