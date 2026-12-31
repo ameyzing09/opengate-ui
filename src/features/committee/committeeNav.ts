@@ -1,7 +1,6 @@
 import type { MeResponse } from '@src/core/api/authSchemas'
 import type { BottomNavItem } from '@src/design-system/primitives/BottomNav'
 import {
-  ClipboardList,
   LayoutDashboard,
   Megaphone,
   ScrollText,
@@ -28,11 +27,6 @@ export function committeeNavItems(
       { id: 'publish', label: t('committee.nav.publish'), icon: Megaphone },
       { id: 'directory', label: t('committee.nav.directory'), icon: Users },
       { id: 'operations', label: t('committee.nav.operations'), icon: Wrench },
-      {
-        id: 'overview',
-        label: t('committee.nav.overview'),
-        icon: ClipboardList,
-      },
     ]
   }
   return [
