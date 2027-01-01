@@ -4,6 +4,7 @@
     "loading": "Loading…",
     "comingSoon": "Resident experience launches in Phase 1.",
     "error": "Something went wrong. Reload the app to continue.",
+    "reload": "Reload",
     "deploymentVersion": "Deployed build {{label}}"
   },
   "nav": {
