@@ -3,6 +3,7 @@ import { RequireAuth } from '@src/app/auth/RequireAuth'
 import { RequireRole } from '@src/app/auth/RequireRole'
 import { SocietyBootstrapOutlet } from '@src/app/auth/SocietyBootstrapOutlet'
 import { lazyScreen } from '@src/app/routes/lazyScreen'
+import { RouteErrorPage } from '@src/app/routes/RouteErrorPage'
 
 const LoginPage = lazyScreen(() => import('@src/features/auth/LoginPage'))
 const SetupWizardPage = lazyScreen(
@@ -123,6 +124,9 @@ const prodRoutes = [
 
 const devExtra = [{ path: '/playground', element: <PlaygroundPage /> }]
 
-export const router = createBrowserRouter(
-  import.meta.env.DEV ? [...devExtra, ...prodRoutes] : prodRoutes,
-)
+export const router = createBrowserRouter([
+  {
+    errorElement: <RouteErrorPage />,
+    children: import.meta.env.DEV ? [...devExtra, ...prodRoutes] : prodRoutes,
+  },
+])
